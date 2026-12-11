@@ -1614,7 +1614,7 @@ button.primary:disabled,.secondary:disabled{opacity:.5;}
 .fab {display:none!important;}
 
 
-/* Vocabulary Industrial 1.2 — frontal, perpendicular light and tactile controls.
+/* Vocabulary Industrial 1.3 — frontal, perpendicular light and tactile controls.
    Each light source is centred over its object; no offset shadows or warm/cool casts. */
 :root {
   --ambient-micro: 0 0 7px rgba(0,0,0,.10), 0 0 16px rgba(0,0,0,.035);
@@ -1689,6 +1689,21 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
   body button:is(:active,.is-pressing){transform:none!important;}
 }
 
+
+.pixel-icon{display:inline-block;width:1.08em;height:1.08em;vertical-align:middle;color:currentColor;flex:0 0 auto}
+.pixel-icon circle{fill:currentColor}
+.ni .pixel-icon{width:22px;height:22px}
+.device-settings-symbol,.quick-plus,.search-icon,.callout-decal,.mi,.head-action,.close,.timer-result-icon,.category-center-icon,.category-down,.glass-circle,.edge-symbol .pixel-glyph,.swipe-action .pixel-glyph,.reference-start .pixel-icon,.timed-mode-button .pixel-icon,.timed-mode-caption .pixel-icon,.control-round .pixel-icon,.picker-back .pixel-icon,.carousel-arrow .pixel-icon,.duration-choice .pixel-icon{display:inline-flex;align-items:center;justify-content:center}
+.device-settings-symbol .pixel-icon{width:18px;height:18px}
+.head-action .pixel-icon,.quick-plus .pixel-icon,.close .pixel-icon{width:16px;height:16px}
+.search-icon .pixel-icon{width:15px;height:15px;opacity:.86}
+.callout-decal .pixel-icon,.control-round .pixel-icon,.timer-result-icon .pixel-icon,.glass-circle .pixel-icon{width:18px;height:18px}
+.mi .pixel-icon,.category-center-icon .pixel-icon{width:26px;height:26px}
+.category-down .pixel-icon,.picker-back .pixel-icon,.carousel-arrow .pixel-icon{width:14px;height:14px}
+.timed-mode-button .pixel-icon,.timed-mode-caption .pixel-icon,.reference-start .pixel-icon{width:14px;height:14px;margin-right:8px}
+.swipe-action .pixel-glyph,.edge-symbol .pixel-glyph{display:inline-flex;align-items:center;justify-content:center;margin-inline:0 8px 0 0}
+.swipe-action .pixel-icon,.edge-symbol .pixel-icon{width:12px;height:12px}
+.device-settings-symbol,.quick-plus,.head-action,.search-icon,.callout-decal,.control-round,.close,.glass-circle,.category-center-icon,.category-down,.mi{line-height:0}
 </style></head>
 <body>
 <div class="app">
@@ -1745,7 +1760,7 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
  <div class="section-head"><div><div class="section-title">Настройки<span class="title-dot">.</span></div><div class="section-sub">Управление данными и приложением</div></div></div>
  <div class="settings-hero"><div class="settings-panel-top"><span>SYSTEM STATUS</span><span class="orange-led-text">● LOCAL</span></div><div class="settings-device"><div class="settings-device-circle"><span>V<span style="color:var(--orange)">.</span></span></div><div><strong>Vocabulary</strong><span>PERSONAL WORD STORAGE</span><small>Данные хранятся на устройстве</small></div></div><div class="settings-device-bottom">STORAGE MODULE <span>LOCAL / 01</span></div></div>
  <div class="card settings-card"><div class="card-head"><span>УПРАВЛЕНИЕ ДАННЫМИ</span><span class="micro-badge">BACKUP</span></div><div class="setting-row"><div><b>Экспорт словаря</b><div class="sub">Скачать резервную копию JSON</div></div><button class="secondary" onclick="exportData()">Экспорт ↗</button></div><div class="setting-row"><div><b>Импорт словаря</b><div class="sub">Восстановить из файла</div></div><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт ↙</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="setting-row"><div><b>Очистить словарь</b><div class="sub">Удалить все записи без возврата</div></div><button class="outline danger-control" onclick="clearData()">Очистить</button></div></div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.2</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.3</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -1754,7 +1769,44 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet"><div class="sheet-top"><h2>Карточка слова</h2><button class="close" onclick="closeDetail()">×</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const CATS=['Семья и родственники','Дом и интерьер','Еда и рестораны','Путешествия','Общение','Работа и профессия','Эмоции и чувства','Природа','Здоровье','Другое'];let db=JSON.parse(localStorage.getItem('vocabulary-db')||'{"words":[],"phrases":[]}');if(!db.words)db={words:[],phrases:[]};let sortAsc=true,activeCat='Все',practiceItems=[],practiceIndex=0,practiceMode='flash',flipped=false,correctCount=0;let selectedPracticeCategory=0,activePracticeCategory='Все слова',carouselPointerStart=null,carouselDragged=false;let flashAwaitingNext=false,flashTransitioning=false,flashDragState=null,timedLaunching=false;let timedMode=false,timedDuration=60,activeTimedDuration=60,timedSessionActive=false,timedEndsAt=0,timedInterval=null,lastTimerSecond=null,timedDragState=null,timedDragConsumed=false;
-const $=id=>document.getElementById(id);function persist(){localStorage.setItem('vocabulary-db',JSON.stringify(db));renderAll()}function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+const $=id=>document.getElementById(id);
+const PIXEL_PATTERNS={
+  gear:['0011100','0110110','1100011','1011101','1011101','1100011','0110110','0011100'],
+  plus:['0001000','0001000','0001000','1111111','0001000','0001000','0001000'],
+  search:['0011100','0100010','1000001','1001001','1000101','0100011','0011101'],
+  arrowRight:['0010000','0001100','1111111','0001100','0010000'],
+  arrowLeft:['0000100','0011000','1111111','0011000','0000100'],
+  arrowDown:['0001000','0001000','0011100','1111111','0011100','0001000','0001000'],
+  arrowDiag:['0000001','0000011','0000110','1001100','1111000','0110000','0010000'],
+  play:['1100000','1111000','1111110','1111000','1100000'],
+  timer:['0011100','0100010','1001101','1011011','1000001','0100010','0011100'],
+  home:['0001000','0011100','0111110','1111111','1100011','1100011','1111111'],
+  book:['1111100','1100110','1100011','1111110','1100011','1100110','1111100'],
+  chat:['0111110','1100011','1100011','1111111','0111110','0011000','0010000'],
+  cards:['0111110','1100011','1111111','0111110','0011111','0110011','1111111','0111110'],
+  keyboard:['1111111','1000001','1011101','1011101','1011101','1000001','1111111'],
+  quiz:['0111110','1100011','0000110','0011100','0011000','0000000','0011000'],
+  sparkle:['0010100','1011101','0111110','1111111','0111110','1011101','0010100'],
+  close:['1100011','0110110','0011100','0011100','0110110','1100011'],
+  dots:['0000000','0011100','0011100','0000000','0011100','0011100','0000000','0011100','0011100']
+};
+function pixelIcon(name,extra=''){const rows=PIXEL_PATTERNS[name]||PIXEL_PATTERNS.sparkle;const h=rows.length,w=Math.max(...rows.map(r=>r.length));let dots='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='1')dots+='<circle cx="'+(x*10+5)+'" cy="'+(y*10+5)+'" r="3.1"></circle>'}));return '<svg class="pixel-icon '+extra+'" viewBox="0 0 '+(w*10)+' '+(h*10)+'" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+dots+'</svg>'}
+function setPixel(el,name){if(el)el.innerHTML=pixelIcon(name)}
+function enhanceStaticPixelIcons(){
+  setPixel(document.querySelector('.device-settings-symbol'),'gear');
+  document.querySelectorAll('.quick-plus,.head-action,.fab').forEach(el=>setPixel(el,'plus'));
+  document.querySelectorAll('.search-icon').forEach(el=>setPixel(el,'search'));
+  setPixel(document.querySelector('.callout-decal'),'arrowDiag');
+  setPixel(document.querySelector('.control-round'),'arrowRight');
+  document.querySelectorAll('.mode .mi').forEach((el,i)=>setPixel(el,['cards','quiz','keyboard'][i]||'sparkle'));
+  document.querySelectorAll('.device-settings-symbol,.quick-plus,.head-action,.search-icon,.callout-decal,.control-round,.mode .mi,.fab').forEach(el=>el.setAttribute('aria-hidden','true'));
+  document.querySelectorAll('.nav button[data-page]').forEach(btn=>{const page=btn.dataset.page,host=btn.querySelector('.ni');if(host)setPixel(host,{home:'home',dictionary:'book',phrases:'chat',practice:'cards',settings:'gear'}[page]||'sparkle')});
+  document.querySelectorAll('.close').forEach(el=>setPixel(el,'close'));
+  const modalCheck=document.querySelector('#modal .secondary.full');if(modalCheck)modalCheck.innerHTML='Проверить английское слово '+pixelIcon('arrowDiag');
+  const settingButtons=[...document.querySelectorAll('#settings .secondary')];if(settingButtons[0])settingButtons[0].innerHTML='Экспорт '+pixelIcon('arrowDiag');if(settingButtons[1])settingButtons[1].innerHTML='Импорт '+pixelIcon('arrowLeft');
+  const recentLink=document.querySelector('.recent-card .link');if(recentLink)recentLink.innerHTML='Смотреть все '+pixelIcon('arrowDiag');
+  const modeHints=[...document.querySelectorAll('.mode small')];if(modeHints[0])modeHints[0].innerHTML='Вспоминай перевод '+pixelIcon('arrowRight');if(modeHints[1])modeHints[1].innerHTML='Найди верный вариант '+pixelIcon('arrowRight');if(modeHints[2])modeHints[2].innerHTML='Введи слово самостоятельно '+pixelIcon('arrowRight');
+}function persist(){localStorage.setItem('vocabulary-db',JSON.stringify(db));renderAll()}function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function updateNavSlider(){
   const inner=document.querySelector('.nav-inner'),active=inner?.querySelector('button.active'),slider=inner?.querySelector('.nav-slider');
   if(!active||!slider||document.querySelector('.nav.is-dragging'))return;
@@ -1931,15 +1983,15 @@ function renderPracticeCategoryCarousel(){
  const names=practiceCategoryList();selectedPracticeCategory=Math.max(0,Math.min(selectedPracticeCategory,names.length-1));
  const cards=names.map(practiceCategoryMeta),selected=cards[selectedPracticeCategory];
  const cardHtml=cards.map((item,i)=>`<button type="button" class="category-card is-hidden" style="--tone-a:${item.a};--tone-b:${item.b};--tone-c:${item.c}" onclick="categoryCardClick(${i},event)" onpointerdown="categoryCardPointerDown(event,${i})" onpointermove="categoryCardPointerMove(event)" onpointerup="categoryCardPointerUp(event)" onpointercancel="categoryCardPointerCancel(event)" aria-pressed="${i===selectedPracticeCategory}">
-  <span class="category-center-icon" aria-hidden="true">▤</span><span class="category-kicker">COLLECTION / ${String(i+1).padStart(2,'0')}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">↓</span></button>`).join('');
- host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">‹</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary()" aria-label="Открыть словарь">···</button></div>
+  <span class="category-center-icon" aria-hidden="true">${pixelIcon('cards')}</span><span class="category-kicker">COLLECTION / ${String(i+1).padStart(2,'0')}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">${pixelIcon('arrowDown')}</span></button>`).join('');
+ host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">${pixelIcon('arrowLeft')}</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary()" aria-label="Открыть словарь">${pixelIcon('dots')}</button></div>
  <div class="focus-ambient" aria-hidden="true"></div>
  <div class="carousel-stage" id="categoryCarousel" role="group" aria-label="Категории" tabindex="0" onpointerdown="carouselPointerDown(event)" onpointerup="carouselPointerUp(event)" onpointercancel="carouselPointerCancel()" onkeydown="carouselKeydown(event)">${cardHtml}
  <div class="magnetic-stream" aria-hidden="true"><svg viewBox="0 0 340 280" preserveAspectRatio="none"><defs><linearGradient id="beamGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".06"/><stop offset=".55" stop-color="#ffc46c" stop-opacity=".58"/><stop offset="1" stop-color="#ffbc4d" stop-opacity=".84"/></linearGradient><filter id="beamBlur"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#beamBlur)" opacity=".8"><path d="M38 2 C78 100 94 204 95 277 L245 277 C246 195 256 106 304 2Z" fill="url(#beamGlow)"/></g><path d="M45 0 C87 76 96 175 104 275" fill="none" stroke="#ffdb8d" stroke-width="5" opacity=".70"/><path d="M296 0 C256 76 246 175 236 275" fill="none" stroke="#ffe3a0" stroke-width="5" opacity=".70"/><path d="M84 0 C114 98 129 211 130 278" fill="none" stroke="#ffda86" stroke-width="2" opacity=".42"/><path d="M259 0 C229 99 213 211 210 278" fill="none" stroke="#ffd478" stroke-width="2" opacity=".42"/></svg></div>
  <div class="activation-drive" id="activationDrive" aria-hidden="true"><div class="drive-caption">ПЕРЕТАЩИ КАРТОЧКУ</div><div class="drive-slot" id="activationDriveSlot"></div></div></div>
- <div class="focus-bottom" id="categorySelection"><div class="carousel-controls" id="carouselControls"><button class="carousel-arrow" onclick="movePracticeCategory(-1)">‹</button><div class="carousel-dots">${cards.map((_,i)=>`<button class="carousel-dot ${i===selectedPracticeCategory?'active':''}" aria-label="Категория ${i+1}" onclick="selectPracticeCategory(${i})"></button>`).join('')}</div><button class="carousel-arrow" onclick="movePracticeCategory(1)">›</button></div><div class="focus-category-name" id="selectedCategoryName">${esc(selected.name)}</div><div id="selectedCategoryCount" class="focus-category-count">${wordCountLabel(selected.count)}</div>
- <div id="selectedCategoryHint" class="focus-hint"></div><div class="selection-actions"><button class="primary category-start" id="selectedCategoryAction" onclick="beginFlashPractice()">Начать</button><button class="timed-mode-button" id="timedModeButton" onclick="toggleTimedMode(true)">◷ На время</button></div>
- <div id="timedOptions" class="timed-options hidden"><div class="timed-mode-caption">◷ &nbsp; РЕЖИМ НА ВРЕМЯ</div><div class="duration-choices"><button class="duration-choice" data-duration="30" onclick="setTimedDuration(30)">30 сек</button><button class="duration-choice" data-duration="60" onclick="setTimedDuration(60)">60 сек</button><button class="duration-choice" data-duration="90" onclick="setTimedDuration(90)">90 сек</button></div><button class="reference-start" onclick="startTimedFromButton()"><span aria-hidden="true">▶</span> Start</button><button class="timed-cancel" onclick="toggleTimedMode(false)">Обычный режим</button></div></div></div>`;
+ <div class="focus-bottom" id="categorySelection"><div class="carousel-controls" id="carouselControls"><button class="carousel-arrow" onclick="movePracticeCategory(-1)">${pixelIcon('arrowLeft')}</button><div class="carousel-dots">${cards.map((_,i)=>`<button class="carousel-dot ${i===selectedPracticeCategory?'active':''}" aria-label="Категория ${i+1}" onclick="selectPracticeCategory(${i})"></button>`).join('')}</div><button class="carousel-arrow" onclick="movePracticeCategory(1)">${pixelIcon('arrowRight')}</button></div><div class="focus-category-name" id="selectedCategoryName">${esc(selected.name)}</div><div id="selectedCategoryCount" class="focus-category-count">${wordCountLabel(selected.count)}</div>
+ <div id="selectedCategoryHint" class="focus-hint"></div><div class="selection-actions"><button class="primary category-start" id="selectedCategoryAction" onclick="beginFlashPractice()">Начать</button><button class="timed-mode-button" id="timedModeButton" onclick="toggleTimedMode(true)">${pixelIcon('timer')}На время</button></div>
+ <div id="timedOptions" class="timed-options hidden"><div class="timed-mode-caption">${pixelIcon('timer')}РЕЖИМ НА ВРЕМЯ</div><div class="duration-choices"><button class="duration-choice" data-duration="30" onclick="setTimedDuration(30)">30 сек</button><button class="duration-choice" data-duration="60" onclick="setTimedDuration(60)">60 сек</button><button class="duration-choice" data-duration="90" onclick="setTimedDuration(90)">90 сек</button></div><button class="reference-start" onclick="startTimedFromButton()">${pixelIcon('play')}Start</button><button class="timed-cancel" onclick="toggleTimedMode(false)">Обычный режим</button></div></div></div>`;
  requestAnimationFrame(updatePracticeCategoryCarousel);
 }
 function updatePracticeCategoryCarousel(){
@@ -1953,7 +2005,7 @@ function updatePracticeCategoryCarousel(){
     card.className='category-card '+pos;
     card.setAttribute('aria-pressed',String(i===selectedPracticeCategory));
     const footer=card.querySelector('.category-card-footer span:first-child');if(footer)footer.textContent=timedMode&&i===selectedPracticeCategory?'ЗАЖМИ И ПОТЯНИ ВНИЗ':'ВЫБЕРИ КАТЕГОРИЮ';
-    const footerIcon=card.querySelector('.category-card-footer span:last-child');if(footerIcon)footerIcon.textContent=timedMode&&i===selectedPracticeCategory?'↓':'↗';
+    const footerIcon=card.querySelector('.category-card-footer span:last-child');if(footerIcon)footerIcon.innerHTML=timedMode&&i===selectedPracticeCategory?pixelIcon('arrowDown'):pixelIcon('arrowDiag');
   });
   stage.classList.toggle('timer-mode',timedMode);stage.style.setProperty('--charge','0');
   $('carouselControls')?.classList.toggle('hidden',timedMode);
@@ -2090,7 +2142,7 @@ function finishTimedPractice(reason){
   const attempted=Math.min(practiceIndex+((flashAwaitingNext||flashTransitioning)?1:0),practiceItems.length),total=practiceItems.length;flashAwaitingNext=false;flashTransitioning=false;
   const title=reason==='time'?'Время вышло!':'Все карточки пройдены!';
   const subtitle=reason==='time'?'Раунд завершён. Отличная работа!':'Ты успел пройти всю подборку до окончания времени.';
-  $('practiceArea').innerHTML=`<div class="timer-result"><div class="timer-result-icon">◷</div><div class="eyebrow">${esc(activePracticeCategory)} · ${activeTimedDuration} СЕКУНД</div><h2>${title}</h2><div class="sub">${subtitle}</div><div class="timer-result-stats"><div class="timer-result-stat"><strong>${correctCount}</strong><span>Знаю</span></div><div class="timer-result-stat"><strong>${attempted}/${total}</strong><span>Карточек пройдено</span></div></div><div class="sub">Можно повторить раунд или выбрать другую категорию.</div></div><button class="primary full" onclick="repeatTimedPractice()">Повторить раунд</button><button class="outline full" style="margin-top:9px" onclick="returnToCategoryPicker()">Выбрать другую категорию</button>`;
+  $('practiceArea').innerHTML=`<div class="timer-result"><div class="timer-result-icon">${pixelIcon('timer')}</div><div class="eyebrow">${esc(activePracticeCategory)} · ${activeTimedDuration} СЕКУНД</div><h2>${title}</h2><div class="sub">${subtitle}</div><div class="timer-result-stats"><div class="timer-result-stat"><strong>${correctCount}</strong><span>Знаю</span></div><div class="timer-result-stat"><strong>${attempted}/${total}</strong><span>Карточек пройдено</span></div></div><div class="sub">Можно повторить раунд или выбрать другую категорию.</div></div><button class="primary full" onclick="repeatTimedPractice()">Повторить раунд</button><button class="outline full" style="margin-top:9px" onclick="returnToCategoryPicker()">Выбрать другую категорию</button>`;
 }
 function repeatTimedPractice(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');selectedPracticeCategory=Math.max(0,practiceCategoryList().indexOf(activePracticeCategory));timedMode=true;$('practiceArea').classList.add('hidden');$('flashCategoryPicker').classList.remove('hidden');renderPracticeCategoryCarousel();window.scrollTo({top:0,behavior:'instant'});toast('Потяни карточку в светящийся слот, чтобы начать новый раунд')}
 function returnToCategoryPicker(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');stopTimedClock();timedSessionActive=false;timedMode=false;$('practiceArea').classList.add('hidden');$('flashCategoryPicker').classList.remove('hidden');renderPracticeCategoryCarousel();$('flashCategoryPicker').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -2099,7 +2151,7 @@ function closePracticeSession(){flashAwaitingNext=false;flashTransitioning=false
 function renderPractice(){
   let area=$('practiceArea'),x=practiceItems[practiceIndex];
   if(timedSessionActive&&Date.now()>=timedEndsAt){finishTimedPractice('time');return}
-  if(!x){if(timedSessionActive){finishTimedPractice('complete');return}area.innerHTML=`<div class="flash"><div style="font-size:38px">🎉</div><h2>Тренировка завершена!</h2><div class="sub">Правильных ответов: ${correctCount} из ${practiceItems.length}</div></div><button class="primary full" onclick="${practiceMode==='flash'?'beginFlashPractice()':`startPractice('${practiceMode}')`}">Повторить</button>${practiceMode==='flash'?'<button class="outline full" style="margin-top:9px" onclick="showFlashCategoryPicker()">Выбрать другую категорию</button>':''}`;return}
+  if(!x){if(timedSessionActive){finishTimedPractice('complete');return}area.innerHTML=`<div class="flash"><div style="font-size:38px;line-height:0;display:flex;justify-content:center">${pixelIcon('sparkle')}</div><h2>Тренировка завершена!</h2><div class="sub">Правильных ответов: ${correctCount} из ${practiceItems.length}</div></div><button class="primary full" onclick="${practiceMode==='flash'?'beginFlashPractice()':`startPractice('${practiceMode}')`}">Повторить</button>${practiceMode==='flash'?'<button class="outline full" style="margin-top:9px" onclick="showFlashCategoryPicker()">Выбрать другую категорию</button>':''}`;return}
   let count=practiceItems.length;
   const closeButton=`<button class="muted-btn" onclick="closePracticeSession()">Закрыть</button>`;
   const timerHeader=timedSessionActive?`<div class="timed-practice-head"><span class="timed-practice-label">НА ВРЕМЯ · ${esc(activePracticeCategory)}</span><span class="timer-pill" id="practiceTimer">${formatTimer(Math.max(0,(timedEndsAt-Date.now())/1000))}</span></div><div class="timer-progress"><span id="practiceTimerProgress" style="width:100%"></span></div>`:`<div class="progress"><span style="width:${practiceIndex/count*100}%"></span></div>`;
@@ -2109,18 +2161,18 @@ function renderPractice(){
     const indexText=timedSessionActive?'НА ВРЕМЯ · '+esc(activePracticeCategory):'КАРТОЧКИ · '+esc(activePracticeCategory);
     const timeText=timedSessionActive?`<div class="swipe-timer-wrap"><span class="timer-pill" id="practiceTimer">${formatTimer(Math.max(0,(timedEndsAt-Date.now())/1000))}</span><div class="timer-progress"><span id="practiceTimerProgress" style="width:100%"></span></div></div>`:'';
     const progressPct=practiceIndex/practiceItems.length*100;
-    area.innerHTML=`<div class="swipe-session-head"><button class="glass-circle" type="button" onclick="closePracticeSession()" aria-label="Закрыть тренировку">‹</button><div class="swipe-session-title">${indexText}<span class="swipe-session-sub">${practiceIndex+1} / ${count}</span></div><span class="glass-circle session-endcap" aria-hidden="true">✦</span></div>
+    area.innerHTML=`<div class="swipe-session-head"><button class="glass-circle" type="button" onclick="closePracticeSession()" aria-label="Закрыть тренировку">${pixelIcon('arrowLeft')}</button><div class="swipe-session-title">${indexText}<span class="swipe-session-sub">${practiceIndex+1} / ${count}</span></div><span class="glass-circle session-endcap" aria-hidden="true">${pixelIcon('sparkle')}</span></div>
        <div class="swipe-progress"><span style="width:${progressPct}%"></span></div>${timeText}
        <div class="swipe-deck" id="swipeDeck" data-drag="none"><div class="swipe-ambient"></div><div class="swipe-deck-back back-two"></div><div class="swipe-deck-back"></div>
-         <div class="swipe-edge left"><div class="edge-symbol">←<small>Не знаю</small></div></div>
-         <div class="swipe-edge right"><div class="edge-symbol">→<small>Знаю</small></div></div>
+         <div class="swipe-edge left"><div class="edge-symbol"><span class="pixel-glyph">${pixelIcon('arrowLeft')}</span><small>Не знаю</small></div></div>
+         <div class="swipe-edge right"><div class="edge-symbol"><span class="pixel-glyph">${pixelIcon('arrowRight')}</span><small>Знаю</small></div></div>
          <div class="swipe-card" id="swipeCard" role="button" tabindex="0" aria-label="${esc(x.term)}. Смахни вправо, если знаешь, или влево, чтобы узнать перевод" onpointerdown="flashPointerDown(event)" onpointermove="flashPointerMove(event)" onpointerup="flashPointerUp(event)" onpointercancel="flashPointerCancel(event)" onkeydown="flashCardKeydown(event)">
           <div class="swipe-word">${esc(x.term)}</div>
           <div class="swipe-answer"><div class="translation">${esc(x.translation)}</div>${x.transcription?`<div class="transcription">${esc(x.transcription)}</div>`:''}</div></div>
        </div>
        <div class="swipe-help" id="flashHelp">Вправо — знаю · Влево — покажи перевод</div>
-       <div class="swipe-actions" id="flashActions"><button type="button" class="swipe-action unknown" onclick="swipeFlash('unknown')">← Не знаю</button><button type="button" class="swipe-action known" onclick="swipeFlash('known')">Знаю →</button></div>
-       <button class="primary swipe-next hidden" id="flashNext" onclick="continueAfterReveal()">Следующее слово →</button>`;
+       <div class="swipe-actions" id="flashActions"><button type="button" class="swipe-action unknown" onclick="swipeFlash('unknown')"><span class="pixel-glyph">${pixelIcon('arrowLeft')}</span>Не знаю</button><button type="button" class="swipe-action known" onclick="swipeFlash('known')">Знаю<span class="pixel-glyph" style="margin:0 0 0 8px">${pixelIcon('arrowRight')}</span></button></div>
+       <button class="primary swipe-next hidden" id="flashNext" onclick="continueAfterReveal()">Следующее слово <span class="pixel-glyph" style="margin:0 0 0 8px">${pixelIcon('arrowRight')}</span></button>`;
     if(timedSessionActive)updateTimedTimer();
     return;
   }
@@ -2203,7 +2255,7 @@ function flashCardKeydown(e){if(e.key==='ArrowRight'){e.preventDefault();swipeFl
 function rateAnswer(ok){if(timedSessionActive&&Date.now()>=timedEndsAt){finishTimedPractice('time');return}let x=practiceItems[practiceIndex];if(ok){x.correct=(x.correct||0)+1;x.level=Math.min(5,(x.level||0)+1);correctCount++}else{x.level=Math.max(0,(x.level||0)-1)}persist();practiceIndex++;flipped=false;if(timedSessionActive&&practiceIndex>=practiceItems.length){finishTimedPractice('complete');return}renderPractice()}function chooseAnswer(id,correct,btn){let buttons=[...$('practiceArea').querySelectorAll('.answer')];buttons.forEach(b=>b.disabled=true);if(id===correct){btn.classList.add('correct');correctCount++;let x=db.words.find(x=>x.id===correct);x.correct=(x.correct||0)+1;x.level=Math.min(5,(x.level||0)+1)}else{btn.classList.add('wrong');let right=db.words.find(x=>x.id===correct);right.level=Math.max(0,(right.level||0)-1);buttons.find(b=>b.textContent===right.translation)?.classList.add('correct')}persist();setTimeout(()=>{practiceIndex++;renderPractice()},850)}function checkTyped(){let x=practiceItems[practiceIndex],v=$('typedAnswer').value.trim().toLowerCase();let ok=v===x.term.toLowerCase();$('typedResult').innerHTML=ok?'<span style="color:var(--green);font-weight:700">Верно! Отличная работа.</span>':`<span style="color:#c45b5b">Правильный ответ: <b>${esc(x.term)}</b></span>`;if(ok){x.correct=(x.correct||0)+1;x.level=Math.min(5,(x.level||0)+1);correctCount++}else{x.level=Math.max(0,(x.level||0)-1)}persist();setTimeout(()=>{practiceIndex++;renderPractice()},1100)}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vocabulary-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена')}function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.words)||!Array.isArray(d.phrases))throw Error();if(!confirm('Импортировать данные? Текущий словарь будет заменён.'))return;db=d;persist();toast('Словарь восстановлен')}catch(err){toast('Не удалось прочитать файл резервной копии')}e.target.value=''};r.readAsText(f)}function clearData(){if(!confirm('Точно удалить все слова и фразы? Сначала сделай экспорт.'))return;db={words:[],phrases:[]};persist();toast('Словарь очищен')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timedSessionActive)updateTimedTimer()});
-function renderDictionaryInit(){renderDictionary()}renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixelIcons();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 /* 1.2: pressure feedback. Delegation also applies to newly generated word/action buttons. */
 (function installTactilePress(){
