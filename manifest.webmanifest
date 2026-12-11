@@ -1,11 +1,11 @@
 {
   "name": "Vocabulary",
   "short_name": "Vocabulary",
-  "description": "Твой личный английский словарь с плавными карточками и тренировками",
+  "description": "Vocabulary · личный английский словарь в стилистике industrial hardware",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#100c0b",
-  "theme_color": "#100c0b",
+  "background_color": "#F2F2F2",
+  "theme_color": "#F2F2F2",
   "icons": [
     {
       "src": "icon-192.png",

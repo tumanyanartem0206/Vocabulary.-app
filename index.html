@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100c0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F2F2F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -1344,22 +1344,336 @@ body:has(#practice.flash-focus) .top,body:has(#practice.flash-focus) .nav,body:h
 }
 @media(prefers-reduced-motion:reduce){.focus-scene.is-timed .magnetic-stream{transition:none!important;}}
 
+
+/* Vocabulary Industrial Edition */
+/* VOCABULARY / INDUSTRIAL EDITION 1.1 — neutral monochrome surfaces */
+:root {
+  color-scheme:light!important;
+  --bg:#F2F2F2;--card:#FFFFFF;--ink:#202020;--muted:#777777;
+  --line:#D7D7D7;--blue:#FF6A2A;--bluebg:#FFE9DF;
+  --orange:#FF6A2A;--green:#424242;--purple:#5C5C5C;--pink:#6F6F6F;
+  --shadow:0 3px 0 #CDCDCD,0 8px 17px rgba(0,0,0,.065);
+  --shadow-lift:0 5px 0 #C4C4C4,0 10px 24px rgba(0,0,0,.10);
+  --radius-xs:8px;--radius-control:13px;--radius-icon:13px;
+  --radius-card:19px;--radius-large:24px;--radius-floating:18px;
+  --radius-nav-item:12px;--radius-sheet:24px;--radius-pill:999px;
+}
+html {background:#F2F2F2!important;color-scheme:light!important;touch-action:manipulation;}
+body,body::before {background:#F2F2F2!important;color:#202020!important;}
+body {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;letter-spacing:-.025em;}
+.app {max-width:680px;padding:env(safe-area-inset-top) 18px calc(124px + env(safe-area-inset-bottom));}
+button,input,textarea,select{ -webkit-tap-highlight-color:transparent; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FF6A2A!important;outline-offset:3px;}
+.top {padding:19px 0 23px;align-items:center;}
+.brand-group {display:flex;align-items:center;gap:12px;}
+.brand-logo {position:relative;display:grid;place-items:center;flex:none;width:47px;height:47px;border-radius:13px;background:#050505;color:#fff;font-family:"Arial Black",Arial,sans-serif;font-size:33px;font-weight:1000;letter-spacing:-.15em;padding-right:9px;box-shadow:0 3px 0 #9c9c9c;}
+.brand-dot {position:absolute;width:8px;height:8px;background:#FF6A2A;border-radius:50%;right:7px;bottom:10px;}
+.eyebrow,.section-overline,.hardware-label,.metric-small,.metric-caption,.micro-label,.console-tag,.console-footer-top,.console-hatch,.stat-code,.stat-label,.quick-index,.search-key,.micro-badge,.mode-index,.callout-copy small,.intro-live,.intro-screen-lines,.intro-center>span:last-child,.intro-bottom,.settings-panel-top,.settings-device-bottom,.settings-device small,.about-serial span,.recent-card .card-head,.list-card .card-head,.settings-card .card-head,.about-card .card-head {font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace!important;letter-spacing:.07em!important;font-weight:700!important;}
+.eyebrow{font-size:9px!important;color:#787878!important;text-transform:uppercase;}
+.brand {color:#111!important;font-size:25px!important;font-weight:850!important;letter-spacing:-.85px!important;margin-top:3px;}
+.brand-stop,.title-dot{color:#FF6A2A;}
+.device-settings {position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;border:1px solid #CDCDCD;background:linear-gradient(145deg,#fff,#E4E4E4);box-shadow:inset 0 1px 0 #fff,0 3px 0 #c4c4c4;color:#292929;}
+.device-settings-symbol{font-size:21px;}
+.device-indicator{position:absolute;right:7px;top:7px;width:5px;height:5px;background:#FF6A2A;border-radius:50%;}
+.page.active{animation:none!important;}
+.section-overline,.hardware-label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#777;font-size:10px;margin:6px 1px 13px;text-transform:uppercase;}
+.section-overline>span:last-child,.hardware-label>span:last-child {color:#9A9A9A;}
+.live-led,.led {display:inline-block;width:7px;height:7px;border-radius:50%;background:#A5A5A5;box-shadow:inset 0 1px rgba(255,255,255,.7);}
+.live-led,.led-orange{background:#FF6A2A;box-shadow:0 0 0 2px #FFE2D4;}
+.section-title{font-size:34px!important;font-weight:850;letter-spacing:-1.3px!important;margin:0 0 3px;color:#1b1b1b;}
+.section-sub{font-size:13px;color:#777;}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px;}
+.head-action {width:50px;height:50px;flex:none;border:1px solid #CECECE;border-radius:16px;background:#FF6A2A;color:white;font-size:30px;font-weight:400;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #CF4F1D;}
+.sub,.card .sub{color:#777!important;}
+.card,.stat,.quick button,.mode,.suggestions,.category-selection{background:#fff!important;border:1px solid #D7D7D7!important;color:#202020!important;box-shadow:var(--shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.card {padding:17px;border-radius:19px;margin-bottom:16px;}
+.card-head{font-size:12px!important;font-weight:800;letter-spacing:.015em;color:#303030;align-items:center;}
+.card-head .link{font-size:12px;}
+.link {color:#FF6A2A!important;font-weight:800;background:transparent;}
+/* home dashboard styled as a precision instrument */
+.hero.hardware-console{display:block;position:relative;margin:0 0 21px;padding:20px 21px 17px;border:1px solid #161616!important;border-radius:23px;background:#262626!important;color:#fff!important;box-shadow:0 5px 0 #141414,0 12px 24px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.11)!important;}
+.hero.hardware-console::after{display:none!important;}
+.console-top {display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid #444;padding-bottom:12px;}
+.micro-label{color:#AFAFAF;font-size:10px;}
+.console-tag{display:flex;gap:6px;align-items:center;color:#B1B1B1;font-size:9px;border:1px solid #535353;padding:5px 8px;border-radius:7px;}
+.console-tag b{color:#FF6A2A;}
+.console-main{display:grid;grid-template-columns:1fr 132px;gap:10px;align-items:center;padding:22px 0 19px;}
+.metric-small{color:#C1C1C1;font-size:11px;}
+.hero-num{color:#FFF!important;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:clamp(72px,19vw,108px)!important;font-weight:800!important;line-height:1!important;letter-spacing:-7px!important;margin:6px 0 0!important;font-variant-numeric:tabular-nums;}
+.metric-caption{color:#8e8e8e;font-size:10px;margin-top:5px;}
+.gauge-module{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.gauge-ring{--pct:0%;width:116px;height:116px;padding:11px;border-radius:50%;background:conic-gradient(#FF6A2A var(--pct),#565656 var(--pct) 100%);box-shadow:0 0 0 4px #363636,inset 0 2px 3px rgba(0,0,0,.5);}
+.gauge-center{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;border-radius:50%;background:#242424;border:1px solid #686868;box-shadow:inset 0 3px 6px rgba(0,0,0,.6);}
+.gauge-center strong{font-size:24px;color:#fff;line-height:1;font-weight:750;}
+.gauge-center span{font-size:8px;font-family:ui-monospace,Consolas,monospace;color:#AFAFAF;margin-top:8px;letter-spacing:.08em;}
+.gauge-mark{font:700 8px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#959595;}
+.console-footer {border-top:1px solid #444;padding-top:13px;}
+.console-footer-top{display:flex;justify-content:space-between;color:#D2D2D2;font-size:9px;margin-bottom:9px;}
+.console-footer-top span:last-child{color:#FF6A2A;}
+.console-footer .progress {height:9px;margin:0!important;border:1px solid #515151;border-radius:3px;background:#111!important;overflow:hidden;}
+.console-footer .progress>span{display:block;height:100%;background:#FF6A2A!important;border-radius:1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transition:none;}
+.console-hatch{display:flex;justify-content:space-between;margin-top:10px;color:#656565;font-size:9px;}
+.hardware-label{margin:22px 1px 11px;color:#525252;font-size:10px;}
+.stats{gap:9px;margin-bottom:16px;}
+.stat {padding:12px 12px 13px;border-radius:15px;min-height:110px;box-shadow:0 3px 0 #CDCDCD!important;}
+.stat-code{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#8E8E8E;margin-bottom:9px;}
+.stat-num{font-size:31px;color:#292929!important;font-variant-numeric:tabular-nums;line-height:1.04;font-weight:850;}
+.stat-label{font-size:9px;color:#7a7a7a;margin-top:6px;white-space:nowrap;}
+.practice-callout{display:flex;align-items:center;gap:14px;padding:14px 14px;margin:17px 0 24px;border:1px solid #CCC;border-radius:17px;background:#E5E5E5;box-shadow:inset 0 2px 5px rgba(0,0,0,.035),0 2px 0 #D0D0D0;}
+.callout-decal{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;background:#292929;color:#FF6A2A;font-size:28px;box-shadow:inset 0 2px 2px #101010;}
+.callout-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px;}
+.callout-copy small{color:#888;font-size:9px;}
+.callout-copy b{font-size:15px;}
+.callout-copy>span{font-size:11px;color:#6b6b6b;line-height:1.3;}
+.control-round{flex:none;width:43px;height:43px;border-radius:13px;background:#FF6A2A;color:#fff;font-size:24px;box-shadow:0 3px 0 #CD4F1B;}
+.quick{gap:11px;}
+.quick button{padding:14px;min-height:142px;border-radius:17px;transform:none!important;transition:none!important;text-align:left;}
+.quick button::after{display:none;}
+.quick-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:19px;}
+.quick-index{font-size:9px;color:#888;}
+.quick-plus{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:#FF6A2A;color:white;font-size:24px;box-shadow:0 3px 0 #C84B1A;}
+.quick strong{font-size:16px;letter-spacing:-.5px;}
+.quick small{font-size:12px!important;color:#888!important;}
+.recent-card{margin-top:23px!important;}
+.recent-card .card-head{margin-bottom:13px;color:#585858;font-size:10px!important;}
+/* list, search and suggestions */
+.search{height:56px;padding:0 14px;margin:0 0 15px;border:1px solid #D0D0D0!important;border-radius:15px!important;background:#E7E7E7!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.065),0 1px 0 #fff!important;backdrop-filter:none!important;}
+.search input{padding:13px 0!important;color:#292929!important;font-size:15px;}
+.search input::placeholder{color:#939393!important;}
+.search-icon{color:#434343;font-size:26px;line-height:1;}
+.search-key{font:700 9px ui-monospace,Consolas,monospace;color:#9e9e9e;border-left:1px solid #CDCDCD;padding-left:9px;}
+.filters{gap:8px;padding-bottom:15px;}
+.chip {flex:none;padding:10px 13px;border:1px solid #D1D1D1!important;border-radius:10px!important;background:#fff!important;color:#595959!important;box-shadow:0 2px 0 #D0D0D0!important;font-size:12px;font-weight:750;transform:none!important;animation:none!important;}
+.chip.selected{border-color:#FF6A2A!important;background:#FF6A2A!important;color:white!important;box-shadow:0 2px 0 #C84A17!important;}
+.list-card{padding:13px 12px!important;border-radius:19px!important;}
+.list-card>.card-head{margin:3px 7px 12px!important;padding:4px 0 10px!important;border-bottom:1px solid #E1E1E1;font-size:11px!important;letter-spacing:.07em;}
+.sorting-button{border:1px solid #D2D2D2!important;background:#F2F2F2!important;border-radius:9px!important;padding:7px 10px!important;color:#333!important;font-family:ui-monospace,Consolas,monospace!important;}
+.entry {width:100%;display:flex;align-items:center;gap:13px;margin:0 0 7px;padding:12px 12px;border:1px solid #DFDFDF!important;border-radius:12px!important;background:#F6F6F6!important;box-shadow:inset 0 1px 0 #fff!important;text-align:left;color:#202020;transform:none!important;animation:none!important;cursor:pointer;min-height:66px;}
+.entry:last-child{margin-bottom:0;border-bottom:1px solid #DFDFDF!important;}
+.entry:active {background:#EBEBEB!important;transform:none!important;}
+.letter{flex:0 0 41px;width:41px;height:41px;border-radius:10px;background:#292929!important;color:#FF6A2A!important;font:800 17px ui-monospace,Consolas,monospace;box-shadow:inset 0 2px 4px rgba(0,0,0,.4);}
+.entry-main{display:flex;flex-direction:column;min-width:0;}
+.entry-word{display:block;font-size:17px;font-weight:800;letter-spacing:-.5px;color:#232323;}
+.entry-translation{display:block;font-size:12px;color:#777!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.entry-right{flex:none;font-size:17px;color:#A0A0A0!important;padding:3px;}
+.empty{color:#858585!important;font-size:13px;}
+.suggestions{padding:16px!important;margin-bottom:18px!important;border:1px solid #D3D3D3!important;background:#E5E5E5!important;border-radius:17px!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.025)!important;}
+.suggestions::after{display:none!important;}
+.suggestions .card-head{font:800 10px ui-monospace,Consolas,monospace!important;color:#383838;}
+.suggestions .card-head span:last-child{font-family:Arial,sans-serif!important;color:#888;}
+.suggestion-row {animation:none!important;min-height:58px;padding:9px 0;border-top:1px solid #D0D0D0!important;}
+.suggestion-row.is-replacing{opacity:0;transform:translateX(-6px);transition:opacity .15s ease,transform .15s ease;}
+.suggestion-row.is-appearing{animation:none!important;}
+.suggestion-main{min-width:0;}
+.suggestion-word{font-size:15px;color:#252525;}
+.suggestion-translation{color:#777!important;font-size:12px;}
+.suggestion-add{flex:none;padding:9px 12px!important;border:1px solid #D3541D!important;border-radius:10px!important;background:#FF6A2A!important;color:white!important;font:700 11px Arial,sans-serif!important;box-shadow:0 2px 0 #BA4919!important;}
+/* common controls & form */
+.primary {background:#FF6A2A!important;color:#fff!important;border:1px solid #E85C22!important;border-radius:13px!important;box-shadow:0 3px 0 #C64B18!important;}
+.secondary {background:#292929!important;color:#fff!important;border:1px solid #444!important;border-radius:12px!important;box-shadow:0 2px 0 #111!important;}
+.outline,.answer {background:#F3F3F3!important;color:#2C2C2C!important;border:1px solid #CECECE!important;border-radius:12px!important;box-shadow:0 2px 0 #D0D0D0!important;}
+button.primary:disabled,.secondary:disabled{opacity:.5;}
+.fab {right:max(22px,calc((100vw - 680px)/2 + 22px));bottom:calc(103px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:16px;border:1px solid #D6521D;background:#FF6A2A!important;color:#fff!important;font-size:28px;box-shadow:0 4px 0 #CA4D1D,0 8px 15px rgba(0,0,0,.15)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;}
+.nav {bottom:calc(10px + env(safe-area-inset-bottom));width:min(610px,calc(100% - 24px));padding:6px;background:#292929!important;border:1px solid #444!important;border-radius:19px!important;box-shadow:0 4px 0 #0F0F0F,0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565656!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.nav::before{display:none!important;}
+.nav-inner{gap:4px;}
+.nav-slider{display:none!important;}
+.nav button {min-height:57px;gap:2px;border-radius:12px!important;color:#929292!important;background:#333!important;box-shadow:inset 0 1px 0 #454545!important;font-size:10px;font-weight:650;transition:none!important;padding:7px 1px!important;position:relative;}
+.nav button .ni{height:25px;line-height:24px;font-size:22px;display:grid;place-items:center;}
+.nav button.active {background:#464646!important;color:#fff!important;box-shadow:inset 0 1px 0 #666!important;}
+.nav button.active::after {content:"";position:absolute;top:0;left:25%;right:25%;height:3px;background:#FF6A2A;border-radius:0 0 4px 4px;}
+.nav button.active .ni{transform:none!important;filter:none!important;}
+.nav-icon{display:block;width:21px;height:21px;}
+.nav-caption{display:block;white-space:nowrap;font-size:10px;}
+.modal.show {background:rgba(0,0,0,.54)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;}
+.sheet{border:1px solid #C9C9C9!important;background:#F2F2F2!important;color:#222!important;border-radius:22px 22px 17px 17px!important;box-shadow:0 20px 50px rgba(0,0,0,.24),inset 0 1px #fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:translateY(25px)!important;filter:none!important;transition:transform .20s ease!important;}
+.modal.show .sheet{transform:translateY(0)!important;}
+.sheet::before{display:none!important;}
+.sheet-top{padding:0 0 13px;border-bottom:1px solid #D4D4D4;}
+.sheet h2{color:#202020!important;font-size:24px;letter-spacing:-.7px;}
+.close{background:#292929!important;color:white!important;border:1px solid #444!important;border-radius:11px!important;box-shadow:0 2px 0 #111!important;}
+.field label{color:#575757!important;font:800 10px ui-monospace,Consolas,monospace!important;letter-spacing:.06em;}
+.field input,.field select,.field textarea{background:#E6E6E6!important;color:#222!important;border:1px solid #C9C9C9!important;border-radius:12px!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.065)!important;font-size:16px;}
+.field input::placeholder,.field textarea::placeholder{color:#999!important;}
+.field input:focus,.field select:focus,.field textarea:focus {border-color:#FF6A2A!important;background:#fff!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.02),0 0 0 3px rgba(255,106,42,.13)!important;}
+.field select option{background:white!important;color:#222!important;}
+.transcription-note{color:#777!important;}
+.loading-dot{background:#FF6A2A!important;}
+.pill {border:1px solid #CCC!important;background:#E3E3E3!important;color:#333!important;border-radius:8px!important;}
+.detail-word{color:#222!important;}
+.detail-trans{color:#555!important;}
+.toast{background:#292929!important;color:white;border:1px solid #4b4b4b!important;border-radius:12px!important;}
+/* practice landing & hardware choices */
+.practice-intro {padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 22px!important;}
+.intro-display {position:relative;padding:16px 18px 15px;border:1px solid #1b1b1b;border-radius:20px;background:#282828;color:#f5f5f5;box-shadow:0 4px 0 #161616,inset 0 1px 0 #555;}
+.intro-live{color:#FF6A2A;font-size:10px;}
+.intro-screen-lines{color:#878787;font-size:9px;float:right;}
+.intro-center{display:flex;align-items:baseline;gap:13px;margin:30px 0 20px;}
+.intro-number{font:800 76px -apple-system,Arial,sans-serif;line-height:.86;letter-spacing:-4px;color:#fff;}
+.intro-center>span:last-child{font-size:10px;color:#BEBEBE;max-width:90px;line-height:1.4;}
+.intro-bottom{display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #474747;color:#999;font-size:9px;}
+.mode-grid{grid-template-columns:1fr 1fr;gap:10px;perspective:none!important;}
+.mode{min-height:164px!important;padding:15px!important;border-radius:18px!important;transform:none!important;transition:none!important;}
+.mode::after{display:none!important;}
+.mode-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.mode-index{font-size:9px;color:#888;}
+.mode-led{width:7px;height:7px;border-radius:50%;background:#FF6A2A;box-shadow:0 0 0 2px #FFE9DF;}
+.mode .mi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#292929;color:#FF6A2A;font-size:26px;margin:0 0 13px;box-shadow:inset 0 2px 3px rgba(0,0,0,.3);}
+.mode b{color:#252525;font-size:15px;letter-spacing:-.3px;}
+.mode small{font-size:11px;color:#777!important;}
+.practice-knowledge{margin-top:20px!important;}
+/* settings */
+.settings-hero{margin:0 0 22px;padding:17px 19px 12px;border-radius:20px;border:1px solid #141414;background:#292929;color:#fff;box-shadow:0 4px 0 #151515;}
+.settings-panel-top{display:flex;justify-content:space-between;color:#aaa;font-size:10px;}
+.orange-led-text{color:#FF6A2A;}
+.settings-device{display:flex;align-items:center;gap:16px;padding:27px 2px 25px;}
+.settings-device-circle{flex:0 0 62px;width:62px;height:62px;border:1px solid #6c6c6c;border-radius:50%;background:#161616;box-shadow:0 0 0 5px #3a3a3a,inset 0 3px 6px #000;display:grid;place-items:center;}
+.settings-device-circle span{font:900 33px Arial,sans-serif;letter-spacing:-2px;color:white;}
+.settings-device>div:last-child{display:flex;flex-direction:column;gap:5px;}
+.settings-device strong{font-size:20px;}
+.settings-device>div>span{font-size:10px;font-family:ui-monospace,Consolas,monospace;color:#aaa;}
+.settings-device small{font-size:10px;color:#777;}
+.settings-device-bottom{display:flex;justify-content:space-between;border-top:1px solid #484848;padding-top:12px;font-size:9px;color:#8a8a8a;}
+.settings-device-bottom span{color:#FF6A2A;}
+.settings-card .card-head,.about-card .card-head{font-size:10px!important;}
+.setting-row{gap:9px;border-color:#E0E0E0!important;}
+.setting-row b{font-size:14px;}
+.setting-row .sub{font-size:11px;line-height:1.3;}
+.setting-row button{flex:none;min-width:91px;font-size:12px;padding:10px 10px;}
+.danger-control{color:#A84C35!important;}
+.about-serial {display:flex;align-items:center;justify-content:space-between;border:1px solid #DDD;background:#E5E5E5;border-radius:12px;padding:12px;margin-bottom:14px;}
+.about-serial span{font-size:9px;color:#777;}
+.about-serial strong{font:800 25px ui-monospace,Consolas,monospace;color:#FF6A2A;}
+/* category selection screen: one hardware control stage, neutral surfaces */
+.flash-focus{background:#F2F2F2!important;}
+.focus-scene,.focus-scene.is-timed {background:#E9E9E9!important;color:#262626!important;}
+.focus-scene::before,.focus-scene.is-timed::before{background:none!important;}
+.focus-ambient{display:none!important;}
+.focus-heading{left:18px;right:18px;}
+.focus-scene .picker-back{background:#fff!important;border:1px solid #D0D0D0!important;color:#292929!important;box-shadow:0 2px 0 #ccc!important;}
+.focus-label strong,.focus-scene.is-timed .focus-label strong{color:#232323!important;font-weight:800!important;}
+.focus-label span,.focus-scene.is-timed .focus-label span{color:#888!important;}
+.focus-scene .carousel-stage,.focus-scene .carousel-stage.timer-mode{background:transparent!important;}
+.focus-scene .category-card,.focus-scene.is-timed .category-card.is-center{background:#303030!important;border:2px solid #535353!important;color:#fff!important;border-radius:30px!important;box-shadow:0 4px 0 #151515,0 16px 30px rgba(0,0,0,.18),inset 0 1px 0 #686868!important;transform:translate3d(calc(-50% + var(--x,0px) + var(--drag-x,0px)),var(--drag-y,0px),calc(var(--z,0px) + var(--drag-z,0px))) rotateY(var(--ry,0deg)) scale(var(--scale,1)) scale(var(--drag-scale,1));}
+.focus-scene .category-card::before{background:linear-gradient(155deg,rgba(255,255,255,.08),transparent 40%)!important;}
+.focus-scene .category-center-icon,.focus-scene.is-timed .category-center-icon{display:grid!important;place-items:center;width:72px;height:72px;border:1px solid #5E5E5E;border-radius:18px;background:#202020;color:#FF6A2A!important;font-size:47px!important;filter:none!important;box-shadow:inset 0 2px 3px #111;}
+.focus-scene .category-kicker{display:block;font:800 10px ui-monospace,Consolas,monospace;color:#999;letter-spacing:.12em;}
+.focus-scene .category-name,.focus-scene.is-timed .category-name{color:#fff!important;text-shadow:none!important;font-size:clamp(22px,6vw,32px)!important;}
+.focus-scene .category-count,.focus-scene.is-timed .category-count{background:#474747!important;border:1px solid #686868!important;color:#EAEAEA!important;border-radius:11px!important;}
+.focus-scene .category-down,.focus-scene.is-timed .category-down{color:#FF6A2A!important;filter:none!important;}
+.focus-scene .category-card.is-center{border-color:#FF6A2A!important;box-shadow:0 4px 0 #151515,0 18px 45px rgba(0,0,0,.18),inset 0 1px 0 #676767!important;}
+.focus-scene .category-card.is-prev,.focus-scene .category-card.is-next{filter:grayscale(1) brightness(.84)!important;}
+.focus-scene .focus-category-name{color:#242424;font-weight:800;}
+.focus-scene .focus-category-count,.focus-scene .focus-hint{color:#777;}
+.focus-scene .carousel-arrow{border:1px solid #CBCBCB!important;background:white!important;color:#333!important;}
+.focus-scene .carousel-dot{background:#c9c9c9!important;}
+.focus-scene .carousel-dot.active{background:#FF6A2A!important;}
+.focus-scene .selection-actions .primary {background:#FF6A2A!important;}
+.focus-scene .timed-mode-button {border:1px solid #353535!important;background:#292929!important;color:white!important;box-shadow:0 2px 0 #161616!important;}
+.focus-scene.is-timed .category-card.is-center{border-color:#FF6A2A!important;box-shadow:0 5px 0 #181818,0 18px 40px rgba(0,0,0,.2),inset 0 1px #777!important;}
+.focus-scene.is-timed .category-card.is-center.is-armed{box-shadow:0 0 0 2px #FF6A2A,0 0 26px rgba(255,106,42,.38)!important;}
+.focus-scene.is-timed .category-card.is-center::before{background:none!important;}
+.focus-scene.is-timed .magnetic-stream{filter:hue-rotate(-28deg) saturate(.8)!important;}
+.focus-scene.is-timed .activation-drive .drive-slot,.focus-scene.is-timed .carousel-stage.is-pulling .drive-slot{border-color:#FF6A2A!important;background:#121212!important;box-shadow:0 0 0 3px rgba(255,106,42,.12),0 0 12px rgba(255,106,42,.28),inset 0 3px 6px #050505!important;}
+.focus-scene.is-timed .activation-drive .drive-slot::before{background:#FF6A2A!important;}
+.focus-scene.is-timed .activation-drive .drive-slot::after{background:rgba(255,106,42,.35)!important;}
+.focus-scene.is-timed .timed-mode-caption{color:#333!important;letter-spacing:.07em!important;font:800 12px ui-monospace,Consolas,monospace!important;}
+.focus-scene.is-timed .duration-choice {background:white!important;border:1px solid #CACACA!important;color:#333!important;border-radius:13px!important;box-shadow:0 2px 0 #CACACA!important;}
+.focus-scene.is-timed .duration-choice.active{background:#FF6A2A!important;border-color:#F25B1E!important;color:white!important;box-shadow:0 2px 0 #C94C1E!important;}
+.focus-scene.is-timed .reference-start{background:#292929!important;color:white!important;border:1px solid #444!important;border-radius:16px!important;box-shadow:0 4px 0 #151515!important;}
+.focus-scene.is-timed .reference-start>span{color:#FF6A2A;}
+.focus-scene.is-timed .timed-cancel{color:#777!important;opacity:1!important;}
+/* training session: monochrome physical cards, retained mechanics */
+#practiceArea.flash-session,.flash-focus #practiceArea{background:#E9E9E9!important;color:#272727!important;}
+.swipe-session-title{color:#252525!important;}
+.swipe-session-sub,.swipe-help{color:#777!important;}
+.swipe-progress {background:#D0D0D0!important;height:6px;}
+.swipe-progress>span,.timer-progress>span {background:#FF6A2A!important;box-shadow:none!important;}
+.swipe-deck-back {background:#D3D3D3!important;border:1px solid #BDBDBD!important;box-shadow:0 4px 0 #B1B1B1!important;}
+.swipe-ambient{display:none!important;}
+.swipe-card{background:#303030!important;border:2px solid #4C4C4C!important;border-radius:24px!important;box-shadow:0 5px 0 #121212,0 20px 35px rgba(0,0,0,.17),inset 0 1px 0 #626262!important;}
+.swipe-card::before{background:none!important;}
+.swipe-word{color:white!important;}
+.swipe-ipa{color:#AAA!important;}
+.swipe-answer{background:#202020!important;border:1px solid #595959!important;border-radius:14px!important;}
+.swipe-answer .translation{color:#fff!important;}
+.swipe-answer .transcription{color:#FF6A2A!important;}
+.swipe-edge.left{background:radial-gradient(ellipse at left,rgba(100,100,100,.18),transparent 78%)!important;color:#888!important;}
+.swipe-edge.right{background:radial-gradient(ellipse at right,rgba(255,106,42,.16),transparent 78%)!important;color:#FF6A2A!important;}
+.swipe-action.known{background:#FF6A2A!important;border-color:#E45A20!important;color:white!important;}
+.swipe-action.unknown{background:#E0E0E0!important;border-color:#C8C8C8!important;color:#292929!important;}
+.timer-pill{background:#292929!important;border:1px solid #555!important;color:#FF6A2A!important;box-shadow:none!important;}
+.timer-progress{background:#D2D2D2!important;}
+.answer.correct{background:#FF6A2A!important;color:#fff!important;}
+.answer.wrong{background:#dedede!important;color:#555!important;}
+/* device-friendly layout */
+@media (min-width:680px){.hero.hardware-console{padding:25px 28px 20px;}.console-main{grid-template-columns:1fr 165px;}.gauge-ring{width:132px;height:132px;}.brand-logo{width:49px;height:49px;}}
+@media (max-width:390px){.app{padding-left:15px;padding-right:15px;}.hero.hardware-console{padding:16px;}.console-main{grid-template-columns:1fr 108px;}.gauge-ring{width:98px;height:98px;padding:10px;}.gauge-center strong{font-size:20px;}.metric-small{font-size:9px;}.stat{padding:10px;}.stat-num{font-size:27px;}.stat-label{font-size:8px;}.device-settings{width:43px;height:43px;}.brand{font-size:23px!important;}.brand-logo{width:42px;height:42px;font-size:29px;}.brand-dot{width:7px;height:7px;right:6px;bottom:9px;}.nav-caption{font-size:9px;}.sheet{padding:17px;}.row2{grid-template-columns:1fr;gap:0;}.setting-row button{min-width:82px;}}
+@media(prefers-reduced-motion:reduce){.page.active,.hero-liquid .orb,.category-card,.suggestion-row{animation:none!important;}}
+/* Add actions are placed in the page headers: no floating control over content. */
+.fab {display:none!important;}
+
 </style></head>
 <body>
 <div class="app">
-<header class="top"><div><div class="eyebrow">ТВОЙ ЛИЧНЫЙ СЛОВАРЬ</div><div class="brand">Vocabulary<span style="color:var(--blue)">.</span></div></div><div class="avatar">✦</div></header>
-<section id="home" class="page active"><div class="hero"><div class="hero-liquid" aria-hidden="true"><span class="orb orb1"></span><span class="orb orb2"></span><span class="orb orb3"></span><span class="orb orb4"></span></div><div class="hero-row"><div class="sub">Мой словарный запас</div><div class="hero-bubble">✦ Мой прогресс</div></div><div class="hero-num" id="totalHero">0</div><div class="sub">слов и выражений в коллекции</div><div style="margin-top:20px" class="hero-row"><span class="sub">Выучено</span><b id="learnedHero">0%</b></div><div class="progress" style="background:#ffffff45;margin-top:8px"><span id="heroProgress" style="width:0%;background:white"></span></div></div>
-<div class="stats"><div class="stat"><div class="stat-num" id="statWords">0</div><div class="stat-label">Слова</div></div><div class="stat"><div class="stat-num" id="statPhrases">0</div><div class="stat-label">Фразы</div></div><div class="stat"><div class="stat-num" id="statReview">0</div><div class="stat-label">На повторение</div></div></div>
-<div class="card"><div class="card-head"><span>Продолжить обучение</span><button class="link" onclick="showPage('practice')">Тренировка →</button></div><div style="display:flex;align-items:center;gap:14px"><div style="font-size:30px">🎯</div><div style="flex:1"><b>Небольшие шаги каждый день</b><div class="sub" style="margin-top:4px">Повторяй слова, чтобы они оставались в памяти.</div></div></div></div>
-<div class="card-head" style="padding:4px 2px 10px"><span>Быстрый доступ</span></div><div class="quick"><button onclick="openForm('word')"><div class="ico" style="background:#edf2ff;color:#4778e8">＋</div><strong>Новое слово</strong><small>Добавить в словарь</small></button><button onclick="openForm('phrase')"><div class="ico" style="background:#f5efff;color:#9170d8">❞</div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
-<div class="card" style="margin-top:14px"><div class="card-head"><span>Недавно добавлено</span><button class="link" onclick="showPage('dictionary')">Весь словарь →</button></div><div id="recentList"></div></div></section>
-<section id="dictionary" class="page"><div class="section-title">Словарь</div><div class="search"><span>⌕</span><input id="wordSearch" placeholder="Поиск слова или перевода..." oninput="renderDictionary()"></div><div class="filters" id="categoryFilters"></div><div id="categorySuggestions"></div><div class="card" style="padding:5px 16px"><div class="card-head" style="padding:12px 0 4px;margin:0"><span id="dictCount">Все слова</span><button class="link" onclick="toggleSort()" id="sortLabel">A–Z ↕</button></div><div id="wordList"></div></div></section>
-<section id="phrases" class="page"><div class="section-title">Фразы и выражения</div><div class="search"><span>⌕</span><input id="phraseSearch" placeholder="Найти фразу..." oninput="renderPhrases()"></div><div id="phraseList" class="card" style="padding:5px 16px"></div></section>
-<section id="practice" class="page"><div class="section-title">Тренировка</div><div class="card practice-intro"><div class="card-head"><span>Твоя подготовка</span><span style="color:var(--green);font-size:12px">● В своём темпе</span></div><div style="display:flex;align-items:center;gap:15px"><div style="font-size:35px">🧠</div><div><b>Закрепляй знания</b><div class="sub" style="margin-top:4px">Выбери режим и потренируй слова из своего словаря.</div></div></div></div><div class="mode-grid"><button class="mode" onclick="startPractice('flash')"><div class="mi">🃏</div><b>Карточки</b><small>Вспоминай перевод</small></button><button class="mode" onclick="startPractice('choice')"><div class="mi">☑️</div><b>Выбор ответа</b><small>Проверь себя</small></button><button class="mode" onclick="startPractice('typing')"><div class="mi">⌨️</div><b>Написание</b><small>Вспомни английское слово</small></button></div><div id="flashCategoryPicker" class="flash-category-picker hidden"></div><div id="practiceArea" class="card hidden" style="margin-top:14px"></div><div class="card practice-knowledge" style="margin-top:14px"><div class="card-head"><span>Мои знания</span></div><div class="sub" id="knowledgeText">Добавь первые слова, чтобы увидеть статистику.</div></div></section>
-<section id="settings" class="page"><div class="section-title">Настройки</div><div class="card"><div class="card-head">Мои данные</div><div class="sub">Словарь хранится на этом устройстве. Регулярно сохраняй резервную копию.</div><div class="setting-row"><div><b>Экспорт словаря</b><div class="sub">Скачать файл JSON</div></div><button class="secondary" onclick="exportData()">Экспорт</button></div><div class="setting-row"><div><b>Импорт словаря</b><div class="sub">Восстановить из файла</div></div><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="setting-row"><div><b>Очистить словарь</b><div class="sub">Удалить все записи</div></div><button class="outline" onclick="clearData()">Очистить</button></div></div><div class="card"><div class="card-head">О Vocabulary</div><div class="sub">Версия 0.8 · Персональный английский словарь</div><div class="sub" style="margin-top:9px">Первый прототип. Данные сохраняются локально в браузере. Не очищай данные сайта без предварительного экспорта.</div></div></section>
+<header class="top">
+  <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary">V<span class="brand-dot"></span></div>
+  <div><div class="eyebrow">PERSONAL WORD SYSTEM / 01</div><div class="brand">Vocabulary<span class="brand-stop">.</span></div></div></div>
+  <button class="device-settings" type="button" aria-label="Настройки" onclick="showPage('settings')"><span class="device-indicator"></span><span class="device-settings-symbol">⚙</span></button>
+</header>
+<section id="home" class="page active">
+  <div class="section-overline"><span>01 — ОБЗОР</span><span><i class="live-led"></i> ЛОКАЛЬНАЯ БАЗА</span></div>
+  <div class="hero hardware-console">
+    <div class="console-top"><div class="micro-label">VOCABULARY / MEMORY BANK</div><div class="console-tag">DEVICE <b>01</b></div></div>
+    <div class="console-main"><div class="hero-metric"><div class="metric-small">ВСЕГО ЗАПИСЕЙ</div><div class="hero-num" id="totalHero">0</div><div class="metric-caption">Слова + фразы</div></div>
+      <div class="gauge-module"><div class="gauge-ring" id="heroGauge"><div class="gauge-center"><strong id="learnedHero">0%</strong><span>ВЫУЧЕНО</span></div></div><div class="gauge-mark">MEMORY LEVEL</div></div>
+    </div>
+    <div class="console-footer"><div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span><span>READY TO LEARN</span></div><div class="progress"><span id="heroProgress" style="width:0%"></span></div><div class="console-hatch"><span>■■ ■ ■■</span><span>VOC / 001</span></div></div>
+  </div>
+  <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-code">01 <span class="led led-orange"></span></div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></div>
+    <div class="stat"><div class="stat-code">02 <span class="led"></span></div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></div>
+    <div class="stat"><div class="stat-code">03 <span class="led"></span></div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></div>
+  </div>
+  <div class="practice-callout"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><button class="control-round" onclick="showPage('practice')" aria-label="Перейти к тренировке">→</button></div>
+  <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
+  <div class="quick"><button onclick="openForm('word')"><div class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></div><strong>Новое слово</strong><small>Пополнить словарь</small></button><button onclick="openForm('phrase')"><div class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
+  <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="showPage('dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
+</section>
+<section id="dictionary" class="page">
+ <div class="section-overline"><span>02 — БАЗА СЛОВ</span><span class="capsule-serial">DATA / WORDS</span></div>
+ <div class="section-head"><div><div class="section-title">Словарь<span class="title-dot">.</span></div><div class="section-sub">Личная коллекция английских слов</div></div><button class="head-action" type="button" onclick="openForm('word')" aria-label="Добавить слово">＋</button></div>
+ <div class="search"><span class="search-icon">⌕</span><input id="wordSearch" placeholder="Поиск слова или перевода..." oninput="renderDictionary()" autocomplete="off"><span class="search-key">FIND</span></div>
+ <div class="filters" id="categoryFilters"></div>
+ <div id="categorySuggestions"></div>
+ <div class="card list-card"><div class="card-head"><span id="dictCount">Все слова</span><button class="link sorting-button" onclick="toggleSort()" id="sortLabel">A–Z ↕</button></div><div id="wordList"></div></div>
+</section>
+<section id="phrases" class="page">
+ <div class="section-overline"><span>03 — PHRASE BANK</span><span>DATA / PHRASES</span></div>
+ <div class="section-head"><div><div class="section-title">Фразы<span class="title-dot">.</span></div><div class="section-sub">Выражения, которые стоит запомнить</div></div><button class="head-action" onclick="openForm('phrase')" aria-label="Добавить фразу">＋</button></div>
+ <div class="search"><span class="search-icon">⌕</span><input id="phraseSearch" placeholder="Найти фразу..." oninput="renderPhrases()"><span class="search-key">FIND</span></div>
+ <div class="card list-card phrase-module"><div class="card-head"><span>МОИ ВЫРАЖЕНИЯ</span><span class="micro-badge">TEXT / 02</span></div><div id="phraseList"></div></div>
+</section>
+<section id="practice" class="page">
+ <div class="section-overline"><span>04 — ТРЕНИРОВКА</span><span><i class="live-led"></i> STUDY SYSTEM</span></div>
+ <div class="section-head"><div><div class="section-title">Тренировка<span class="title-dot">.</span></div><div class="section-sub">Выбери способ проверки знаний</div></div></div>
+ <div class="card practice-intro"><div class="intro-display"><span class="intro-live">● SYSTEM READY</span><span class="intro-screen-lines">MEMORY TRAINING / 01</span><div class="intro-center"><span class="intro-number">03</span><span>ДОСТУПНЫХ РЕЖИМА</span></div><div class="intro-bottom"><span>ENG / RUS</span><span>FLASH / QUIZ / TYPE</span></div></div></div>
+ <div class="hardware-label"><span>ВЫБОР РЕЖИМА</span><span>CONTROL / 03</span></div>
+ <div class="mode-grid"><button class="mode" onclick="startPractice('flash')"><span class="mode-line"><span class="mode-index">01 / CARD</span><span class="mode-led"></span></span><div class="mi">▤</div><b>Карточки</b><small>Вспоминай перевод →</small></button><button class="mode" onclick="startPractice('choice')"><span class="mode-line"><span class="mode-index">02 / QUIZ</span><span class="mode-led"></span></span><div class="mi">⊞</div><b>Выбор ответа</b><small>Найди верный вариант →</small></button><button class="mode" onclick="startPractice('typing')"><span class="mode-line"><span class="mode-index">03 / TYPE</span><span class="mode-led"></span></span><div class="mi">⌨</div><b>Написание</b><small>Введи слово самостоятельно →</small></button></div>
+ <div id="flashCategoryPicker" class="flash-category-picker hidden"></div><div id="practiceArea" class="card hidden" style="margin-top:14px"></div>
+ <div class="card practice-knowledge"><div class="card-head">СТАТУС ИЗУЧЕНИЯ</div><div class="sub" id="knowledgeText">Добавь первые слова, чтобы увидеть статистику.</div></div>
+</section>
+<section id="settings" class="page">
+ <div class="section-overline"><span>05 — НАСТРОЙКИ</span><span>CONTROL / SYSTEM</span></div>
+ <div class="section-head"><div><div class="section-title">Настройки<span class="title-dot">.</span></div><div class="section-sub">Управление данными и приложением</div></div></div>
+ <div class="settings-hero"><div class="settings-panel-top"><span>SYSTEM STATUS</span><span class="orange-led-text">● LOCAL</span></div><div class="settings-device"><div class="settings-device-circle"><span>V<span style="color:var(--orange)">.</span></span></div><div><strong>Vocabulary</strong><span>PERSONAL WORD STORAGE</span><small>Данные хранятся на устройстве</small></div></div><div class="settings-device-bottom">STORAGE MODULE <span>LOCAL / 01</span></div></div>
+ <div class="card settings-card"><div class="card-head"><span>УПРАВЛЕНИЕ ДАННЫМИ</span><span class="micro-badge">BACKUP</span></div><div class="setting-row"><div><b>Экспорт словаря</b><div class="sub">Скачать резервную копию JSON</div></div><button class="secondary" onclick="exportData()">Экспорт ↗</button></div><div class="setting-row"><div><b>Импорт словаря</b><div class="sub">Восстановить из файла</div></div><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт ↙</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="setting-row"><div><b>Очистить словарь</b><div class="sub">Удалить все записи без возврата</div></div><button class="outline danger-control" onclick="clearData()">Очистить</button></div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.1</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+</section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
-<nav class="nav"><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni">⌂</span>Главная</button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni">▤</span>Словарь</button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni">❞</span>Фразы</button><button data-page="practice" onclick="showPage('practice')"><span class="ni">◉</span>Учить</button><button data-page="settings" onclick="showPage('settings')"><span class="ni">⚙</span>Ещё</button></div></nav>
+<nav class="nav" aria-label="Разделы Vocabulary"><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-top"><h2 id="formTitle">Новое слово</h2><button class="close" onclick="closeModal()">×</button></div><form id="entryForm" onsubmit="saveEntry(event)"><input type="hidden" id="entryType"><input type="hidden" id="entryId"><div class="field"><label id="termLabel">АНГЛИЙСКОЕ СЛОВО</label><input id="term" required placeholder="Например, nephew" autocomplete="off"></div><div class="field"><label>ПЕРЕВОД</label><input id="translation" required placeholder="Например, племянник"></div><div class="row2"><div class="field"><label>ТРАНСКРИПЦИЯ</label><input id="transcription" placeholder="/ˈnef.juː/"></div><div class="field"><label>КАТЕГОРИЯ</label><select id="category"></select></div></div><div class="transcription-note" id="transcriptionStatus">Транскрипция подставится автоматически после ввода слова.</div><div class="field"><label>ПРИМЕР ИСПОЛЬЗОВАНИЯ</label><textarea id="example" placeholder="My nephew is five years old."></textarea></div><div class="form-actions"><button type="button" class="outline" onclick="closeModal()">Отмена</button><button type="submit" class="primary">Сохранить</button></div><div style="margin-top:12px"><button type="button" class="secondary full" onclick="checkWord()">Проверить английское слово ↗</button><div class="sub" id="checkResult" style="margin:8px 3px 0"></div></div></form></div></div>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet"><div class="sheet-top"><h2>Карточка слова</h2><button class="close" onclick="closeDetail()">×</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -1417,8 +1731,8 @@ function closeModal(){$('modal').classList.remove('show')}
 async function fetchTranscription(){let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
 async function checkWord(){let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(r.ok){let j=await r.json();$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
 function renderAll(){renderHome();renderDictionary();renderPhrases();$('knowledgeText').textContent=db.words.length?`${db.words.filter(x=>x.level>=3).length} из ${db.words.length} слов отмечены как хорошо знакомые.`:'Добавь первые слова, чтобы увидеть статистику.'}
-function renderHome(){let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=pct+'%';$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(entryHTML).join('')||'<div class="empty"><div class="big">📖</div>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</div>'}
-function entryHTML(x){return `<div class="entry" onclick="openDetail('${x.id}')"><div class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</div><div class="entry-main"><div class="entry-word">${esc(x.term)}</div><div class="entry-translation">${esc(x.translation)}</div></div><div class="entry-right">›</div></div>`}
+function renderHome(){let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=pct+'%';$('heroGauge')?.style.setProperty('--pct',pct+'%');$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(entryHTML).join('')||'<div class="empty"><div class="big">📖</div>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</div>'}
+function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
 function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];$('categoryFilters').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'selected':''}" onclick="activeCat='${esc(c)}';renderDictionary()">${esc(c)}</button>`).join('');let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
 const CATEGORY_SUGGESTIONS={
 'Семья и родственники':[['niece','племянница'],['cousin','двоюродный брат / сестра'],['aunt','тётя'],['uncle','дядя'],['grandson','внук'],['granddaughter','внучка'],['relatives','родственники'],['siblings','братья и сёстры']],
@@ -1444,7 +1758,7 @@ function renderCategorySuggestions(){
   if(activeCat==='Все'){host.replaceChildren();return}
   const list=suggestionCandidates(activeCat).slice(0,5);
   if(!list.length){host.innerHTML='<div class="suggestions"><b>Подборка изучена</b><div class="sub" style="margin-top:5px">Добавь собственные слова или выбери другую тему.</div></div>';return}
-  host.innerHTML=`<div class="suggestions"><div class="card-head" style="margin-bottom:5px"><span>✦ Можешь добавить</span><span class="sub">${esc(activeCat)}</span></div><div class="sub" style="margin-bottom:8px">Новые идеи появляются после добавления, но в словарь попадают только по твоему выбору</div><div class="suggestion-rows">${list.map(suggestionRow).join('')}</div></div>`;
+  host.innerHTML=`<div class="suggestions"><div class="card-head" style="margin-bottom:5px"><span>ПОДБОРКА · НОВЫЕ СЛОВА</span><span class="sub">${esc(activeCat)}</span></div><div class="sub" style="margin-bottom:8px">Новые идеи появляются после добавления, но в словарь попадают только по твоему выбору</div><div class="suggestion-rows">${list.map(suggestionRow).join('')}</div></div>`;
   host.querySelectorAll('[data-suggestion]').forEach(row=>{
     row.querySelector('button').addEventListener('click',()=>{
       const entry=(CATEGORY_SUGGESTIONS[activeCat]||[]).find(x=>x[0]===row.dataset.suggestion);
@@ -1541,7 +1855,7 @@ function renderPracticeCategoryCarousel(){
  const names=practiceCategoryList();selectedPracticeCategory=Math.max(0,Math.min(selectedPracticeCategory,names.length-1));
  const cards=names.map(practiceCategoryMeta),selected=cards[selectedPracticeCategory];
  const cardHtml=cards.map((item,i)=>`<button type="button" class="category-card is-hidden" style="--tone-a:${item.a};--tone-b:${item.b};--tone-c:${item.c}" onclick="categoryCardClick(${i},event)" onpointerdown="categoryCardPointerDown(event,${i})" onpointermove="categoryCardPointerMove(event)" onpointerup="categoryCardPointerUp(event)" onpointercancel="categoryCardPointerCancel(event)" aria-pressed="${i===selectedPracticeCategory}">
-  <span class="category-center-icon">${item.emoji}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">↓</span></button>`).join('');
+  <span class="category-center-icon" aria-hidden="true">▤</span><span class="category-kicker">COLLECTION / ${String(i+1).padStart(2,'0')}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">↓</span></button>`).join('');
  host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">‹</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary()" aria-label="Открыть словарь">···</button></div>
  <div class="focus-ambient" aria-hidden="true"></div>
  <div class="carousel-stage" id="categoryCarousel" role="group" aria-label="Категории" tabindex="0" onpointerdown="carouselPointerDown(event)" onpointerup="carouselPointerUp(event)" onpointercancel="carouselPointerCancel()" onkeydown="carouselKeydown(event)">${cardHtml}
@@ -1549,7 +1863,7 @@ function renderPracticeCategoryCarousel(){
  <div class="activation-drive" id="activationDrive" aria-hidden="true"><div class="drive-caption">ПЕРЕТАЩИ КАРТОЧКУ</div><div class="drive-slot" id="activationDriveSlot"></div></div></div>
  <div class="focus-bottom" id="categorySelection"><div class="carousel-controls" id="carouselControls"><button class="carousel-arrow" onclick="movePracticeCategory(-1)">‹</button><div class="carousel-dots">${cards.map((_,i)=>`<button class="carousel-dot ${i===selectedPracticeCategory?'active':''}" aria-label="Категория ${i+1}" onclick="selectPracticeCategory(${i})"></button>`).join('')}</div><button class="carousel-arrow" onclick="movePracticeCategory(1)">›</button></div><div class="focus-category-name" id="selectedCategoryName">${esc(selected.name)}</div><div id="selectedCategoryCount" class="focus-category-count">${wordCountLabel(selected.count)}</div>
  <div id="selectedCategoryHint" class="focus-hint"></div><div class="selection-actions"><button class="primary category-start" id="selectedCategoryAction" onclick="beginFlashPractice()">Начать</button><button class="timed-mode-button" id="timedModeButton" onclick="toggleTimedMode(true)">◷ На время</button></div>
- <div id="timedOptions" class="timed-options hidden"><div class="timed-mode-caption">◷ &nbsp; Timed mode</div><div class="duration-choices"><button class="duration-choice" data-duration="30" onclick="setTimedDuration(30)">30 сек</button><button class="duration-choice" data-duration="60" onclick="setTimedDuration(60)">60 сек</button><button class="duration-choice" data-duration="90" onclick="setTimedDuration(90)">90 сек</button></div><button class="reference-start" onclick="startTimedFromButton()"><span aria-hidden="true">▶</span> Start</button><button class="timed-cancel" onclick="toggleTimedMode(false)">Обычный режим</button></div></div></div>`;
+ <div id="timedOptions" class="timed-options hidden"><div class="timed-mode-caption">◷ &nbsp; РЕЖИМ НА ВРЕМЯ</div><div class="duration-choices"><button class="duration-choice" data-duration="30" onclick="setTimedDuration(30)">30 сек</button><button class="duration-choice" data-duration="60" onclick="setTimedDuration(60)">60 сек</button><button class="duration-choice" data-duration="90" onclick="setTimedDuration(90)">90 сек</button></div><button class="reference-start" onclick="startTimedFromButton()"><span aria-hidden="true">▶</span> Start</button><button class="timed-cancel" onclick="toggleTimedMode(false)">Обычный режим</button></div></div></div>`;
  requestAnimationFrame(updatePracticeCategoryCarousel);
 }
 function updatePracticeCategoryCarousel(){
@@ -1562,15 +1876,15 @@ function updatePracticeCategoryCarousel(){
     if(diff===0)pos='is-center';else if(diff===-1)pos='is-prev';else if(diff===1)pos='is-next';else if(diff===-2)pos='is-far-prev';else if(diff===2)pos='is-far-next';
     card.className='category-card '+pos;
     card.setAttribute('aria-pressed',String(i===selectedPracticeCategory));
-    const footer=card.querySelector('.category-card-footer span:first-child');if(footer)footer.textContent=timedMode&&i===selectedPracticeCategory?'ЗАЖМИ И ПОТЯНИ ВНИЗ':'СМАХНИ ДЛЯ ВЫБОРА';
+    const footer=card.querySelector('.category-card-footer span:first-child');if(footer)footer.textContent=timedMode&&i===selectedPracticeCategory?'ЗАЖМИ И ПОТЯНИ ВНИЗ':'ВЫБЕРИ КАТЕГОРИЮ';
     const footerIcon=card.querySelector('.category-card-footer span:last-child');if(footerIcon)footerIcon.textContent=timedMode&&i===selectedPracticeCategory?'↓':'↗';
   });
   stage.classList.toggle('timer-mode',timedMode);stage.style.setProperty('--charge','0');
   $('carouselControls')?.classList.toggle('hidden',timedMode);
   $('categorySelection')?.classList.toggle('timed-active',timedMode);document.querySelector('.focus-scene')?.classList.toggle('is-timed',timedMode);
   $('timedOptions')?.classList.toggle('hidden',!timedMode);
-  $('pickerTitle').textContent=timedMode?'Vocabulary':'Выбери категорию';
-  $('pickerSubtitle').textContent=timedMode?'Start a timed flashcard session':'Смахивай карточки в стороны';
+  $('pickerTitle').textContent=timedMode?'Режим на время':'Выбери категорию';
+  $('pickerSubtitle').textContent=timedMode?'Подготовка тренировки':'Смахивай карточки в стороны';
   $('selectedCategoryName').textContent=selected.name;
   $('selectedCategoryCount').textContent=wordCountLabel(selected.count);
   $('selectedCategoryHint').textContent=timedMode?'Зажми карточку и перемести её в светящийся слот внизу.':(selected.count?'Карточки будут только из этой категории.':'В этой категории пока нет слов. Можно подобрать новые в словаре.');

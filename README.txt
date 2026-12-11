@@ -1,5 +1,30 @@
-Vocabulary v1.0 — Timed Cards visual redesign.
+VOCABULARY 1.1 — INDUSTRIAL EDITION
+===================================
 
-Upload all six files from this directory to the root of your existing GitHub Pages repository. Keep the same URL to preserve local words. Before updating, export your vocabulary as a backup.
+Что изменено
+- Полный редизайн: чистый нейтральный серый фон #F2F2F2, белые панели,
+  графит #292929 и оранжевый #FF6A2A.
+- Новая иконка Vocabulary: белая V и оранжевая точка на черном фоне.
+- Переработаны главный экран, словарь, фразы, тренировка, категории,
+  панель выбора времени, формы добавления и настройки.
+- Сохранены локальный словарь, транскрипция, подборки слов, режимы тренировки,
+  импорт и экспорт JSON, работа в режиме PWA.
+- Подборки новых слов НЕ добавляются автоматически в личный словарь.
 
-Timed mode: choose a category with saved words, choose On time, then hold and drag the card down into the illuminated oval. The glowing funnel is hidden until dragging starts; it follows the downward gesture. The Start button is an accessibility alternative to dragging.
+Как обновить GitHub Pages
+1. Открой GitHub: https://github.com/tumanyanartem0206/Vocabulary.-app
+2. Заранее открой Vocabulary -> Еще -> Экспорт словаря и сохрани файл JSON.
+3. Распакуй архив. В корень репозитория загрузи ПЯТЬ файлов:
+   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+   Замени существующие файлы с теми же именами. Не загружай только архив ZIP.
+4. Commit changes. Подожди завершения публикации GitHub Pages.
+5. Открой Vocabulary через Safari с интернетом и закрой/открой приложение.
+   При необходимости полностью закрой установленную PWA и открой снова.
+
+ВАЖНО
+- Данные остаются в localStorage под прежним ключом 'vocabulary-db'.
+- Не удаляй приложение с iPhone и не очищай данные сайта без экспорта.
+- Изменение адреса GitHub Pages приводит к использованию другого локального хранилища.
+- Автозаполнение транскрипции и проверка правописания требуют подключения к интернету.
+- Для установки на экран Домой открой опубликованный сайт в Safari и используй
+  Поделиться -> На экран Домой.
