@@ -1613,6 +1613,82 @@ button.primary:disabled,.secondary:disabled{opacity:.5;}
 /* Add actions are placed in the page headers: no floating control over content. */
 .fab {display:none!important;}
 
+
+/* Vocabulary Industrial 1.2 — frontal, perpendicular light and tactile controls.
+   Each light source is centred over its object; no offset shadows or warm/cool casts. */
+:root {
+  --ambient-micro: 0 0 7px rgba(0,0,0,.10), 0 0 16px rgba(0,0,0,.035);
+  --ambient-soft: 0 0 11px rgba(0,0,0,.105), 0 0 29px rgba(0,0,0,.055);
+  --ambient-raised: 0 0 14px rgba(0,0,0,.17), 0 0 38px rgba(0,0,0,.095), 0 0 64px rgba(0,0,0,.04);
+  --ambient-dark: 0 0 13px rgba(0,0,0,.23), 0 0 37px rgba(0,0,0,.14), 0 0 62px rgba(0,0,0,.055);
+  --ambient-recessed: inset 0 0 8px rgba(0,0,0,.12), inset 0 0 19px rgba(0,0,0,.035);
+  --ambient-tap: 0 0 4px rgba(0,0,0,.065), 0 0 12px rgba(0,0,0,.035), inset 0 0 7px rgba(0,0,0,.07);
+  --tap-curve: cubic-bezier(.20,.83,.26,1);
+}
+/* Raised panels and tactile modules — diffuse shadows in every direction. */
+body :is(.card,.stat,.suggestions,.category-selection,.practice-callout,.about-serial,.timer-result-stat) {
+  box-shadow: var(--ambient-soft) !important;
+}
+body :is(.hero.hardware-console,.intro-display,.settings-hero,.nav) {
+  box-shadow: var(--ambient-dark), inset 0 0 0 1px rgba(255,255,255,.075) !important;
+}
+body :is(.quick button,.mode,.entry,.chip,.sorting-button,.suggestion-add,.primary,.secondary,.outline,.answer,.close,.device-settings,.head-action,.control-round,.carousel-arrow,.timed-mode-button,.duration-choice,.reference-start,.swipe-action,.glass-circle,.picker-back,.muted-btn,.nav button,.quick-plus,.letter,.callout-decal,.mode .mi) {
+  box-shadow: var(--ambient-micro) !important;
+}
+/* Larger pressable elements need softer and wider shadows, not hard bottom lips. */
+body :is(.quick button,.mode,.head-action,.primary,.secondary,.reference-start,.swipe-action,.device-settings) {
+  box-shadow: var(--ambient-soft) !important;
+}
+body .focus-scene .category-card.is-center,
+body .focus-scene.is-timed .category-card.is-center {
+  box-shadow: var(--ambient-raised), inset 0 0 0 1px rgba(255,255,255,.06) !important;
+}
+body .swipe-card { box-shadow: var(--ambient-dark), inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+body .swipe-deck-back { box-shadow: var(--ambient-soft) !important; }
+body .settings-device-circle { box-shadow: 0 0 0 4px #3a3a3a, var(--ambient-recessed) !important; }
+body .gauge-ring {box-shadow:0 0 0 4px #363636, inset 0 0 7px rgba(0,0,0,.4) !important;}
+body :is(.search,.field input,.field select,.field textarea) {
+  box-shadow: var(--ambient-recessed) !important;
+}
+body .entry:hover {box-shadow: var(--ambient-soft) !important;}
+/* No shadows on labels, flush background elements, or decorative light. */
+body :is(.link,.hero-liquid,.nav-slider,.fab) {box-shadow:none!important;}
+/* Smooth, brief high-FPS press motion: small uniform translation/scale, no layout change.
+   Dynamic carousel cards are excluded because drag positioning owns their transform. */
+body button:not(.category-card):not(.carousel-dot) {
+  transition:transform 155ms var(--tap-curve),filter 155ms ease,box-shadow 210ms ease,background-color 170ms ease !important;
+  -webkit-tap-highlight-color:transparent;
+  backface-visibility:hidden;
+}
+body button:not(.category-card):not(.carousel-dot):is(:active,.is-pressing) {
+  transform:translate3d(0,1px,0) scale(.968) !important;
+  filter:brightness(.968) !important;
+  box-shadow:var(--ambient-tap) !important;
+}
+/* Inset/text and dial-size controls need less motion. */
+body :is(.link,.nav button,.chip,.carousel-arrow,.close,.sorting-button):is(:active,.is-pressing) {
+  transform:translate3d(0,0,0) scale(.975)!important;
+}
+body .link:is(:active,.is-pressing) {box-shadow:none!important;opacity:.73;}
+body .nav button.active:is(:active,.is-pressing),
+body .focus-scene.is-timed .reference-start:is(:active,.is-pressing) {
+  transform:translate3d(0,1px,0) scale(.965)!important;
+  filter:brightness(.95)!important;
+  box-shadow:var(--ambient-tap)!important;
+}
+body button:disabled {filter:none!important;transform:none!important;cursor:default;}
+/* Carousel/drag keeps its existing transform while communicating a gentle press. */
+body .category-card:not(.is-grabbed):not(.is-dragging):is(:active,.is-pressing) {--drag-scale:.978;}
+body .carousel-dot {
+  transition:width 330ms var(--tap-curve),background-color 220ms ease,opacity 220ms ease,transform 155ms var(--tap-curve)!important;
+}
+body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
+/* Respect system accessibility and turn press animations off for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  body button:not(.category-card),body .carousel-dot{transition:none!important;}
+  body button:is(:active,.is-pressing){transform:none!important;}
+}
+
 </style></head>
 <body>
 <div class="app">
@@ -1669,7 +1745,7 @@ button.primary:disabled,.secondary:disabled{opacity:.5;}
  <div class="section-head"><div><div class="section-title">Настройки<span class="title-dot">.</span></div><div class="section-sub">Управление данными и приложением</div></div></div>
  <div class="settings-hero"><div class="settings-panel-top"><span>SYSTEM STATUS</span><span class="orange-led-text">● LOCAL</span></div><div class="settings-device"><div class="settings-device-circle"><span>V<span style="color:var(--orange)">.</span></span></div><div><strong>Vocabulary</strong><span>PERSONAL WORD STORAGE</span><small>Данные хранятся на устройстве</small></div></div><div class="settings-device-bottom">STORAGE MODULE <span>LOCAL / 01</span></div></div>
  <div class="card settings-card"><div class="card-head"><span>УПРАВЛЕНИЕ ДАННЫМИ</span><span class="micro-badge">BACKUP</span></div><div class="setting-row"><div><b>Экспорт словаря</b><div class="sub">Скачать резервную копию JSON</div></div><button class="secondary" onclick="exportData()">Экспорт ↗</button></div><div class="setting-row"><div><b>Импорт словаря</b><div class="sub">Восстановить из файла</div></div><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт ↙</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="setting-row"><div><b>Очистить словарь</b><div class="sub">Удалить все записи без возврата</div></div><button class="outline danger-control" onclick="clearData()">Очистить</button></div></div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.1</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.2</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -2128,4 +2204,29 @@ function rateAnswer(ok){if(timedSessionActive&&Date.now()>=timedEndsAt){finishTi
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vocabulary-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия подготовлена')}function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.words)||!Array.isArray(d.phrases))throw Error();if(!confirm('Импортировать данные? Текущий словарь будет заменён.'))return;db=d;persist();toast('Словарь восстановлен')}catch(err){toast('Не удалось прочитать файл резервной копии')}e.target.value=''};r.readAsText(f)}function clearData(){if(!confirm('Точно удалить все слова и фразы? Сначала сделай экспорт.'))return;db={words:[],phrases:[]};persist();toast('Словарь очищен')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timedSessionActive)updateTimedTimer()});
 function renderDictionaryInit(){renderDictionary()}renderAll();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+/* 1.2: pressure feedback. Delegation also applies to newly generated word/action buttons. */
+(function installTactilePress(){
+  const live=new Map();
+  function release(pointerId,delay=0){
+    const el=live.get(pointerId);
+    if(!el)return;
+    live.delete(pointerId);
+    const since=performance.now()-(Number(el.dataset.pressStart)||0);
+    const remaining=Math.max(0,Math.min(135,115-since));
+    window.setTimeout(()=>{if(el.isConnected)el.classList.remove('is-pressing');},delay+remaining);
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(event.button!==0 && event.pointerType==='mouse')return;
+    const el=event.target.closest('button:not(.category-card)');
+    if(!el||el.disabled)return;
+    el.classList.add('is-pressing');
+    el.dataset.pressStart=String(performance.now());
+    live.set(event.pointerId,el);
+  },{passive:true,capture:true});
+  document.addEventListener('pointerup',event=>release(event.pointerId),{passive:true,capture:true});
+  document.addEventListener('pointercancel',event=>release(event.pointerId),{passive:true,capture:true});
+  window.addEventListener('blur',()=>{for(const [id] of live)release(id);});
+})();
+
 </script></body></html>
