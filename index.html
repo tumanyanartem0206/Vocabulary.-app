@@ -1704,6 +1704,93 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
 .swipe-action .pixel-glyph,.edge-symbol .pixel-glyph{display:inline-flex;align-items:center;justify-content:center;margin-inline:0 8px 0 0}
 .swipe-action .pixel-icon,.edge-symbol .pixel-icon{width:12px;height:12px}
 .device-settings-symbol,.quick-plus,.head-action,.search-icon,.callout-decal,.control-round,.close,.glass-circle,.category-center-icon,.category-down,.mi{line-height:0}
+
+/* Vocabulary 1.4 — compositor-first motion system (iOS Safari / 60–120 Hz adaptive). */
+:root { --motion-ease:cubic-bezier(.22,1,.36,1); --motion-return:cubic-bezier(.15,1.22,.28,1); }
+/* Keep inactive pages out of flow; animate between the two pages using snapshots. */
+.page.active {animation:none!important;}
+.page.active {view-transition-name:vocab-content;}
+@keyframes vocab-old-page {
+  from {opacity:1;transform:translate3d(0,0,0) scale(1);}
+  to {opacity:0;transform:translate3d(var(--page-exit-x,-12px),0,0) scale(.992);}
+}
+@keyframes vocab-new-page {
+  from {opacity:.15;transform:translate3d(var(--page-enter-x,20px),0,0) scale(.985);}
+  to {opacity:1;transform:translate3d(0,0,0) scale(1);}
+}
+::view-transition-old(vocab-content){animation:250ms cubic-bezier(.4,0,.7,1) both vocab-old-page;}
+::view-transition-new(vocab-content){animation:350ms var(--motion-ease) both vocab-new-page;}
+::view-transition-group(vocab-content){animation-duration:350ms;}
+/* The dark hardware navigation is still one surface; the orange marker is on a moving selector. */
+.nav-inner{isolation:isolate;}
+.nav-inner .nav-slider{
+  display:block!important;
+  position:absolute;left:0;top:3px;bottom:3px;
+  width:calc((100% - 16px)/5);
+  border:1px solid #676767;border-radius:11px;
+  background:linear-gradient(180deg,#535353,#424242);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 5px rgba(0,0,0,.08)!important;
+  pointer-events:none;z-index:0;
+  transform:translate3d(0,0,0);
+  transition:transform 420ms cubic-bezier(.2,.82,.22,1)!important;
+  will-change:transform;
+}
+.nav-inner .nav-slider::before{display:none!important;}
+.nav-inner .nav-slider::after{
+  content:"";position:absolute;top:-1px;left:23%;right:23%;height:3px;
+  border-radius:0 0 4px 4px;background:#FF6A2A;
+  box-shadow:0 0 7px rgba(255,106,42,.35);
+}
+.nav-inner button[data-page],.nav-inner button.active{
+  background:transparent!important;box-shadow:none!important;
+  transition:color 230ms ease!important;
+}
+.nav-inner button.active::after{display:none!important;}
+.nav-inner button[data-page] .ni{
+  transition:transform 380ms var(--motion-return),opacity 260ms ease!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+}
+.nav-inner button.active .ni{transform:translate3d(0,-1px,0) scale(1.075)!important;}
+.nav.is-dragging .nav-slider{transition:none!important;}
+/* Tactile press: only transform and opacity change on every frame, no expensive shadow/blur animation. */
+body button:not(.category-card):not(.carousel-dot):not(:disabled){
+  transform:translate3d(0,0,0) scale(1)!important;
+  transition:transform 410ms var(--motion-return),opacity 210ms ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+body button:not(.category-card):not(.carousel-dot):not(:disabled):is(:active,.is-pressing){
+  transform:translate3d(0,1px,0) scale(.951)!important;
+  transition-duration:115ms,125ms!important;
+  transition-timing-function:cubic-bezier(.26,.64,.28,1),ease!important;
+  opacity:.89;
+  filter:none!important;
+}
+
+body :is(.nav button,.link,.chip,.close,.sorting-button,.carousel-arrow):not(:disabled):is(:active,.is-pressing){
+  transform:translate3d(0,0,0) scale(.965)!important;
+}
+body .nav button.active .ni{transform:translate3d(0,-1px,0) scale(1.075)!important;}
+body .category-card:not(.is-grabbed):not(.is-dragging):is(:active,.is-pressing){--drag-scale:.978;}
+body .carousel-dot:not(:disabled){
+  transition:width 320ms var(--motion-ease),opacity 220ms ease,background-color 220ms ease,transform 320ms var(--motion-return)!important;
+}
+body .carousel-dot:is(:active,.is-pressing){transform:scale(.8)!important;}
+/* Sheets use a smooth transform-only entrance, rather than snapping in from the bottom. */
+.modal .sheet{
+  transform:translate3d(0,30px,0) scale(.983)!important;
+  opacity:.35;
+  transition:transform 360ms var(--motion-ease),opacity 270ms ease!important;
+}
+.modal.show .sheet{transform:translate3d(0,0,0) scale(1)!important;opacity:1;}
+@media (prefers-reduced-motion:reduce){
+  .page.active{view-transition-name:none!important;}
+  ::view-transition-old(vocab-content),::view-transition-new(vocab-content),::view-transition-group(vocab-content){animation:none!important;}
+  body button:not(.category-card):not(.carousel-dot),.nav-inner .nav-slider,.nav-inner button[data-page] .ni,.modal .sheet{
+    transition:none!important;animation:none!important;
+  }
+  body button:is(:active,.is-pressing){transform:none!important;opacity:1!important;}
+}
+
 </style></head>
 <body>
 <div class="app">
@@ -1760,7 +1847,7 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
  <div class="section-head"><div><div class="section-title">Настройки<span class="title-dot">.</span></div><div class="section-sub">Управление данными и приложением</div></div></div>
  <div class="settings-hero"><div class="settings-panel-top"><span>SYSTEM STATUS</span><span class="orange-led-text">● LOCAL</span></div><div class="settings-device"><div class="settings-device-circle"><span>V<span style="color:var(--orange)">.</span></span></div><div><strong>Vocabulary</strong><span>PERSONAL WORD STORAGE</span><small>Данные хранятся на устройстве</small></div></div><div class="settings-device-bottom">STORAGE MODULE <span>LOCAL / 01</span></div></div>
  <div class="card settings-card"><div class="card-head"><span>УПРАВЛЕНИЕ ДАННЫМИ</span><span class="micro-badge">BACKUP</span></div><div class="setting-row"><div><b>Экспорт словаря</b><div class="sub">Скачать резервную копию JSON</div></div><button class="secondary" onclick="exportData()">Экспорт ↗</button></div><div class="setting-row"><div><b>Импорт словаря</b><div class="sub">Восстановить из файла</div></div><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт ↙</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="setting-row"><div><b>Очистить словарь</b><div class="sub">Удалить все записи без возврата</div></div><button class="outline danger-control" onclick="clearData()">Очистить</button></div></div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.3</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.4</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -1809,9 +1896,11 @@ function enhanceStaticPixelIcons(){
 }function persist(){localStorage.setItem('vocabulary-db',JSON.stringify(db));renderAll()}function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function updateNavSlider(){
   const inner=document.querySelector('.nav-inner'),active=inner?.querySelector('button.active'),slider=inner?.querySelector('.nav-slider');
-  if(!active||!slider||document.querySelector('.nav.is-dragging'))return;
+  if(!inner||!active||!slider||document.querySelector('.nav.is-dragging'))return;
+  // Width is set only when layout changes; movement is purely transform-based.
+  const width=active.offsetWidth;
+  if(Math.abs((Number(slider.dataset.width)||0)-width)>.5){slider.style.width=width+'px';slider.dataset.width=String(width)}
   slider.style.transform=`translate3d(${active.offsetLeft}px,0,0)`;
-  slider.style.width=active.offsetWidth+'px';
 }
 /* Drag the glass lens directly across the navigation like a physical pill. */
 (function setupGlassDock(){
@@ -1837,7 +1926,7 @@ function updateNavSlider(){
     target=closestAt(e.clientX);
     if(!target)return;
     const bounds=inner.getBoundingClientRect(),x=Math.max(0,Math.min(inner.clientWidth-target.offsetWidth,e.clientX-bounds.left-target.offsetWidth/2));
-    slider.style.transform=`translate3d(${x}px,0,0)`;slider.style.width=target.offsetWidth+'px';
+    slider.style.transform=`translate3d(${x}px,0,0)`;
     tabs().forEach(b=>b.classList.toggle('active',b===target));
   });
   function finish(e){if(e.pointerId!==pointer)return;pointer=null;
@@ -1852,7 +1941,42 @@ function updateNavSlider(){
   nav.addEventListener('click',e=>{if(window.__dockSuppressClick){e.stopImmediatePropagation();e.preventDefault();}},true);
 })();
 window.addEventListener('resize',updateNavSlider,{passive:true});window.addEventListener('load',()=>requestAnimationFrame(updateNavSlider));
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('fab').style.display=['home','dictionary','phrases'].includes(p)?'block':'none';if(p==='dictionary')renderDictionary();if(p==='phrases')renderPhrases();if(p==='home')renderHome();if(p!=='practice')$('practice').classList.remove('flash-focus');requestAnimationFrame(updateNavSlider)}
+let activePageTransition=null;
+const wantsReducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function commitPageSwitch(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
+  document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+  $('fab').style.display=['home','dictionary','phrases'].includes(p)?'block':'none';
+  if(p==='dictionary')renderDictionary();
+  if(p==='phrases')renderPhrases();
+  if(p==='home')renderHome();
+  if(p!=='practice')$('practice').classList.remove('flash-focus');
+  window.scrollTo(0,0);
+  requestAnimationFrame(updateNavSlider);
+}
+function showPage(p){
+  if(!$(p)||!$(p).classList.contains('page'))return;
+  if(document.querySelector('.page.active')?.id===p){requestAnimationFrame(updateNavSlider);return;}
+  if(activePageTransition?.skipTransition)activePageTransition.skipTransition();
+  const order=['home','dictionary','phrases','practice','settings'];
+  const current=document.querySelector('.page.active')?.id||'home';
+  const forward=order.indexOf(p)>=order.indexOf(current);
+  document.documentElement.style.setProperty('--page-enter-x',forward?'20px':'-20px');
+  document.documentElement.style.setProperty('--page-exit-x',forward?'-12px':'12px');
+  // View Transitions uses pre/post layout snapshots and compositor animations.
+  // Fallback uses Web Animations, still only touching transform/opacity.
+  if(document.startViewTransition&&!wantsReducedMotion()){
+    const vt=document.startViewTransition(()=>commitPageSwitch(p));
+    activePageTransition=vt;
+    vt.finished.finally(()=>{if(activePageTransition===vt)activePageTransition=null}).catch(()=>{});
+  }else{
+    commitPageSwitch(p);
+    if(!wantsReducedMotion())$(p).animate([
+      {opacity:.22,transform:`translate3d(${forward?15:-15}px,0,0) scale(.988)`},
+      {opacity:1,transform:'translate3d(0,0,0) scale(1)'}
+    ],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+}
 let transcriptionRequest=0;
 function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
 function closeModal(){$('modal').classList.remove('show')}
@@ -2257,28 +2381,40 @@ function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'appli
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timedSessionActive)updateTimedTimer()});
 function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixelIcons();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
-/* 1.2: pressure feedback. Delegation also applies to newly generated word/action buttons. */
+/* 1.4: delegate tactile feedback, including dynamically generated controls. */
 (function installTactilePress(){
-  const live=new Map();
-  function release(pointerId,delay=0){
-    const el=live.get(pointerId);
-    if(!el)return;
-    live.delete(pointerId);
-    const since=performance.now()-(Number(el.dataset.pressStart)||0);
-    const remaining=Math.max(0,Math.min(135,115-since));
-    window.setTimeout(()=>{if(el.isConnected)el.classList.remove('is-pressing');},delay+remaining);
+  const active=new Map(), cleanupTimers=new WeakMap();
+  function clearHold(el){const timer=cleanupTimers.get(el);if(timer){clearTimeout(timer);cleanupTimers.delete(el)}}
+  function release(pointerId,force=false){
+    const st=active.get(pointerId);if(!st)return;
+    active.delete(pointerId);
+    const el=st.el;
+    clearHold(el);
+    if(!el.isConnected)return;
+    const elapsed=performance.now()-st.time;
+    // Brief taps still show a discernible press frame before spring-back.
+    const remaining=force?0:Math.max(0,75-elapsed);
+    const timer=setTimeout(()=>{if(el.isConnected)el.classList.remove('is-pressing');cleanupTimers.delete(el)},remaining);
+    cleanupTimers.set(el,timer);
   }
   document.addEventListener('pointerdown',event=>{
-    if(event.button!==0 && event.pointerType==='mouse')return;
+    if(event.pointerType==='mouse'&&event.button!==0)return;
     const el=event.target.closest('button:not(.category-card)');
     if(!el||el.disabled)return;
+    clearHold(el);
     el.classList.add('is-pressing');
-    el.dataset.pressStart=String(performance.now());
-    live.set(event.pointerId,el);
+    active.set(event.pointerId,{el,time:performance.now(),x:event.clientX,y:event.clientY});
+  },{passive:true,capture:true});
+  document.addEventListener('pointermove',event=>{
+    const st=active.get(event.pointerId);if(!st)return;
+    // Finger scrolling must not leave the button visually held down.
+    if(Math.hypot(event.clientX-st.x,event.clientY-st.y)>13)release(event.pointerId,true);
   },{passive:true,capture:true});
   document.addEventListener('pointerup',event=>release(event.pointerId),{passive:true,capture:true});
-  document.addEventListener('pointercancel',event=>release(event.pointerId),{passive:true,capture:true});
-  window.addEventListener('blur',()=>{for(const [id] of live)release(id);});
+  document.addEventListener('pointercancel',event=>release(event.pointerId,true),{passive:true,capture:true});
+  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.('button:not(:disabled)'))event.target.classList.add('is-pressing')});
+  document.addEventListener('keyup',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.('button'))event.target.classList.remove('is-pressing')});
+  window.addEventListener('blur',()=>{for(const id of active.keys())release(id,true)});
 })();
 
 </script></body></html>
