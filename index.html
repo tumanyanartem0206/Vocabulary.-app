@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -1928,6 +1928,124 @@ body .nav.is-dragging .nav-slider {transition:none!important;}
 body .brand-stop {font-size:1em!important;line-height:inherit!important;letter-spacing:inherit!important;}
 body .brand-stop::before,body .brand-stop::after{content:none!important;}
 
+
+/* === v1.11 keyboard keycap refinement === */
+:root {
+  --panel-white:#E7E7E7;
+  --panel-white-top:#F3F3F3;
+  --panel-white-side:#D9D9D9;
+  --panel-ink:#555;
+  --key-seam:#090909;
+  --key-top-shadow:0 7px 14px rgba(0,0,0,.16);
+}
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+body{background:var(--panel-white)!important;}
+/* bring back 1.8-style top/bottom chrome colors */
+body .brand-stop{display:inline!important;}
+body .brand-stop::before,body .brand-stop::after{content:none!important;}
+body .nav.nav.nav{
+  background:#292929!important;border:1px solid #444!important;border-radius:19px!important;
+  box-shadow:0 4px 0 #0F0F0F,0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565656!important;
+}
+body .nav::before{display:none!important;}
+body .nav-inner{gap:4px!important;isolation:isolate;}
+body .nav button{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  color:#929292!important;border-radius:12px!important;
+}
+body .nav button .ni, body .nav button .nav-icon{
+  filter:none!important;box-shadow:none!important;background:none!important;border:none!important;
+}
+body .nav button.active{color:#fff!important;background:transparent!important;box-shadow:none!important;}
+body .nav button.active::after{display:none!important;}
+body .nav-inner .nav-slider{
+  display:block!important;
+  background:linear-gradient(180deg,#565656,#434343)!important;
+  border:1px solid #6A6A6A!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 3px 8px rgba(0,0,0,.18)!important;
+}
+body .nav-inner .nav-slider::after{background:#FF6A2A!important;opacity:1!important;}
+body .nav button:active, body .nav button.is-pressing{transform:none!important;}
+/* keyboard key rows on home page */
+body .stats{
+  display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;
+  background:var(--key-seam)!important;padding:1px!important;border-radius:18px!important;
+  box-shadow:0 0 0 1px var(--key-seam)!important;overflow:hidden!important;margin-bottom:14px!important;
+}
+body .stats .stat{
+  margin:0!important;position:relative;overflow:hidden;
+  border:none!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:11px 12px 12px!important;min-height:106px;
+}
+body .stats .stat + .stat{border-left:1px solid var(--key-seam)!important;}
+body .stats .stat::before{
+  content:"";position:absolute;inset:1px;background:linear-gradient(180deg,var(--panel-white-top),var(--panel-white-side));
+  border-radius:13px;box-shadow:var(--key-top-shadow);z-index:0;
+}
+body .stats .stat::after{
+  content:"";position:absolute;left:12px;right:12px;top:8px;bottom:12px;border-radius:12px;
+  background:linear-gradient(180deg,#F2F2F2 0%, #E7E7E7 75%, #E1E1E1 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.05), 0 7px 14px rgba(0,0,0,.12);
+  z-index:1;
+}
+body .stats .stat > *{position:relative;z-index:2;}
+body .stats .stat-code{color:#7A7A7A!important;margin-bottom:7px;}
+body .stats .stat-num{color:#232323!important;text-shadow:none!important;}
+body .stats .stat-label{color:#595959!important;letter-spacing:.08em!important;}
+/* General keycap treatment for button groups and action buttons */
+body .quick{gap:0!important;background:var(--key-seam)!important;padding:1px!important;border-radius:19px!important;box-shadow:0 0 0 1px var(--key-seam)!important;overflow:hidden!important;}
+body .quick button{min-height:148px!important;border:none!important;border-radius:0!important;margin:0!important;position:relative;overflow:hidden;
+  background:transparent!important;box-shadow:none!important;padding:15px 15px 16px!important;}
+body .quick button + button{border-left:1px solid var(--key-seam)!important;}
+body .quick button::before,
+body .mode::before,
+body .primary::before,
+body .secondary::before,
+body .outline::before,
+body .answer::before,
+body .duration-choice::before,
+body .setting-row button::before,
+body .chip::before{
+  content:"";position:absolute;inset:1px;background:linear-gradient(180deg,var(--panel-white-top),var(--panel-white-side));
+  border-radius:14px;box-shadow:var(--key-top-shadow);z-index:0;
+}
+body .quick button::after,
+body .mode::after,
+body .primary::after,
+body .secondary::after,
+body .outline::after,
+body .answer::after,
+body .duration-choice::after,
+body .setting-row button::after,
+body .chip::after{
+  content:"";position:absolute;left:10px;right:10px;top:8px;bottom:10px;border-radius:12px;
+  background:linear-gradient(180deg,#F2F2F2 0%, #E7E7E7 78%, #E0E0E0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.045), 0 7px 14px rgba(0,0,0,.12);
+  z-index:0;opacity:1!important;
+}
+body .quick button > *, body .mode > *, body .primary > *, body .secondary > *, body .outline > *, body .answer > *, body .duration-choice > *, body .setting-row button > *, body .chip > * {position:relative;z-index:1;}
+body .quick strong, body .mode b, body .primary, body .secondary, body .outline, body .answer, body .duration-choice, body .chip{color:#252525!important;}
+body .quick small, body .mode small{color:#747474!important;}
+body .quick-plus{background:#FF6A2A!important;box-shadow:0 3px 0 #C84B1A!important;}
+body .mode-grid{gap:9px!important;}
+body .mode, body .primary, body .secondary, body .outline, body .answer, body .duration-choice, body .chip, body .setting-row button{
+  position:relative;overflow:hidden;border:1px solid var(--key-seam)!important;background:transparent!important;
+  box-shadow:none!important;color:#252525!important;
+}
+body .mode{padding:13px 14px 14px!important;border-radius:17px!important;}
+body .primary, body .secondary, body .outline, body .answer, body .duration-choice, body .chip, body .setting-row button{border-radius:14px!important;}
+body .entry, body .card, body .stat, body .search, body .suggestions, body .category-selection, body .setting-row, body .link, body .sorting-button{
+  box-shadow:var(--seat-inset-light)!important;
+}
+body :is(.quick button,.mode,.primary,.secondary,.outline,.answer,.duration-choice,.chip,.setting-row button):is(:active,.is-pressing)::after{
+  top:10px;bottom:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.82), inset 0 -1px 1px rgba(0,0,0,.08), 0 3px 7px rgba(0,0,0,.10)!important;
+}
+body :is(.quick button,.mode,.primary,.secondary,.outline,.answer,.duration-choice,.chip,.setting-row button):is(:active,.is-pressing){transform:none!important;}
+/* home page keeps dark console + dark callout from 1.8 */
+body .hero.hardware-console, body .practice-callout{background:#1F1F1F!important;color:#F0F0F0!important;}
+body .hero.hardware-console .metric-caption, body .practice-callout span, body .practice-callout small{color:#B3B3B3!important;}
+
 </style></head>
 <body>
 <div class="app">
@@ -1947,9 +2065,9 @@ body .brand-stop::before,body .brand-stop::after{content:none!important;}
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
-    <div class="stat"><div class="stat-code">01 <span class="led led-orange"></span></div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></div>
-    <div class="stat"><div class="stat-code">02 <span class="led"></span></div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></div>
-    <div class="stat"><div class="stat-code">03 <span class="led"></span></div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></div>
+    <button class="stat" type="button" onclick="showPage('dictionary')"><div class="stat-code">01 <span class="led led-orange"></span></div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
+    <button class="stat" type="button" onclick="showPage('phrases')"><div class="stat-code">02 <span class="led"></span></div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
+    <button class="stat" type="button" onclick="showPage('practice')"><div class="stat-code">03 <span class="led"></span></div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
   <div class="practice-callout"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><button class="control-round" onclick="showPage('practice')" aria-label="Перейти к тренировке">→</button></div>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
@@ -1990,7 +2108,7 @@ body .brand-stop::before,body .brand-stop::after{content:none!important;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.10</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.11</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -2791,6 +2909,22 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)});
   document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' '){if(!event.target.closest?.('.nav'))release(event.target)}});
   window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el);down.clear()});
+})();
+
+
+/* === v1.11 mobile zoom guard === */
+(function installZoomGuard(){
+  let lastTouchEnd=0;
+  document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('touchend',e=>{
+    const now=Date.now();
+    if(now-lastTouchEnd<360)e.preventDefault();
+    lastTouchEnd=now;
+  },{passive:false});
+  document.addEventListener('touchstart',e=>{ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
 })();
 
 </script></body></html>

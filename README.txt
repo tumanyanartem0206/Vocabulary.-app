@@ -1,4 +1,4 @@
-VOCABULARY 1.10 — RECESSED HARDWARE UPDATE
+VOCABULARY 1.11 — RECESSED HARDWARE UPDATE
 
 - Colors from v1.8 retained, except the unified pure white (#FFFFFF) canvas.
 - Black #080808 seams mark inset controls and modules; exterior drop shadows removed from embedded pieces.
