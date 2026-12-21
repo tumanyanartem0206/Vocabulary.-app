@@ -2492,6 +2492,22 @@ body .quick .quick-plus, body .quick .quick-plus * {background:transparent!impor
 body .quick .quick-plus {width:38px!important;height:38px!important;}
 body .quick .quick-plus .pixel-icon {width:20px!important;height:20px!important;}
 body .nav.nav.nav.nav {box-shadow:0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565656!important;}
+
+/* 1.17 — consistent outlines and shaped keys */
+html body #home .quick {padding:0!important; gap:0!important; border:2px solid #080808!important; background:#080808!important; box-shadow:none!important; outline:0!important;}
+html body #home .quick button {margin:0!important; border:0!important; background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;}
+html body #home .quick button + button {border-left:2px solid #080808!important;}
+html body #home .stats .stat:first-child, html body #home .quick button:first-child {border-radius:20px 0 0 20px!important;}
+html body #home .stats .stat:last-child, html body #home .quick button:last-child {border-radius:0 20px 20px 0!important;}
+html body #home .stats .stat:not(:first-child):not(:last-child) {border-radius:0!important;}
+html body #home .quick-header {transform:translateY(-5px);}
+html body #home .quick-index {transform:translateY(-4px);}
+html body #home .quick-plus {transform:translateY(-6px);}
+html body .nav.nav.nav.nav {box-shadow:0 10px 22px rgba(0,0,0,.19)!important;}
+html body #home .practice-callout .callout-decal, html body #home .practice-callout .callout-decal * {border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;filter:none!important;color:#FF6A2A!important;}
+html body #home .practice-callout .callout-decal {display:grid!important;place-items:center!important;}
+html body #home .practice-callout .callout-decal::before, html body #home .practice-callout .callout-decal::after {content:none!important;display:none!important;}
+html body #home .practice-callout .callout-decal .pixel-icon {width:20px!important;height:20px!important;}
 </style></head>
 <body>
 <div id="pageScroll">
@@ -2555,7 +2571,7 @@ body .nav.nav.nav.nav {box-shadow:0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.16</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.17</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2609,7 +2625,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.16';
+const APP_VERSION='1.17';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
