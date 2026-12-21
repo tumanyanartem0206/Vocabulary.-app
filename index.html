@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F2F2F2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F4F4F1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -1808,6 +1808,315 @@ body .app > section#practice.flash-focus:not(.active) {
 body .nav { z-index:20 !important; }
 body .nav-inner button[data-page] { touch-action:manipulation; pointer-events:auto !important; }
 body .nav-inner .nav-slider { pointer-events:none !important; }
+
+
+/* Vocabulary 1.9 — unified light background + inset hardware seams across pages. */
+:root {
+  --bg: #F4F4F1 !important;
+  --card: #F4F4F1 !important;
+  --ink: #232321 !important;
+  --muted: #7C7C74 !important;
+  --line: #D8D8D1 !important;
+  --surface-light: rgba(255,255,255,.96);
+  --surface-dark: rgba(211,211,205,.95);
+  --panel-shadow-inset:
+    inset 1px 1px 0 rgba(255,255,255,.98),
+    inset -1px -1px 0 rgba(207,207,200,.96),
+    inset 8px 8px 14px rgba(0,0,0,.026),
+    inset -8px -8px 14px rgba(255,255,255,.95);
+  --panel-shadow-soft:
+    0 1px 0 rgba(255,255,255,.78),
+    0 0 0 1px rgba(216,216,209,.9);
+  --orange: #FF6A2A !important;
+}
+html, body {
+  background: var(--bg) !important;
+}
+body {
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+.app {
+  background: transparent !important;
+}
+body .section-overline,
+body .hardware-label,
+body .eyebrow,
+body .section-sub,
+body .sub,
+body .stat-label,
+body .metric-caption,
+body .metric-small,
+body .console-footer-top,
+body .console-hatch,
+body .card-head,
+body .search-key,
+body .quick small,
+body .setting-hint,
+body .settings-device > div > span,
+body .settings-device small,
+body .settings-device-bottom,
+body .pill,
+body .mode small,
+body .mode-index,
+body .micro-label,
+body .console-tag,
+body .stat-code,
+body .capsule-serial,
+body .suggestion-translation,
+body .link,
+body .search input::placeholder {
+  color: var(--muted) !important;
+}
+body .brand,
+body .section-title,
+body .card-head,
+body .suggestion-word,
+body .quick strong,
+body .mode b,
+body .stat-num,
+body .hero-num,
+body .console-tag b,
+body .settings-device strong,
+body .sheet h2,
+body .head-action,
+body .control-round,
+body .device-settings,
+body .search,
+body .search input,
+body .nav button.active,
+body .nav button.active .nav-caption {
+  color: var(--ink) !important;
+}
+
+/* Unified inset hardware surface */
+body .hero,
+body .card,
+body .stat,
+body .search,
+body .quick button,
+body .mode,
+body .chip,
+body .pill,
+body .suggestions,
+body .sheet,
+body .practice-callout,
+body .settings-hero,
+body .practice-intro,
+body .practice-knowledge,
+body .head-action,
+body .device-settings,
+body .control-round,
+body .glass-circle,
+body .picker-back,
+body .carousel-arrow,
+body .duration-choice,
+body .timed-mode-button,
+body .timed-mode-caption,
+body .reference-start,
+body .answer,
+body .outline,
+body .secondary,
+body .search-key,
+body .suggestion-add,
+body .close,
+body .nav,
+body .nav-slider {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--panel-shadow-inset), var(--panel-shadow-soft) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body .hero,
+body .card,
+body .stat,
+body .search,
+body .quick button,
+body .mode,
+body .suggestions,
+body .sheet,
+body .practice-callout,
+body .settings-hero,
+body .practice-intro,
+body .practice-knowledge,
+body .nav {
+  border-radius: 22px !important;
+}
+body .hero::after,
+body .hero-liquid,
+body .suggestions::after,
+body .nav::before,
+body .sheet::before,
+body .quick button::after,
+body .mode::after {
+  display: none !important;
+}
+
+/* Home hero specifically flattened into the new surface */
+body .hero.hardware-console,
+body .settings-hero,
+body .practice-intro {
+  color: var(--ink) !important;
+}
+body .hero.hardware-console .sub,
+body .settings-hero .sub,
+body .practice-intro .sub,
+body .console-footer-top span,
+body .console-hatch span,
+body .intro-live,
+body .intro-screen-lines,
+body .intro-bottom span {
+  color: var(--muted) !important;
+}
+body .progress {
+  background: #E7E7E1 !important;
+  border: 1px solid #DBDBD4 !important;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.85), inset -1px -1px 0 rgba(205,205,198,.8) !important;
+}
+body .progress > span {
+  background: linear-gradient(90deg, #FF6A2A, #FF9A68) !important;
+}
+body .gauge-ring {
+  background: conic-gradient(from -90deg, var(--orange) calc(var(--value,0) * 1%), #E2E2DC 0) !important;
+}
+body .gauge-center {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--panel-shadow-inset) !important;
+}
+
+/* Buttons and controls */
+body .primary,
+body .suggestion-add.primary,
+body .fab {
+  background: linear-gradient(180deg, #FF7A42, #FF6A2A) !important;
+  color: #fff !important;
+  border-color: #E45F25 !important;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.26),
+    inset -1px -1px 0 rgba(182,64,13,.3),
+    0 0 0 1px rgba(228,95,37,.28) !important;
+}
+body .secondary,
+body .outline,
+body .answer,
+body .suggestion-add,
+body .link,
+body .sorting-button {
+  color: var(--ink) !important;
+}
+body .chip.selected,
+body .duration-choice.active,
+body .answer.correct,
+body .answer.selected {
+  background: #FF6A2A !important;
+  color: #fff !important;
+  border-color: #E45F25 !important;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.25),
+    inset -1px -1px 0 rgba(176,69,22,.26),
+    0 0 0 1px rgba(228,95,37,.24) !important;
+}
+body .chip.selected *,
+body .duration-choice.active *,
+body .answer.correct *,
+body .answer.selected * { color: #fff !important; }
+
+/* Navigation moved to the same light hardware plate. */
+body .nav {
+  background: var(--bg) !important;
+}
+body .nav button {
+  background: transparent !important;
+  color: #7E7E77 !important;
+}
+body .nav-inner .nav-slider {
+  background: linear-gradient(180deg, #FAFAF7, #E8E8E2) !important;
+  border-color: #D6D6CF !important;
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.98),
+    inset -1px -1px 0 rgba(208,208,201,.95),
+    inset 6px 6px 10px rgba(0,0,0,.02),
+    inset -6px -6px 10px rgba(255,255,255,.9),
+    0 0 0 1px rgba(218,218,211,.85) !important;
+}
+body .nav-inner .nav-slider::after {
+  background: var(--orange) !important;
+  box-shadow: 0 0 0 1px rgba(255,106,42,.1), 0 0 7px rgba(255,106,42,.12) !important;
+}
+
+/* Rows and lists adopt seam language too. */
+body .suggestion-row,
+body .word-row,
+body .phrase-row,
+body .setting-row,
+body .recent-item,
+body .practice-item {
+  border-color: #DEDED8 !important;
+}
+
+/* Search and small elements */
+body .search-icon,
+body .quick-plus,
+body .callout-decal,
+body .device-indicator,
+body .mode-led,
+body .live-led,
+body .led,
+body .led-orange,
+body .orange-led-text,
+body .title-dot,
+body .brand-stop,
+body .brand-dot {
+  color: var(--orange) !important;
+  background-color: var(--orange) !important;
+}
+body .brand-logo {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--panel-shadow-inset), var(--panel-shadow-soft) !important;
+}
+
+/* Reduce visual darkness from older industrial variants. */
+body .settings-device-circle,
+body .intro-display,
+body .mode .mi,
+body .practice-callout,
+body .hero .console-tag,
+body .hero .hero-bubble,
+body .console-top,
+body .console-footer,
+body .quick-header,
+body .micro-badge {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+body .mode .mi,
+body .quick-plus,
+body .callout-decal,
+body .search-icon,
+body .head-action,
+body .device-settings,
+body .control-round,
+body .glass-circle,
+body .picker-back {
+  color: var(--orange) !important;
+}
+
+/* Press feedback stays smooth but subtle for the recessed style. */
+body button:not(.category-card):not(:disabled) {
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms ease, background-color 260ms ease, color 260ms ease, opacity 220ms ease !important;
+}
+body button:not(.category-card):not(:disabled):active,
+body button.is-pressing:not(.category-card):not(:disabled) {
+  transform: translateY(1px) scale(.985) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body button:not(.category-card):not(:disabled) { transition: none !important; }
+}
+
 </style></head>
 <body>
 <div class="app">

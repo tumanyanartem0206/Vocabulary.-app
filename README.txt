@@ -1,4 +1,4 @@
-VOCABULARY 1.8 — NAVIGATION FIX
+VOCABULARY 1.9 — NAVIGATION FIX
 
 Изменения:
 - Разделы переключаются мгновенно и могут переключаться во время анимации нижнего индикатора.
@@ -13,4 +13,4 @@ VOCABULARY 1.8 — NAVIGATION FIX
 2. Загрузите содержимое этой папки в корень репозитория GitHub Pages.
 3. Замените index.html, sw.js, version.json, manifest.webmanifest, icon-192.png, icon-512.png.
 4. Commit changes; после публикации откройте приложение с интернетом.
-5. В «Ещё» проверьте VERSION 1.8. Не удаляйте установленную иконку.
+5. В «Ещё» проверьте VERSION 1.9. Не удаляйте установленную иконку.
