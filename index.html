@@ -2483,6 +2483,15 @@ body .app.elastic-returning {will-change:transform!important;transition:transfor
   body .app.elastic-pulling,body .app.elastic-returning {transition:none!important;transform:none!important;}
 }
 
+
+/* 1.16 — matched quick-action seams and simple pixel glyphs */
+body .quick {border:var(--v-seam-width) solid var(--v-key-seam)!important;box-shadow:none!important;outline:none!important;}
+body .quick button::before {border-radius:0!important;}
+body .quick .quick-index {transform:translateY(-4px);}
+body .quick .quick-plus, body .quick .quick-plus * {background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;filter:none!important;color:#FF6A2A!important;}
+body .quick .quick-plus {width:38px!important;height:38px!important;}
+body .quick .quick-plus .pixel-icon {width:20px!important;height:20px!important;}
+body .nav.nav.nav.nav {box-shadow:0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565656!important;}
 </style></head>
 <body>
 <div id="pageScroll">
@@ -2546,7 +2555,7 @@ body .app.elastic-returning {will-change:transform!important;transition:transfor
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.15</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.16</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2600,7 +2609,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.15';
+const APP_VERSION='1.16';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();

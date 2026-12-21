@@ -1,5 +1,5 @@
 {
-  "version": "1.15",
+  "version": "1.16",
   "build": "2026-12-22",
-  "notes": "Native iPhone momentum scrolling and elastic edges"
+  "notes": "Quick action seams, pixel plus icons and navigation"
 }
