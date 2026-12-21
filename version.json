@@ -1,5 +1,5 @@
 {
-  "version": "1.9",
+  "version": "1.10",
   "build": "2026-12-21",
-  "notes": "Unified light background, recessed hardware seams for cards and buttons, global neutral surface update"
+  "notes": "1.8 colors restored, white canvas and black inset seams, raised dark navigation, draggable droplet"
 }

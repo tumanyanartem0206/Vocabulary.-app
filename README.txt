@@ -1,16 +1,13 @@
-VOCABULARY 1.9 — NAVIGATION FIX
+VOCABULARY 1.10 — RECESSED HARDWARE UPDATE
 
-Изменения:
-- Разделы переключаются мгновенно и могут переключаться во время анимации нижнего индикатора.
-- Только одна страница активна; неактивные страницы принудительно скрыты.
-- Удалён перехват свайпов на нижнем баре, который блокировал быстрые последовательные нажатия.
-- Плавное перемещение графитовой капсулы с оранжевой меткой сохранено (0.52 сек).
-- Переходы между страницами теперь без перекрывающихся слоёв.
-- Автоматическое обновление, IndexedDB и localStorage сохранены как в 1.7.
+- Colors from v1.8 retained, except the unified pure white (#FFFFFF) canvas.
+- Black #080808 seams mark inset controls and modules; exterior drop shadows removed from embedded pieces.
+- Raised dark navigation bar retains its floating shadow and orange tab marker.
+- Press and drag the highlighted tab to another; release to switch immediately. Normal tapping stays instant.
+- Vocabulary title ends with an orange dot, not a vertical line.
+- Service worker and version.json bumped; data storage keys unchanged.
 
-УСТАНОВКА
-1. Экспортируйте словарь в JSON на iPhone (на случай непредвиденного сбоя).
-2. Загрузите содержимое этой папки в корень репозитория GitHub Pages.
-3. Замените index.html, sw.js, version.json, manifest.webmanifest, icon-192.png, icon-512.png.
-4. Commit changes; после публикации откройте приложение с интернетом.
-5. В «Ещё» проверьте VERSION 1.9. Не удаляйте установленную иконку.
+GitHub Pages:
+Upload all files inside this folder to the ROOT of the existing repository.
+Replace index.html, sw.js, version.json, manifest.webmanifest and icons.
+Do not delete the iPhone app; back up words from Settings > Export first.

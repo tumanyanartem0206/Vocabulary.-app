@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F4F4F1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -1809,313 +1809,124 @@ body .nav { z-index:20 !important; }
 body .nav-inner button[data-page] { touch-action:manipulation; pointer-events:auto !important; }
 body .nav-inner .nav-slider { pointer-events:none !important; }
 
-
-/* Vocabulary 1.9 — unified light background + inset hardware seams across pages. */
-:root {
-  --bg: #F4F4F1 !important;
-  --card: #F4F4F1 !important;
-  --ink: #232321 !important;
-  --muted: #7C7C74 !important;
-  --line: #D8D8D1 !important;
-  --surface-light: rgba(255,255,255,.96);
-  --surface-dark: rgba(211,211,205,.95);
-  --panel-shadow-inset:
-    inset 1px 1px 0 rgba(255,255,255,.98),
-    inset -1px -1px 0 rgba(207,207,200,.96),
-    inset 8px 8px 14px rgba(0,0,0,.026),
-    inset -8px -8px 14px rgba(255,255,255,.95);
-  --panel-shadow-soft:
-    0 1px 0 rgba(255,255,255,.78),
-    0 0 0 1px rgba(216,216,209,.9);
-  --orange: #FF6A2A !important;
+/* V1.10: 1.8 colors retained. Only base canvas and hardware seating changed. */
+:root { --bg:#FFFFFF!important; --card:#FFFFFF!important; --seam:#080808;
+  --seat-inset-light:inset 0 2px 3px rgba(0,0,0,.115), inset 0 -1px 2px rgba(255,255,255,.55);
+  --seat-inset-dark:inset 0 2px 5px rgba(0,0,0,.32), inset 0 -1px 1px rgba(255,255,255,.13);
 }
-html, body {
-  background: var(--bg) !important;
+html,body,body::before {background:#FFFFFF!important;background-image:none!important;}
+.app {background:transparent!important;}
+/* Every embedded module has an actual black seam with ONLY an inner recess. */
+body :is(.card,.stat,.quick button,.mode,.search,.suggestions,.chip,.entry,
+  .practice-callout,.device-settings,.head-action,.control-round,.quick-plus,
+  .primary,.secondary,.outline,.suggestion-add,.answer,.close,.letter,
+  .picker-back,.glass-circle,.carousel-arrow,.duration-choice,.reference-start,
+  .timed-mode-button,.timer-result-icon,.timer-result-stat,.swipe-action,
+  .swipe-deck-back,.swipe-card,.mode .mi,.callout-decal,.settings-device-circle,
+  .field input,.field select,.field textarea,.pill,.category-count,.category-center-icon,
+  .gauge-ring,.gauge-center,.settings-card,.about-card,.progress,.timer-progress,
+  .activation-drive .drive-slot,.practice-intro .intro-display,.category-card) {
+  border:1px solid var(--seam)!important;
+  box-shadow:var(--seat-inset-light)!important;
 }
-body {
-  background-image: none !important;
-  color: var(--ink) !important;
+/* Respect dark, graphite, orange and white surfaces from V1.8; only depth changes. */
+body :is(.hero.hardware-console,.settings-hero,.intro-display,.secondary,.close,
+  .mode .mi,.callout-decal,.settings-device-circle,.category-card,.swipe-card,
+  .timer-pill,.nav button .ni,.swipe-answer) {
+  box-shadow:var(--seat-inset-dark)!important;
 }
-.app {
-  background: transparent !important;
+body .hero.hardware-console,body .settings-hero,body .practice-intro .intro-display,
+body .timer-pill,body .swipe-answer,body .category-card,body .swipe-deck-back,
+body .swipe-card,body .mode .mi,body .callout-decal,body .settings-device-circle {
+  border:1px solid var(--seam)!important;
+  box-shadow:var(--seat-inset-dark)!important;
 }
-body .section-overline,
-body .hardware-label,
-body .eyebrow,
-body .section-sub,
-body .sub,
-body .stat-label,
-body .metric-caption,
-body .metric-small,
-body .console-footer-top,
-body .console-hatch,
-body .card-head,
-body .search-key,
-body .quick small,
-body .setting-hint,
-body .settings-device > div > span,
-body .settings-device small,
-body .settings-device-bottom,
-body .pill,
-body .mode small,
-body .mode-index,
-body .micro-label,
-body .console-tag,
-body .stat-code,
-body .capsule-serial,
-body .suggestion-translation,
+/* Settings & form sheets are temporary overlays; they retain their correct 1.8 colors
+   and get a black seat seam, without adding another floating shadow. */
+body .sheet {border:1px solid var(--seam)!important;box-shadow:var(--seat-inset-light)!important;}
+/* Small lists are individual embedded keys, not rows casting a lower shadow. */
+body .entry {
+  margin:7px 0!important;
+  padding:10px 11px!important;
+  border-radius:12px!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--seam)!important;
+  box-shadow:var(--seat-inset-light)!important;
+}
+body .entry:last-child {border-bottom:1px solid var(--seam)!important;}
+body .chip,body .quick button,body .stat,body .mode,body .card,body .search,
+body .head-action,body .device-settings,body .primary,body .secondary,body .outline,
+body .suggestion-add,body .answer,body .control-round {
+  filter:none;
+}
+/* Do not allow old 'press-depth' shadows to turn a recessed key into a raised key. */
+body :is(button,.entry,.chip,.quick button,.mode,.card,.stat):is(:active,.is-pressing) {
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.22), inset 0 -1px 1px rgba(255,255,255,.45)!important;
+}
+body .hero.hardware-console:is(:active,.is-pressing) {
+  box-shadow:var(--seat-inset-dark)!important;
+}
+/* Special intentional glows during drag remain distinct from exterior panel shadows. */
+body .focus-scene .category-card.is-center,
+body .focus-scene.is-timed .category-card.is-center,
+body .swipe-card,
+body .swipe-deck-back {box-shadow:var(--seat-inset-dark)!important;}
+body .category-card.is-armed {box-shadow:inset 0 2px 8px rgba(0,0,0,.28),0 0 22px rgba(255,106,42,.22)!important;}
+/* Inset treatment on labels acting as buttons and small information panels. */
 body .link,
-body .search input::placeholder {
-  color: var(--muted) !important;
+body .sorting-button,
+body .about-serial,
+body .setting-row {
+  border:1px solid var(--seam)!important;
+  border-radius:10px!important;
+  box-shadow:var(--seat-inset-light)!important;
 }
-body .brand,
-body .section-title,
-body .card-head,
-body .suggestion-word,
-body .quick strong,
-body .mode b,
-body .stat-num,
-body .hero-num,
-body .console-tag b,
-body .settings-device strong,
-body .sheet h2,
-body .head-action,
-body .control-round,
-body .device-settings,
-body .search,
-body .search input,
-body .nav button.active,
-body .nav button.active .nav-caption {
-  color: var(--ink) !important;
+body .link,body .sorting-button {padding:6px 9px!important;background:transparent!important;}
+body .link.link.link,
+body .sorting-button.sorting-button.sorting-button {
+  border:1px solid var(--seam)!important;
+  border-radius:10px!important;
+  box-shadow:var(--seat-inset-light)!important;
 }
-
-/* Unified inset hardware surface */
-body .hero,
-body .card,
-body .stat,
-body .search,
-body .quick button,
-body .mode,
-body .chip,
-body .pill,
-body .suggestions,
-body .sheet,
-body .practice-callout,
-body .settings-hero,
-body .practice-intro,
-body .practice-knowledge,
-body .head-action,
-body .device-settings,
-body .control-round,
-body .glass-circle,
-body .picker-back,
-body .carousel-arrow,
-body .duration-choice,
-body .timed-mode-button,
-body .timed-mode-caption,
-body .reference-start,
-body .answer,
-body .outline,
-body .secondary,
-body .search-key,
-body .suggestion-add,
-body .close,
-body .nav,
-body .nav-slider {
-  background: var(--bg) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: var(--panel-shadow-inset), var(--panel-shadow-soft) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+body .setting-row{padding:12px 10px!important;margin:8px 0!important;}
+body .about-serial{padding:10px!important;}
+body .link:is(:active,.is-pressing),body .sorting-button:is(:active,.is-pressing) {
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.2)!important;
 }
-body .hero,
-body .card,
-body .stat,
-body .search,
-body .quick button,
-body .mode,
-body .suggestions,
-body .sheet,
-body .practice-callout,
-body .settings-hero,
-body .practice-intro,
-body .practice-knowledge,
-body .nav {
-  border-radius: 22px !important;
+/* Black seam must remain black on all variants, even orange pressed states. */
+body .chip.selected,body .duration-choice.active,body .answer.correct,
+body .focus-scene .category-card.is-center,body .focus-scene.is-timed .category-card.is-center,
+body .focus-scene.is-timed .reference-start,body .focus-scene .timed-mode-button,
+body .focus-scene.is-timed .activation-drive .drive-slot {
+  border-color:var(--seam)!important;
 }
-body .hero::after,
-body .hero-liquid,
-body .suggestions::after,
-body .nav::before,
-body .sheet::before,
-body .quick button::after,
-body .mode::after {
-  display: none !important;
-}
-
-/* Home hero specifically flattened into the new surface */
-body .hero.hardware-console,
-body .settings-hero,
-body .practice-intro {
-  color: var(--ink) !important;
-}
-body .hero.hardware-console .sub,
-body .settings-hero .sub,
-body .practice-intro .sub,
-body .console-footer-top span,
-body .console-hatch span,
-body .intro-live,
-body .intro-screen-lines,
-body .intro-bottom span {
-  color: var(--muted) !important;
-}
-body .progress {
-  background: #E7E7E1 !important;
-  border: 1px solid #DBDBD4 !important;
-  box-shadow: inset 1px 1px 0 rgba(255,255,255,.85), inset -1px -1px 0 rgba(205,205,198,.8) !important;
-}
-body .progress > span {
-  background: linear-gradient(90deg, #FF6A2A, #FF9A68) !important;
-}
-body .gauge-ring {
-  background: conic-gradient(from -90deg, var(--orange) calc(var(--value,0) * 1%), #E2E2DC 0) !important;
-}
-body .gauge-center {
-  background: var(--bg) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: var(--panel-shadow-inset) !important;
-}
-
-/* Buttons and controls */
-body .primary,
-body .suggestion-add.primary,
-body .fab {
-  background: linear-gradient(180deg, #FF7A42, #FF6A2A) !important;
-  color: #fff !important;
-  border-color: #E45F25 !important;
-  box-shadow:
-    inset 1px 1px 0 rgba(255,255,255,.26),
-    inset -1px -1px 0 rgba(182,64,13,.3),
-    0 0 0 1px rgba(228,95,37,.28) !important;
-}
-body .secondary,
-body .outline,
-body .answer,
-body .suggestion-add,
-body .link,
-body .sorting-button {
-  color: var(--ink) !important;
-}
-body .chip.selected,
-body .duration-choice.active,
-body .answer.correct,
-body .answer.selected {
-  background: #FF6A2A !important;
-  color: #fff !important;
-  border-color: #E45F25 !important;
-  box-shadow:
-    inset 1px 1px 0 rgba(255,255,255,.25),
-    inset -1px -1px 0 rgba(176,69,22,.26),
-    0 0 0 1px rgba(228,95,37,.24) !important;
-}
-body .chip.selected *,
-body .duration-choice.active *,
-body .answer.correct *,
-body .answer.selected * { color: #fff !important; }
-
-/* Navigation moved to the same light hardware plate. */
-body .nav {
-  background: var(--bg) !important;
-}
-body .nav button {
-  background: transparent !important;
-  color: #7E7E77 !important;
+/* Navbar is deliberately FLOATING; preserve its original 1.8 color + elevation. */
+body .nav.nav.nav.nav {
+  background:#292929!important;
+  border:1px solid #444!important;
+  box-shadow:0 4px 0 #0F0F0F,0 10px 22px rgba(0,0,0,.19),inset 0 1px 0 #565656!important;
+  touch-action:pan-y;
 }
 body .nav-inner .nav-slider {
-  background: linear-gradient(180deg, #FAFAF7, #E8E8E2) !important;
-  border-color: #D6D6CF !important;
-  box-shadow:
-    inset 1px 1px 0 rgba(255,255,255,.98),
-    inset -1px -1px 0 rgba(208,208,201,.95),
-    inset 6px 6px 10px rgba(0,0,0,.02),
-    inset -6px -6px 10px rgba(255,255,255,.9),
-    0 0 0 1px rgba(218,218,211,.85) !important;
+  background:linear-gradient(180deg,#565656,#424242)!important;
+  border:1px solid #676767!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 0 5px rgba(0,0,0,.08)!important;
+  pointer-events:none!important;
 }
-body .nav-inner .nav-slider::after {
-  background: var(--orange) !important;
-  box-shadow: 0 0 0 1px rgba(255,106,42,.1), 0 0 7px rgba(255,106,42,.12) !important;
+body .nav button,body .nav button:is(:active,.is-pressing) {
+  background:transparent!important;
+  box-shadow:none!important;
 }
-
-/* Rows and lists adopt seam language too. */
-body .suggestion-row,
-body .word-row,
-body .phrase-row,
-body .setting-row,
-body .recent-item,
-body .practice-item {
-  border-color: #DEDED8 !important;
-}
-
-/* Search and small elements */
-body .search-icon,
-body .quick-plus,
-body .callout-decal,
-body .device-indicator,
-body .mode-led,
-body .live-led,
-body .led,
-body .led-orange,
-body .orange-led-text,
-body .title-dot,
-body .brand-stop,
-body .brand-dot {
-  color: var(--orange) !important;
-  background-color: var(--orange) !important;
-}
-body .brand-logo {
-  background: var(--bg) !important;
-  border: 1px solid var(--line) !important;
-  box-shadow: var(--panel-shadow-inset), var(--panel-shadow-soft) !important;
-}
-
-/* Reduce visual darkness from older industrial variants. */
-body .settings-device-circle,
-body .intro-display,
-body .mode .mi,
-body .practice-callout,
-body .hero .console-tag,
-body .hero .hero-bubble,
-body .console-top,
-body .console-footer,
-body .quick-header,
-body .micro-badge {
-  background: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
-}
-body .mode .mi,
-body .quick-plus,
-body .callout-decal,
-body .search-icon,
-body .head-action,
-body .device-settings,
-body .control-round,
-body .glass-circle,
-body .picker-back {
-  color: var(--orange) !important;
-}
-
-/* Press feedback stays smooth but subtle for the recessed style. */
-body button:not(.category-card):not(:disabled) {
-  transition: transform 240ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms ease, background-color 260ms ease, color 260ms ease, opacity 220ms ease !important;
-}
-body button:not(.category-card):not(:disabled):active,
-body button.is-pressing:not(.category-card):not(:disabled) {
-  transform: translateY(1px) scale(.985) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  body button:not(.category-card):not(:disabled) { transition: none !important; }
-}
+body .nav button.active {color:#fff!important;}
+body .nav button:not(.active){color:#929292!important;}
+body .nav-slider::after {background:#FF6A2A!important;}
+/* Drag preview: tab colors follow the finger, but the page only changes on release. */
+body .nav.is-dragging button.drag-preview {color:#fff!important;}
+body .nav.is-dragging button.drag-preview .ni {transform:translate3d(0,-2px,0) scale(1.11)!important;}
+body .nav.is-dragging button.active:not(.drag-preview){color:#929292!important;}
+body .nav.is-dragging .nav-slider {transition:none!important;}
+body .brand-stop {font-size:1em!important;line-height:inherit!important;letter-spacing:inherit!important;}
+body .brand-stop::before,body .brand-stop::after{content:none!important;}
 
 </style></head>
 <body>
@@ -2179,7 +1990,7 @@ body button.is-pressing:not(.category-card):not(:disabled) {
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.8</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.10</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -2231,7 +2042,7 @@ const VOCAB_STORAGE_KEY='vocabulary-db';
 const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
-const APP_VERSION='1.8';
+const APP_VERSION='1.10';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2453,6 +2264,81 @@ function showPage(p){
   // Slider animates independently; never wait for it before accepting a new tap.
   updateNavSlider();
 }
+
+/* Vocabulary 1.10: drag the current tab's rectangular droplet between tabs.
+   Taps are never delayed and the content remains exclusive. */
+(function installDraggableTabDroplet(){
+  const nav=document.querySelector('.nav');
+  const inner=nav?.querySelector('.nav-inner');
+  const slider=inner?.querySelector('.nav-slider');
+  if(!nav||!inner||!slider)return;
+  const tabs=[...inner.querySelectorAll('button[data-page]')];
+  let candidate=null,dragging=false,preview=null,ignoreClick=false,ignoreTimer=0;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function centerOf(tab){return tab.offsetLeft+tab.offsetWidth/2}
+  function tabAt(clientX){
+    const rect=inner.getBoundingClientRect();const x=clientX-rect.left;
+    return tabs.reduce((best,tab)=>Math.abs(centerOf(tab)-x)<Math.abs(centerOf(best)-x)?tab:best,tabs[0]);
+  }
+  function showPreview(tab){
+    preview=tab;
+    for(const b of tabs)b.classList.toggle('drag-preview',b===tab);
+  }
+  function clearPreview(){tabs.forEach(b=>b.classList.remove('drag-preview'))}
+  inner.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    if(candidate)return;
+    const target=event.target.closest('button[data-page]');
+    if(!target||!target.classList.contains('active'))return;
+    candidate={id:event.pointerId,x:event.clientX,y:event.clientY,start:target};
+    dragging=false;preview=target;
+  },{passive:true});
+  inner.addEventListener('pointermove',event=>{
+    if(!candidate||event.pointerId!==candidate.id)return;
+    const dx=event.clientX-candidate.x,dy=event.clientY-candidate.y;
+    if(!dragging){
+      if(Math.abs(dy)>12 && Math.abs(dy)>Math.abs(dx)) {candidate=null;return;}
+      if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.12)return;
+      dragging=true;
+      nav.classList.add('is-dragging');
+      motionNavAnimation?.cancel();motionNavAnimation=null;
+      if(inner.setPointerCapture)try{inner.setPointerCapture(event.pointerId)}catch(e){}
+    }
+    if(event.cancelable)event.preventDefault();
+    const rect=inner.getBoundingClientRect(),width=slider.offsetWidth||candidate.start.offsetWidth;
+    const targetX=clamp(event.clientX-rect.left-width/2,0,inner.clientWidth-width);
+    // Single compositor-friendly transform, no page rendering while moving.
+    slider.style.transform=`translate3d(${targetX}px,0,0)`;
+    showPreview(tabAt(event.clientX));
+  },{passive:false});
+  function stop(event,canceled){
+    if(!candidate||event.pointerId!==candidate.id)return;
+    const wasDragging=dragging;
+    const destination=wasDragging&&!canceled?(preview||candidate.start):null;
+    candidate=null;dragging=false;nav.classList.remove('is-dragging');
+    if(inner.hasPointerCapture?.(event.pointerId))try{inner.releasePointerCapture(event.pointerId)}catch(e){}
+    clearPreview();preview=null;
+    if(!wasDragging)return;
+    if(event.cancelable)event.preventDefault();
+    // Suppress click synthesized by a drag, not the next intentional tap.
+    ignoreClick=true;clearTimeout(ignoreTimer);
+    ignoreTimer=setTimeout(()=>{ignoreClick=false},100);
+    if(destination){
+      if(!destination.classList.contains('active'))showPage(destination.dataset.page);
+      else updateNavSlider();
+    }else updateNavSlider();
+  }
+  inner.addEventListener('pointerup',e=>stop(e,false));
+  inner.addEventListener('pointercancel',e=>stop(e,true));
+  inner.addEventListener('lostpointercapture',e=>{if(candidate&&candidate.id===e.pointerId)stop(e,true)});
+  inner.addEventListener('click',event=>{
+    if(!ignoreClick)return;
+    // Prevent only the tap generated by the finishing drag.
+    event.preventDefault();event.stopImmediatePropagation();
+    ignoreClick=false;clearTimeout(ignoreTimer);
+  },true);
+})();
+
 let transcriptionRequest=0;
 function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
 function closeModal(){$('modal').classList.remove('show')}
