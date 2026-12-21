@@ -1705,8 +1705,7 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
 .swipe-action .pixel-icon,.edge-symbol .pixel-icon{width:12px;height:12px}
 .device-settings-symbol,.quick-plus,.head-action,.search-icon,.callout-decal,.control-round,.close,.glass-circle,.category-center-icon,.category-down,.mi{line-height:0}
 
-/* Vocabulary 1.7 | page navigation correction.
-   Old and new page snapshots must never coexist. */
+/* Historical view-transition rules below are overridden by the 1.8 exclusivity rules. */
 .page, .page.active { view-transition-name:none!important; }
 ::view-transition-old(vocab-content), ::view-transition-new(vocab-content),
 ::view-transition-group(vocab-content) { animation:none!important; }
@@ -1777,6 +1776,38 @@ body .carousel-dot {transition:width 450ms cubic-bezier(.22,1,.36,1),opacity 350
 }
 .update-storage-card #updateStatus .link{font-size:12px;padding:2px 6px;margin-left:4px;vertical-align:baseline;display:inline-block}
 .update-storage-card .setting-row{align-items:center}
+
+/* Vocabulary 1.8 — strictly exclusive, instantly interruptible pages.
+   No two tab sections can be rendered at the same time. */
+body .app > section.page {
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  animation:none !important;
+  transition:none !important;
+  view-transition-name:none !important;
+  transform:none !important;
+}
+body .app > section.page.active {
+  display:block !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  opacity:1 !important;
+  animation:none !important;
+  transition:none !important;
+  transform:none !important;
+  view-transition-name:none !important;
+}
+/* Full-screen practice is allowed ONLY while the practice tab is current. */
+body .app > section#practice.flash-focus:not(.active) {
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+/* Keep buttons clickable even while the orange tab indicator is moving. */
+body .nav { z-index:20 !important; }
+body .nav-inner button[data-page] { touch-action:manipulation; pointer-events:auto !important; }
+body .nav-inner .nav-slider { pointer-events:none !important; }
 </style></head>
 <body>
 <div class="app">
@@ -1839,7 +1870,7 @@ body .carousel-dot {transition:width 450ms cubic-bezier(.22,1,.36,1),opacity 350
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.7</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.8</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -1891,7 +1922,7 @@ const VOCAB_STORAGE_KEY='vocabulary-db';
 const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
-const APP_VERSION='1.7';
+const APP_VERSION='1.8';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2074,86 +2105,44 @@ function updateNavSlider(immediate=false){
   slider.style.width=w+'px';slider.style.transform=`translate3d(${target}px,0,0)`;
   if(immediate||motionReduce()||Math.abs(from-target)<.75||!slider.animate)return;
   // Animated position follows a spring curve with 96 authored temporal samples.
-  const frames=motionFrames(MOTION_SAMPLES,t=>({transform:`translate3d(${(from+(target-from)*motionSpring(t,7.7,11.3)).toFixed(3)}px,0,0)`}));
-  const anim=slider.animate(frames,{duration:760,iterations:1,fill:'both',easing:'linear'});
+  const frames=motionFrames(64,t=>({transform:`translate3d(${(from+(target-from)*motionSpring(t,8.5,10.8)).toFixed(3)}px,0,0)`}));
+  const anim=slider.animate(frames,{duration:520,iterations:1,fill:'both',easing:'linear'});
   motionNavAnimation=anim;
   anim.finished.catch(()=>{}).then(()=>{if(motionNavAnimation===anim){anim.cancel();motionNavAnimation=null}});
 }
-/* The tab row remains draggable; on dragging, spring animation yields to the finger. */
-(function setupGlassDock(){
-  const nav=document.querySelector('.nav'),inner=nav?.querySelector('.nav-inner'),slider=nav?.querySelector('.nav-slider');
-  if(!nav||!inner||!slider)return;
-  let pointer=null,startX=0,dragged=false,target=null;
-  const tabs=()=>[...inner.querySelectorAll('button[data-page]')];
-  function closestAt(clientX){const rect=inner.getBoundingClientRect();let best=null,delta=Infinity;
-    for(const b of tabs()){const mid=rect.left+b.offsetLeft+b.offsetWidth/2,d=Math.abs(clientX-mid);if(d<delta){delta=d;best=b}}
-    return best;
-  }
-  nav.addEventListener('pointerdown',e=>{
-    if(e.button!==0&&e.pointerType==='mouse')return;
-    if(!e.target.closest('button[data-page]'))return;
-    pointer=e.pointerId;startX=e.clientX;dragged=false;target=e.target.closest('button[data-page]');
-  });
-  nav.addEventListener('pointermove',e=>{
-    if(e.pointerId!==pointer)return;
-    if(Math.abs(e.clientX-startX)>9&&!dragged){
-      dragged=true;motionNavAnimation?.cancel();motionNavAnimation=null;
-      try{nav.setPointerCapture(e.pointerId)}catch(err){}
-    }
-    if(!dragged)return;
-    nav.classList.add('is-dragging');target=closestAt(e.clientX);if(!target)return;
-    const bounds=inner.getBoundingClientRect(),x=Math.max(0,Math.min(inner.clientWidth-target.offsetWidth,e.clientX-bounds.left-target.offsetWidth/2));
-    slider.style.transform=`translate3d(${x}px,0,0)`;
-    tabs().forEach(b=>b.classList.toggle('active',b===target));
-  });
-  function finish(e){if(e.pointerId!==pointer)return;pointer=null;
-    if(nav.hasPointerCapture(e.pointerId))nav.releasePointerCapture(e.pointerId);
-    nav.classList.remove('is-dragging');
-    if(dragged&&target){window.__dockSuppressClick=true;showPage(target.dataset.page);setTimeout(()=>{window.__dockSuppressClick=false},0)}
-    else tabs().forEach(b=>b.classList.toggle('active',b.dataset.page===document.querySelector('.page.active')?.id));
-    requestAnimationFrame(()=>updateNavSlider());dragged=false;target=null;
-  }
-  nav.addEventListener('pointerup',finish);nav.addEventListener('pointercancel',finish);
-  nav.addEventListener('click',e=>{if(window.__dockSuppressClick){e.stopImmediatePropagation();e.preventDefault()}},true);
-})();
+/* Tap-only navigation: no pointer capture, no suppressed synthetic click.
+   The moving indicator remains visual and never blocks another tab. */
 window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
-/* Vocabulary 1.7 — single-surface navigation.
-   Never capture two pages at once: their screenshots previously overlapped in
-   Safari and caused ghosted titles/cards during tab changes. */
-let pageEntranceAnimation=null;
-function commitPageSwitch(p){
-  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
-  document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+/* Vocabulary 1.8: atomic page replacement. No page WAAPI animations,
+   view transitions, queued promises, or input locks. Every click wins immediately. */
+function showPage(p){
+  const next=$(p);
+  if(!next || !next.classList.contains('page'))return;
+  const current=document.querySelector('.app > section.page.active');
+  if(current === next){
+    // The nav indicator may still be moving; leave it alone on repeated taps.
+    return;
+  }
+  // Clear a fullscreen practice layer before exposing the new section.
+  if(p!=='practice')$('practice').classList.remove('flash-focus');
+  // CSS enforces display:none for all inactive pages (including fullscreen practice).
+  document.querySelectorAll('.app > section.page').forEach(section=>{
+    section.classList.toggle('active',section===next);
+  });
+  document.querySelectorAll('.nav button[data-page]').forEach(button=>{
+    const active=button.dataset.page===p;
+    button.classList.toggle('active',active);
+    if(active)button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
   $('fab').style.display=['home','dictionary','phrases'].includes(p)?'block':'none';
   if(p==='dictionary')renderDictionary();
   if(p==='phrases')renderPhrases();
   if(p==='home')renderHome();
-  if(p!=='practice')$('practice').classList.remove('flash-focus');
-  window.scrollTo({top:0,left:0,behavior:'instant'});
-  requestAnimationFrame(()=>updateNavSlider());
-}
-function showPage(p){
-  const next=$(p);
-  if(!next||!next.classList.contains('page'))return;
-  if(pageEntranceAnimation){pageEntranceAnimation.cancel();pageEntranceAnimation=null;}
-  // Cancel stale motion even after rapid sequences of taps.
-  document.querySelectorAll('.page').forEach(el=>{el.style.opacity='';el.style.transform='';});
-  const current=document.querySelector('.page.active');
-  if(current?.id===p){requestAnimationFrame(()=>updateNavSlider());return;}
-  // The old page disappears BEFORE the new page enters; there is never a
-  // frame with two page layers or duplicated titles.
-  commitPageSwitch(p);
-  if(!motionReduce()&&next.animate&&!next.classList.contains('flash-focus')){
-    const animation=next.animate([
-      {opacity:.55,transform:'translate3d(0,8px,0)'},
-      {opacity:1,transform:'translate3d(0,0,0)'}
-    ],{duration:270,easing:'cubic-bezier(.16,1,.3,1)',fill:'none'});
-    pageEntranceAnimation=animation;
-    animation.finished.catch(()=>{}).then(()=>{
-      if(pageEntranceAnimation===animation)pageEntranceAnimation=null;
-    });
-  }
+  window.scrollTo(0,0);
+  // Slider animates independently; never wait for it before accepting a new tap.
+  updateNavSlider();
 }
 let transcriptionRequest=0;
 function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
@@ -2594,7 +2583,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   }
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'&&event.button!==0)return;
-    const el=event.target.closest?.(pressable);if(!el)return;
+    const el=event.target.closest?.(pressable);if(!el||el.closest('.nav'))return;
     down.set(event.pointerId,{el,x:event.clientX,y:event.clientY});press(el);
   },{capture:true,passive:true});
   document.addEventListener('pointermove',event=>{
@@ -2604,8 +2593,8 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const end=event=>{const v=down.get(event.pointerId);if(!v)return;down.delete(event.pointerId);release(v.el)};
   document.addEventListener('pointerup',end,{capture:true,passive:true});
   document.addEventListener('pointercancel',end,{capture:true,passive:true});
-  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable))press(event.target)});
-  document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' ')release(event.target)});
+  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)});
+  document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' '){if(!event.target.closest?.('.nav'))release(event.target)}});
   window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el);down.clear()});
 })();
 
