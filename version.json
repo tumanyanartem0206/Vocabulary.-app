@@ -1,5 +1,5 @@
 {
-  "version": "1.14",
+  "version": "1.15",
   "build": "2026-12-22",
-  "notes": "Uniform 2px seams, aligned header, raised-key LEDs, orange arrow, edge spring"
+  "notes": "Native iPhone momentum scrolling and elastic edges"
 }

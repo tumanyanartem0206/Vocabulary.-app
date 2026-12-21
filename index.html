@@ -2456,6 +2456,25 @@ html body #home button.practice-callout.practice-callout > span.control-round.co
   border:0!important;box-shadow:none!important;background:transparent!important;
   color:#FF6A2A!important;
 }
+/* iOS owns the entire gesture, including momentum and rubber banding.
+   Keep the root locked so pulling down cannot refresh the document. */
+@supports (-webkit-touch-callout: none) {
+  html,body {height:100%;min-height:0;overflow:hidden;}
+  #pageScroll {
+    height:100%;height:100dvh;
+    overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-padding-top:calc(20px + env(safe-area-inset-top));
+  }
+  /* A short screen also needs a scrollable range for WebKit to bounce. */
+  #pageScroll > .app {min-height:calc(100% + 1px);}
+  #pageScroll:has(.flash-focus.active),body:has(.modal.show) #pageScroll {overflow-y:hidden;}
+  @media (prefers-reduced-motion: reduce) {
+    #pageScroll {overscroll-behavior-y:none;}
+    #pageScroll > .app {min-height:100%;}
+  }
+}
 /* Elastic overscroll only affects the page content, never the floating bar. */
 body .app {will-change:auto;}
 body .app.elastic-pulling {will-change:transform!important;transition:none!important;}
@@ -2466,6 +2485,7 @@ body .app.elastic-returning {will-change:transform!important;transition:transfor
 
 </style></head>
 <body>
+<div id="pageScroll">
 <div class="app">
 <header class="top">
   <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary">V<span class="brand-dot"></span></div>
@@ -2526,8 +2546,9 @@ body .app.elastic-returning {will-change:transform!important;transition:transfor
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.14</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.15</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
+</div>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
 <nav class="nav" aria-label="Разделы Vocabulary"><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
@@ -2578,7 +2599,8 @@ const VOCAB_STORAGE_KEY='vocabulary-db';
 const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
-const APP_VERSION='1.10';
+const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
+const APP_VERSION='1.15';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2796,7 +2818,7 @@ function showPage(p){
   if(p==='dictionary')renderDictionary();
   if(p==='phrases')renderPhrases();
   if(p==='home')renderHome();
-  window.scrollTo(0,0);
+  pageScroller.scrollTo(0,0);
   // Slider animates independently; never wait for it before accepting a new tap.
   updateNavSlider();
 }
@@ -2998,7 +3020,7 @@ function showFlashCategoryPicker(){
   $('practiceArea').classList.add('hidden');
   $('flashCategoryPicker').classList.remove('hidden');
   renderPracticeCategoryCarousel();
-  window.scrollTo({top:0,behavior:'instant'});
+  pageScroller.scrollTo({top:0,behavior:'instant'});
 }
 function renderPracticeCategoryCarousel(){
  const host=$('flashCategoryPicker');if(!host)return;
@@ -3137,7 +3159,7 @@ function beginFlashPractice(){
   const selectedWords=name==='Все слова'?[...db.words]:db.words.filter(x=>x.category===name);
   if(!selectedWords.length){toast('В этой категории пока нет слов');return}
   activePracticeCategory=name;practiceItems=selectedWords.sort(()=>Math.random()-.5);practiceIndex=0;correctCount=0;practiceMode='flash';flipped=false;flashAwaitingNext=false;flashTransitioning=false;
-  $('flashCategoryPicker').classList.add('hidden');$('practiceArea').classList.remove('hidden');$('practiceArea').classList.add('flash-session');$('practice').classList.add('flash-focus');renderPractice();window.scrollTo({top:0,behavior:'instant'});
+  $('flashCategoryPicker').classList.add('hidden');$('practiceArea').classList.remove('hidden');$('practiceArea').classList.add('flash-session');$('practice').classList.add('flash-focus');renderPractice();pageScroller.scrollTo({top:0,behavior:'instant'});
 }
 function stopTimedClock(){if(timedInterval){clearInterval(timedInterval);timedInterval=null}}
 function formatTimer(seconds){const safe=Math.max(0,Math.ceil(seconds));return String(Math.floor(safe/60)).padStart(2,'0')+':'+String(safe%60).padStart(2,'0')}
@@ -3156,7 +3178,7 @@ function launchTimedFlashPractice(){
   stopTimedClock();activePracticeCategory=name;practiceItems=selectedWords.sort(()=>Math.random()-.5);practiceIndex=0;correctCount=0;practiceMode='flash';flipped=false;flashAwaitingNext=false;flashTransitioning=false;
   activeTimedDuration=timedDuration;timedSessionActive=true;timedEndsAt=Date.now()+activeTimedDuration*1000;lastTimerSecond=null;
   updateTimedTimer();timedInterval=setInterval(updateTimedTimer,200);
-  $('flashCategoryPicker').classList.add('hidden');$('practiceArea').classList.remove('hidden');$('practiceArea').classList.add('flash-session');$('practice').classList.add('flash-focus');renderPractice();window.scrollTo({top:0,behavior:'smooth'});
+  $('flashCategoryPicker').classList.add('hidden');$('practiceArea').classList.remove('hidden');$('practiceArea').classList.add('flash-session');$('practice').classList.add('flash-focus');renderPractice();pageScroller.scrollTo({top:0,behavior:'smooth'});
 }
 function finishTimedPractice(reason){
   if(!timedSessionActive)return;
@@ -3166,7 +3188,7 @@ function finishTimedPractice(reason){
   const subtitle=reason==='time'?'Раунд завершён. Отличная работа!':'Ты успел пройти всю подборку до окончания времени.';
   $('practiceArea').innerHTML=`<div class="timer-result"><div class="timer-result-icon">${pixelIcon('timer')}</div><div class="eyebrow">${esc(activePracticeCategory)} · ${activeTimedDuration} СЕКУНД</div><h2>${title}</h2><div class="sub">${subtitle}</div><div class="timer-result-stats"><div class="timer-result-stat"><strong>${correctCount}</strong><span>Знаю</span></div><div class="timer-result-stat"><strong>${attempted}/${total}</strong><span>Карточек пройдено</span></div></div><div class="sub">Можно повторить раунд или выбрать другую категорию.</div></div><button class="primary full" onclick="repeatTimedPractice()">Повторить раунд</button><button class="outline full" style="margin-top:9px" onclick="returnToCategoryPicker()">Выбрать другую категорию</button>`;
 }
-function repeatTimedPractice(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');selectedPracticeCategory=Math.max(0,practiceCategoryList().indexOf(activePracticeCategory));timedMode=true;$('practiceArea').classList.add('hidden');$('flashCategoryPicker').classList.remove('hidden');renderPracticeCategoryCarousel();window.scrollTo({top:0,behavior:'instant'});toast('Потяни карточку в светящийся слот, чтобы начать новый раунд')}
+function repeatTimedPractice(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');selectedPracticeCategory=Math.max(0,practiceCategoryList().indexOf(activePracticeCategory));timedMode=true;$('practiceArea').classList.add('hidden');$('flashCategoryPicker').classList.remove('hidden');renderPracticeCategoryCarousel();pageScroller.scrollTo({top:0,behavior:'instant'});toast('Потяни карточку в светящийся слот, чтобы начать новый раунд')}
 function returnToCategoryPicker(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');stopTimedClock();timedSessionActive=false;timedMode=false;$('practiceArea').classList.add('hidden');$('flashCategoryPicker').classList.remove('hidden');renderPracticeCategoryCarousel();$('flashCategoryPicker').scrollIntoView({behavior:'smooth',block:'start'})}
 function closePracticeSession(){flashAwaitingNext=false;flashTransitioning=false;$('practiceArea').classList.remove('flash-session');stopTimedClock();timedSessionActive=false;$('practiceArea').classList.add('hidden');if(practiceMode==='flash')showFlashCategoryPicker()}
 
@@ -3343,10 +3365,11 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
 
 
 
-/* iPhone PWA edge stretch: short, resistant pull with a spring back.
+/* Fallback for non-iOS browsers without native elastic scrolling.
    Never steals navbar drags, flashcard gestures, forms or horizontally scrolling lists. */
 (function installElasticPageEdges(){
-  const app=document.querySelector('body > .app');
+  if(pageScroller!==window)return;
+  const app=document.querySelector('#pageScroll > .app');
   if(!app)return;
   const exclude='.nav,.modal,.sheet,.flash-focus,.swipe-deck,.swipe-card,.category-card,.carousel-stage,.flash-category-picker,.filters,input,select,textarea,[contenteditable="true"]';
   let track=null, animToken=0;
