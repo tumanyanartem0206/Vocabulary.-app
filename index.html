@@ -2508,13 +2508,9 @@ html body #home .practice-callout .callout-decal, html body #home .practice-call
 html body #home .practice-callout .callout-decal {display:grid!important;place-items:center!important;}
 html body #home .practice-callout .callout-decal::before, html body #home .practice-callout .callout-decal::after {content:none!important;display:none!important;}
 html body #home .practice-callout .callout-decal .pixel-icon {width:20px!important;height:20px!important;}
-
-/* 1.18 selection and collection-key feedback */
+/* Disable selection throughout the interface, keeping text fields editable. */
 html,body,body * {-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 body input,body textarea,body [contenteditable="true"],body [contenteditable="true"] * {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
-/* Keep the whole key moving together, matching the quick-action keys. */
-html body #home .stats .stat.collection-pressed {transform:translate3d(0,1px,0) scale(.968)!important;filter:brightness(.968)!important;}
-@media (prefers-reduced-motion:reduce) {html body #home .stats .stat.collection-pressed {transform:none!important;filter:none!important;}}
 </style></head>
 <body>
 <div id="pageScroll">
@@ -2535,9 +2531,9 @@ html body #home .stats .stat.collection-pressed {transform:translate3d(0,1px,0) 
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
-    <button class="stat" type="button" onclick="activateCollectionKey(this,'dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
-    <button class="stat" type="button" onclick="activateCollectionKey(this,'phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
-    <button class="stat" type="button" onclick="activateCollectionKey(this,'practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
+    <button class="stat" type="button" onclick="showPage('dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
+    <button class="stat" type="button" onclick="showPage('phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
+    <button class="stat" type="button" onclick="showPage('practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
   <button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
@@ -2578,7 +2574,7 @@ html body #home .stats .stat.collection-pressed {transform:translate3d(0,1px,0) 
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.19</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.20</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2632,7 +2628,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.19';
+const APP_VERSION='1.20';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2826,16 +2822,7 @@ window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
 /* Vocabulary 1.8: atomic page replacement. No page WAAPI animations,
    view transitions, queued promises, or input locks. Every click wins immediately. */
-let collectionNavigationTimer = null;
-function activateCollectionKey(button, page){
-  clearTimeout(collectionNavigationTimer);
-  document.querySelectorAll('.stats .stat.collection-pressed').forEach(el=>el.classList.remove('collection-pressed'));
-  button.classList.add('collection-pressed');
-  const delay=matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 140;
-  collectionNavigationTimer=setTimeout(()=>{collectionNavigationTimer=null;button.classList.remove('collection-pressed');showPage(page)},delay);
-}
 function showPage(p){
-  if(collectionNavigationTimer!==null){clearTimeout(collectionNavigationTimer);collectionNavigationTimer=null;document.querySelectorAll('.collection-pressed').forEach(el=>el.classList.remove('collection-pressed'));}
   const next=$(p);
   if(!next || !next.classList.contains('page'))return;
   const current=document.querySelector('.app > section.page.active');
