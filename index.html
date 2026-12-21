@@ -2512,11 +2512,9 @@ html body #home .practice-callout .callout-decal .pixel-icon {width:20px!importa
 /* 1.18 selection and collection-key feedback */
 html,body,body * {-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 body input,body textarea,body [contenteditable="true"],body [contenteditable="true"] * {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
-html body #home .stats .stat {transform:none!important;transition:filter 110ms ease!important;}
-html body #home .stats .stat::after {transition:transform 110ms ease,box-shadow 110ms ease,filter 110ms ease!important;transform-origin:center;}
-html body #home .stats .stat:is(:active,.collection-pressed)::after {transform:scale(.94) translateY(2px)!important;filter:brightness(.94);box-shadow:inset 0 2px 6px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.12)!important;}
-html body #home .stats .stat:is(:active,.collection-pressed) > * {transform:translateY(2px);transition:transform 110ms ease;}
-@media (prefers-reduced-motion:reduce) {html body #home .stats .stat::after,html body #home .stats .stat > * {transition:none!important;}}
+/* Keep the whole key moving together, matching the quick-action keys. */
+html body #home .stats .stat.collection-pressed {transform:translate3d(0,1px,0) scale(.968)!important;filter:brightness(.968)!important;}
+@media (prefers-reduced-motion:reduce) {html body #home .stats .stat.collection-pressed {transform:none!important;filter:none!important;}}
 </style></head>
 <body>
 <div id="pageScroll">
@@ -2580,7 +2578,7 @@ html body #home .stats .stat:is(:active,.collection-pressed) > * {transform:tran
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.18</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.19</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2634,7 +2632,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.18';
+const APP_VERSION='1.19';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3379,7 +3377,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   }
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'&&event.button!==0)return;
-    const el=event.target.closest?.(pressable);if(!el||el.closest('.nav')||el.matches('.stats .stat'))return;
+    const el=event.target.closest?.(pressable);if(!el||el.closest('.nav'))return;
     down.set(event.pointerId,{el,x:event.clientX,y:event.clientY});press(el);
   },{capture:true,passive:true});
   document.addEventListener('pointermove',event=>{
@@ -3389,7 +3387,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const end=event=>{const v=down.get(event.pointerId);if(!v)return;down.delete(event.pointerId);release(v.el)};
   document.addEventListener('pointerup',end,{capture:true,passive:true});
   document.addEventListener('pointercancel',end,{capture:true,passive:true});
-  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav')&&!event.target.matches('.stats .stat'))press(event.target)});
+  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)});
   document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' '){if(!event.target.closest?.('.nav'))release(event.target)}});
   window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el);down.clear()});
 })();

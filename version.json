@@ -1,5 +1,5 @@
 {
-  "version": "1.18",
+  "version": "1.19",
   "build": "2026-12-22",
-  "notes": "Collection key press feedback and selection controls"
+  "notes": "Collection keys use consistent press animation"
 }
