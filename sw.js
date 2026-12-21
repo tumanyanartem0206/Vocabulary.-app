@@ -1,4 +1,4 @@
-// Vocabulary 1.11: code cache only. Dictionary data lives in localStorage + IndexedDB.
+// Vocabulary 1.12: code cache only. Dictionary data lives in localStorage + IndexedDB.
 const APP_CACHE='vocabulary-industrial-v110';
 const CACHE_PREFIX='vocabulary-industrial-';
 const PRECACHE=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
