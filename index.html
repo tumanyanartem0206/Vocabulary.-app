@@ -2292,6 +2292,178 @@ body .live-led{animation:softLedPulse 2.2s ease-in-out infinite!important;}
 /* no extra shadow on top-left logo */
 body .brand-logo{box-shadow:none!important;}
 
+
+/* Vocabulary 1.14 — calibrated key geometry and uniform seams */
+:root {
+  --v-key-seam: #080808;
+  --v-seam-width: 2px;
+  --v-key-offset: 6px;
+  --v-radius-lg: 22px;
+  --v-radius-md: 18px;
+  --v-radius-sm: 14px;
+  --v-radius-xs: 10px;
+  --v-keycap-shadow: 0 2px 6px rgba(0,0,0,.13), 0 5px 11px rgba(0,0,0,.11),
+     0 -1px 3px rgba(0,0,0,.045), 1px 0 5px rgba(0,0,0,.035), -1px 0 5px rgba(0,0,0,.035);
+}
+/* Real physical borders, not simulated strokes, follow every curve with equal width. */
+body .stats, body .quick {
+  display:grid!important; gap:0!important; padding:0!important;
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;
+  background:var(--v-key-seam)!important; border-radius:var(--v-radius-lg)!important;
+  box-shadow:none!important; outline:0!important;
+  overflow:hidden!important;
+}
+body .stats .stat, body .quick button {
+  box-sizing:border-box!important; margin:0!important;
+  border:0!important; border-radius:0!important; position:relative!important;
+  background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;
+  box-shadow:none!important; isolation:isolate!important;
+  overflow:hidden!important;
+}
+body .stats .stat + .stat, body .quick button + button {
+  border-left:var(--v-seam-width) solid var(--v-key-seam)!important;
+}
+body .stats .stat::before, body .quick button::before {
+  content:""!important; position:absolute!important; inset:0!important;
+  background:linear-gradient(180deg,#F5F5F5 0%,#DEDEDE 100%)!important;
+  border:0!important; border-radius:0!important;
+  box-shadow:none!important; z-index:0!important; pointer-events:none;
+}
+/* Top landing is perfectly concentric, with identical inset on all four sides. */
+body .stats .stat::after, body .quick button::after {
+  content:""!important; position:absolute!important;
+  inset:var(--v-key-offset)!important; border:0!important;
+  border-radius:var(--v-radius-sm)!important;
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow)!important;
+  opacity:1!important; z-index:1!important; pointer-events:none;
+}
+/* Only exterior shell corners are rounded. Inter-key seams are 2 px, perfectly straight. */
+body .stats .stat:first-child::before, body .quick button:first-child::before {
+  border-radius:calc(var(--v-radius-lg) - var(--v-seam-width)) 0 0 calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+}
+body .stats .stat:last-child::before, body .quick button:last-child::before {
+  border-radius:0 calc(var(--v-radius-lg) - var(--v-seam-width)) calc(var(--v-radius-lg) - var(--v-seam-width)) 0!important;
+}
+body .stats .stat > *, body .quick button > * {position:relative!important;z-index:2!important;}
+body .stats .stat { min-height:112px!important; padding:12px 10px!important; text-align:center!important; }
+body .stats .stat-code {font-size:9px!important; margin:4px 0 11px!important;display:block!important;}
+/* Indicator placed INSIDE the left-top corner of raised plate, not against seam. */
+body .stats .stat > .key-led {
+  position:absolute!important; left:16px!important;top:16px!important;
+  right:auto!important;bottom:auto!important;z-index:5!important;
+  display:block!important;width:8px!important;height:8px!important;
+  border-radius:50%!important; box-shadow:none!important;
+  pointer-events:none;
+}
+body .stats .stat > .key-led.orange {background:#FF6A2A!important;}
+body .stats .stat > .key-led.gray {background:#A5A5A5!important;}
+/* Quick action keycap geometry uses the same shell and cap inset. */
+body .quick button {min-height:150px!important; padding:14px!important;}
+body .quick button::after {border-radius:var(--v-radius-sm)!important;}
+body .quick-header {margin-bottom:25px!important;}
+body .quick button > .quick-header, body .quick button > strong, body .quick button > small { z-index:3!important; }
+/* Header cog: icon is absolutely centered independent of its orange LED. */
+body .top { align-items:center!important; }
+body .device-settings {
+  position:relative!important;display:block!important;
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  flex:0 0 48px!important; margin:0!important; padding:0!important;
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;
+  border-radius:var(--v-radius-md)!important;
+  background:#080808!important;box-shadow:none!important;
+  overflow:hidden!important;isolation:isolate;
+}
+body .device-settings::before {inset:0!important;border-radius:calc(var(--v-radius-md) - var(--v-seam-width))!important;box-shadow:none!important;}
+body .device-settings::after {
+  inset:var(--v-key-offset)!important; border-radius:var(--v-radius-xs)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow)!important;
+}
+body .device-settings > .device-settings-symbol {
+  position:absolute!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;z-index:3!important;
+  margin:0!important;padding:0!important;line-height:0!important;
+  transform:none!important;box-shadow:none!important;border:0!important;
+}
+body .device-settings-symbol > .pixel-icon {
+  display:block!important; width:19px!important;height:19px!important;flex:0 0 19px!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+body .device-settings > .device-indicator {
+  position:absolute!important;top:11px!important;left:11px!important;
+  right:auto!important;bottom:auto!important;width:7px!important;height:7px!important;
+  border:0!important;z-index:4!important;
+}
+/* Recessed callout: same true 2px seam, one consistent cap, no outer shadow. */
+body .practice-callout {
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;min-height:98px!important;height:auto!important;
+  padding:15px 20px!important; gap:14px!important;
+  overflow:hidden!important;isolation:isolate;
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;
+  border-radius:var(--v-radius-lg)!important;
+  background:#E2E2E2!important;box-shadow:none!important;outline:none!important;
+  text-align:left!important;
+}
+body .practice-callout::before {
+  content:""!important;inset:0!important;
+  border-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+  background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;
+  box-shadow:none!important;
+}
+body .practice-callout::after {
+  content:""!important;inset:var(--v-key-offset)!important;
+  border-radius:var(--v-radius-sm)!important;
+  background:linear-gradient(180deg,#F6F6F6,#E3E3E3)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow)!important;
+}
+body .practice-callout > * {position:relative!important;z-index:2!important;}
+body .practice-callout .callout-decal {margin:0 0 0 1px!important;flex:0 0 44px!important;}
+body .practice-callout .callout-copy {min-width:0!important;flex:1 1 auto!important;line-height:1.12!important;}
+body .practice-callout .callout-copy small {font-size:9px!important;color:#666!important;}
+body .practice-callout .callout-copy b {font-size:15px!important;color:#232323!important;}
+body .practice-callout .callout-copy > span {color:#6C6C6C!important;line-height:1.24!important;}
+/* This is only an orange glyph: all 1.10–1.13 borders, shadows and pseudo plates removed. */
+body .practice-callout > .control-round, body .practice-callout > .control-round * {
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;outline:0!important;filter:none!important;
+  color:#FF6A2A!important;
+}
+body .practice-callout > .control-round {
+  flex:0 0 22px!important;width:22px!important;height:28px!important;
+  margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body .practice-callout > .control-round::before, body .practice-callout > .control-round::after {
+  content:none!important;display:none!important;border:0!important;box-shadow:none!important;
+}
+body .practice-callout .control-round .pixel-icon {width:20px!important;height:20px!important;filter:none!important;}
+/* Same uniform stroke for other seated modules, without touching floating navigation. */
+body .hero.hardware-console {border:var(--v-seam-width) solid var(--v-key-seam)!important;box-shadow:none!important;}
+body .card:not(.practice-intro), body .search, body .suggestions, body .entry {
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;
+  box-shadow:none!important;
+}
+body .nav,body .nav .nav-slider,body .nav button,body .nav .ni { /* floating nav remains as approved */ }
+/* Higher specificity defeats legacy 1px inset controls without changing the floating bar. */
+html body .top button.device-settings.device-settings {
+  border:2px solid #080808!important;box-shadow:none!important;
+}
+html body #home button.practice-callout.practice-callout {
+  border:2px solid #080808!important;box-shadow:none!important;
+}
+html body #home button.practice-callout.practice-callout > span.control-round.control-round {
+  border:0!important;box-shadow:none!important;background:transparent!important;
+  color:#FF6A2A!important;
+}
+/* Elastic overscroll only affects the page content, never the floating bar. */
+body .app {will-change:auto;}
+body .app.elastic-pulling {will-change:transform!important;transition:none!important;}
+body .app.elastic-returning {will-change:transform!important;transition:transform 450ms cubic-bezier(.16,1.35,.24,1)!important;}
+@media (prefers-reduced-motion: reduce) {
+  body .app.elastic-pulling,body .app.elastic-returning {transition:none!important;transform:none!important;}
+}
+
 </style></head>
 <body>
 <div class="app">
@@ -2311,9 +2483,9 @@ body .brand-logo{box-shadow:none!important;}
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
-    <button class="stat" type="button" onclick="showPage('dictionary')"><div class="stat-code">01 <span class="led led-orange"></span></div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
-    <button class="stat" type="button" onclick="showPage('phrases')"><div class="stat-code">02 <span class="led"></span></div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
-    <button class="stat" type="button" onclick="showPage('practice')"><div class="stat-code">03 <span class="led"></span></div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
+    <button class="stat" type="button" onclick="showPage('dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
+    <button class="stat" type="button" onclick="showPage('phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
+    <button class="stat" type="button" onclick="showPage('practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
   <button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
@@ -2354,7 +2526,7 @@ body .brand-logo{box-shadow:none!important;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.13</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.14</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -3160,26 +3332,63 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
 
 /* === v1.11 mobile zoom guard === */
 (function installZoomGuard(){
-  let lastTouchEnd=0;
   document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
   document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
   document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
   document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-  document.addEventListener('touchend',e=>{
-    const now=Date.now();
-    if(now-lastTouchEnd<360)e.preventDefault();
-    lastTouchEnd=now;
-  },{passive:false});
   document.addEventListener('touchstart',e=>{ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
 })();
 
 
-let __lastTouchEnd = 0;
-document.addEventListener('touchend', function(e){
-  const now = Date.now();
-  if(now - __lastTouchEnd <= 320){ e.preventDefault(); }
-  __lastTouchEnd = now;
-}, {passive:false});
-document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+
+
+
+/* iPhone PWA edge stretch: short, resistant pull with a spring back.
+   Never steals navbar drags, flashcard gestures, forms or horizontally scrolling lists. */
+(function installElasticPageEdges(){
+  const app=document.querySelector('body > .app');
+  if(!app)return;
+  const exclude='.nav,.modal,.sheet,.flash-focus,.swipe-deck,.swipe-card,.category-card,.carousel-stage,.flash-category-picker,.filters,input,select,textarea,[contenteditable="true"]';
+  let track=null, animToken=0;
+  const maxScroll=()=>Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function reset(animate=true){
+    if(!track&&!app.classList.contains('elastic-pulling'))return;
+    track=null;
+    app.classList.remove('elastic-pulling');
+    app.classList.toggle('elastic-returning',animate&&!reduce());
+    app.style.transform='translate3d(0,0,0)';
+    const token=++animToken;
+    const done=()=>{if(token!==animToken)return;app.classList.remove('elastic-returning');app.style.transform='';};
+    if(!animate||reduce())done();
+    else app.addEventListener('transitionend',e=>{if(e.propertyName==='transform')done();},{once:true});
+  }
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||!e.target.closest?.('.app')||e.target.closest?.(exclude)||document.querySelector('.modal.show')||document.querySelector('.flash-focus')){reset(false);return;}
+    const t=e.touches[0];track={x:t.clientX,y:t.clientY,edge:0,pulling:false};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!track||e.touches.length!==1)return;
+    const t=e.touches[0],dy=t.clientY-track.y,dx=t.clientX-track.x;
+    if(Math.abs(dx)>Math.abs(dy)*.8+7){reset(false);return;}
+    const limit=maxScroll(),y=window.scrollY||document.documentElement.scrollTop||0;
+    const atTop=y<=1,atBottom=y>=limit-1;
+    if(!(dy>5&&atTop)&&!(dy< -5&&atBottom)){
+      if(track.pulling)reset(true);
+      return;
+    }
+    if(reduce())return;
+    // Never intercept normal scrolling. Intercept only direction OUT of the edge.
+    e.preventDefault();
+    track.pulling=true;
+    const delta=Math.sign(dy)*Math.min(28,Math.sqrt(Math.abs(dy))*2.2);
+    app.classList.remove('elastic-returning');
+    app.classList.add('elastic-pulling');
+    app.style.transform=`translate3d(0,${delta.toFixed(2)}px,0)`;
+  },{passive:false});
+  document.addEventListener('touchend',()=>{if(track?.pulling)reset(true);else track=null;},{passive:true});
+  document.addEventListener('touchcancel',()=>reset(true),{passive:true});
+  window.addEventListener('blur',()=>reset(false));
+})();
 
 </script></body></html>
