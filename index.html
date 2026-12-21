@@ -2511,6 +2511,13 @@ html body #home .practice-callout .callout-decal .pixel-icon {width:20px!importa
 /* Disable selection throughout the interface, keeping text fields editable. */
 html,body,body * {-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 body input,body textarea,body [contenteditable="true"],body [contenteditable="true"] * {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
+
+/* Full-height form sheet with an iOS-style vertical presentation. */
+body #modal {align-items:flex-end!important;padding:0!important;}
+body #modal .sheet {width:100%!important;max-width:680px!important;height:calc(100dvh - env(safe-area-inset-top) - 12px)!important;max-height:none!important;margin:0 auto!important;border-radius:22px 22px 0 0!important;padding:24px 20px calc(24px + env(safe-area-inset-bottom))!important;transform:translate3d(0,105%,0)!important;opacity:1!important;transition:transform 500ms cubic-bezier(.22,1,.36,1)!important;}
+body #modal.show .sheet {transform:translate3d(0,0,0)!important;}
+body #modal.closing .sheet {transform:translate3d(0,105%,0)!important;}
+@media (prefers-reduced-motion:reduce) {body #modal .sheet {transition:none!important;}}
 </style></head>
 <body>
 <div id="pageScroll">
@@ -2574,7 +2581,7 @@ body input,body textarea,body [contenteditable="true"],body [contenteditable="tr
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.20</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.21</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2628,7 +2635,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.20';
+const APP_VERSION='1.21';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2926,8 +2933,8 @@ function showPage(p){
 })();
 
 let transcriptionRequest=0;
-function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
-function closeModal(){$('modal').classList.remove('show')}
+function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');clearTimeout(window.formCloseTimer);$('modal').classList.remove('closing');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
+function closeModal(){const m=$('modal');if(!m.classList.contains('show')||m.classList.contains('closing'))return;document.activeElement?.blur?.();m.classList.add('closing');clearTimeout(window.formCloseTimer);window.formCloseTimer=setTimeout(()=>{m.classList.remove('show','closing')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:500)}
 async function fetchTranscription(){let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
 async function checkWord(){let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(r.ok){let j=await r.json();$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
 function renderAll(){renderHome();renderDictionary();renderPhrases();$('knowledgeText').textContent=db.words.length?`${db.words.filter(x=>x.level>=3).length} из ${db.words.length} слов отмечены как хорошо знакомые.`:'Добавь первые слова, чтобы увидеть статистику.'}
