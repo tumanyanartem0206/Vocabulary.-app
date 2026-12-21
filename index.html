@@ -2518,12 +2518,68 @@ body #modal .sheet {width:100%!important;max-width:680px!important;height:calc(1
 body #modal.show .sheet {transform:translate3d(0,0,0)!important;}
 body #modal.closing .sheet {transform:translate3d(0,105%,0)!important;}
 @media (prefers-reduced-motion:reduce) {body #modal .sheet {transition:none!important;}}
+
+/* Opening animation, with the same two-element mark on every variation. */
+#launchSplash{position:fixed;inset:0;z-index:2147483645;background:#000;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 260ms ease,visibility 0s linear 260ms;}
+#launchSplash.playing{opacity:1;visibility:visible;pointer-events:auto;transition:none;}
+#launchSplash svg{width:clamp(152px,64vw,280px);height:auto;overflow:visible;}
+#launchSplash .splash-v,#launchSplash .splash-dot,#launchSplash .splash-stripes{opacity:0;}
+#launchSplash.playing.variant-3 .splash-v{animation:splashIgnition 1.65s linear forwards;}
+#launchSplash.playing.variant-3 .splash-dot{animation:dotIgnition 1.75s linear forwards;}
+#launchSplash.playing.variant-4 .splash-stripes{animation:stripeFade 1.65s linear forwards;}
+#launchSplash.playing.variant-4 .splash-scan{transform-box:fill-box;transform-origin:top;animation:scanDown 1.25s linear forwards;}
+#launchSplash.playing.variant-4 .splash-v{animation:solidAfterScan 1.65s linear forwards;}
+#launchSplash.playing.variant-4 .splash-dot{animation:dotAfterScan 1.65s linear forwards;}
+#launchSplash.playing.variant-5 .splash-v{animation:wordFade .55s ease-out forwards;}
+#launchSplash.playing.variant-5 .splash-dot{animation:dotSignal 1.55s linear forwards;}
+@keyframes splashIgnition{0%,9%{opacity:0}13%{opacity:.82}18%,27%{opacity:.1}33%{opacity:.9}38%,52%{opacity:.14}60%{opacity:1}66%{opacity:.5}75%,100%{opacity:1}}
+@keyframes dotIgnition{0%,24%{opacity:0}31%{opacity:.85}36%,51%{opacity:.08}59%{opacity:.92}66%{opacity:.25}76%,100%{opacity:1}}
+@keyframes stripeFade{0%,77%{opacity:1}100%{opacity:0}}
+@keyframes scanDown{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes solidAfterScan{0%,75%{opacity:0}100%{opacity:1}}
+@keyframes dotAfterScan{0%,70%{opacity:0}100%{opacity:1}}
+@keyframes wordFade{from{opacity:0}to{opacity:1}}
+@keyframes dotSignal{0%,36%{opacity:0}44%{opacity:1}49%,61%{opacity:.12}69%{opacity:1}76%,84%{opacity:.18}92%,100%{opacity:1}}
+body .brand-logo{padding:0!important;}
+body .brand-logo .brand-geometry{width:100%;height:100%;display:block;}
+@media (prefers-reduced-motion:reduce){#launchSplash.playing .splash-v,#launchSplash.playing .splash-dot{animation:none!important;opacity:1!important}#launchSplash.playing .splash-stripes{animation:none!important;opacity:0!important}#launchSplash{transition:none!important}}
 </style></head>
 <body>
+<div id="launchSplash" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true">
+<defs><pattern id="launchScanPattern" patternUnits="userSpaceOnUse" width="512" height="13"><rect width="512" height="9" fill="#fff"/></pattern><clipPath id="launchScanClip"><rect class="splash-scan" x="0" y="130" width="512" height="260"/></clipPath></defs>
+<path class="splash-stripes" d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="url(#launchScanPattern)" clip-path="url(#launchScanClip)"/>
+<path class="splash-v" d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="#fff"/>
+<circle class="splash-dot" cx="354" cy="353" r="31.5" fill="#FF6A2A"/>
+</svg></div>
+<script>
+(function installLaunchSplash(){
+ const splash=document.getElementById('launchSplash');
+ const variants=[3,4,5]; let last=null,timer=null,hiddenAt=0;
+ try{last=Number(localStorage.getItem('vocabulary-last-launch-animation'))||null}catch(e){}
+ function play(){
+   clearTimeout(timer);
+   const choices=variants.filter(v=>v!==last);
+   const next=choices[Math.floor(Math.random()*choices.length)];
+   last=next;
+   try{localStorage.setItem('vocabulary-last-launch-animation',String(next))}catch(e){}
+   splash.className='';void splash.offsetWidth;
+   splash.className='playing variant-'+next;
+   timer=setTimeout(()=>splash.classList.remove('playing'),matchMedia('(prefers-reduced-motion: reduce)').matches?320:2200);
+ }
+ function stop(){clearTimeout(timer);splash.className=''}
+ if(!document.hidden)play();else hiddenAt=Date.now();
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){hiddenAt=Date.now();stop()}
+   else if(hiddenAt){const elapsed=Date.now()-hiddenAt;hiddenAt=0;if(elapsed>=1000)play()}
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!splash.classList.contains('playing'))play()});
+})();
+</script>
+
 <div id="pageScroll">
 <div class="app">
 <header class="top">
-  <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary">V<span class="brand-dot"></span></div>
+  <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary"><svg class="brand-geometry" viewBox="0 0 512 512" aria-hidden="true"><path d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="#FFFFFF"/><circle cx="354" cy="353" r="31.5" fill="#FF6A2A"/></svg></div>
   <div><div class="eyebrow">PERSONAL WORD SYSTEM / 01</div><div class="brand">Vocabulary<span class="brand-stop">.</span></div></div></div>
   <button class="device-settings" type="button" aria-label="Настройки" onclick="showPage('settings')"><span class="device-indicator"></span><span class="device-settings-symbol">⚙</span></button>
 </header>
@@ -2581,7 +2637,7 @@ body #modal.closing .sheet {transform:translate3d(0,105%,0)!important;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.21</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.22</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2635,7 +2691,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.21';
+const APP_VERSION='1.22';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
