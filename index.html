@@ -2196,6 +2196,102 @@ body .nav button, body .nav button .ni{box-shadow:none!important;}
 /* flatten any leftover inset look on keycap surfaces only through top shadow */
 body .practice-callout, body .quick, body .stats, body .device-settings{filter:none!important;}
 
+
+/* === v1.13 geometry refinement === */
+:root{
+  --rad-xs:10px;
+  --rad-sm:14px;
+  --rad-md:18px;
+  --rad-lg:22px;
+  --ui-seam:2px;
+  --ui-gap:6px;
+  --ui-gap-sm:5px;
+  --ui-bg:#E9E9E9;
+  --ui-shell-top:#F4F4F4;
+  --ui-shell-bottom:#D9D9D9;
+  --ui-top-top:#F6F6F6;
+  --ui-top-bottom:#E1E1E1;
+  --ui-seam-black:#0A0A0A;
+}
+html,body,*{touch-action:manipulation;}
+body{background:var(--ui-bg)!important;}
+body .app{background:transparent!important;}
+/* hard block smart-zoom-ish dblclick */
+body .top, body .page, body button, body .card, body .stat, body .quick button, body .practice-callout{touch-action:manipulation;}
+/* header/button alignment */
+body .top{align-items:flex-start!important;}
+body .brand-group{align-items:center!important;}
+body .brand-logo{box-shadow:none!important;filter:none!important;}
+body .device-settings{
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  padding:0!important;display:grid!important;place-items:center!important;align-self:flex-start!important;
+  position:relative!important;overflow:hidden!important;isolation:isolate;
+  border-radius:var(--rad-md)!important;border:var(--ui-seam) solid var(--ui-seam-black)!important;
+  background:var(--ui-seam-black)!important;box-shadow:none!important;
+}
+body .device-settings::before{content:"";position:absolute;inset:var(--ui-seam);border-radius:calc(var(--rad-md) - 3px)!important;background:linear-gradient(180deg,var(--ui-shell-top),var(--ui-shell-bottom));z-index:0;}
+body .device-settings::after{content:"";position:absolute;inset:var(--ui-gap);border-radius:calc(var(--rad-sm));background:linear-gradient(180deg,var(--ui-top-top),var(--ui-top-bottom));box-shadow:inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(0,0,0,.05), 0 5px 9px rgba(0,0,0,.13), 0 0 0 1px rgba(255,255,255,.12);z-index:1;}
+body .device-settings-symbol{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;position:relative;z-index:2;line-height:0;}
+body .device-settings-symbol .pixel-icon{width:18px!important;height:18px!important;}
+body .device-indicator{position:absolute!important;top:10px!important;left:10px!important;right:auto!important;width:7px!important;height:7px!important;z-index:3;}
+/* consistent modules geometry */
+body .stats,
+body .quick,
+body .practice-callout{background:var(--ui-seam-black)!important;border-radius:var(--rad-lg)!important;overflow:hidden!important;box-shadow:none!important;}
+body .stats,
+body .quick{gap:0!important;padding:var(--ui-seam)!important;}
+body .stats .stat,
+body .quick button{border:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;position:relative!important;overflow:hidden!important;margin:0!important;isolation:isolate;}
+body .stats .stat + .stat,
+body .quick button + button{border-left:var(--ui-seam) solid var(--ui-seam-black)!important;}
+body .stats .stat::before,
+body .quick button::before{content:"";position:absolute;inset:0;border-radius:0;background:linear-gradient(180deg,var(--ui-shell-top),var(--ui-shell-bottom))!important;z-index:0;}
+body .stats .stat::after,
+body .quick button::after{content:"";position:absolute;left:var(--ui-gap);right:var(--ui-gap);top:var(--ui-gap);bottom:var(--ui-gap);background:linear-gradient(180deg,var(--ui-top-top),var(--ui-top-bottom))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.97), inset 0 -1px 0 rgba(0,0,0,.05), 0 6px 10px rgba(0,0,0,.135), 0 10px 14px rgba(0,0,0,.075)!important;z-index:1;}
+body .stats .stat>* , body .quick button>*{position:relative;z-index:2;}
+/* outer corners only */
+body .stats .stat:first-child::before,
+body .quick button:first-child::before{border-top-left-radius:calc(var(--rad-lg) - var(--ui-seam))!important;border-bottom-left-radius:calc(var(--rad-lg) - var(--ui-seam))!important;}
+body .stats .stat:first-child::after,
+body .quick button:first-child::after{border-top-left-radius:var(--rad-md)!important;border-bottom-left-radius:var(--rad-md)!important;}
+body .stats .stat:last-child::before,
+body .quick button:last-child::before{border-top-right-radius:calc(var(--rad-lg) - var(--ui-seam))!important;border-bottom-right-radius:calc(var(--rad-lg) - var(--ui-seam))!important;}
+body .stats .stat:last-child::after,
+body .quick button:last-child::after{border-top-right-radius:var(--rad-md)!important;border-bottom-right-radius:var(--rad-md)!important;}
+/* stats specifics */
+body .stats .stat{min-height:112px!important;padding:12px 12px 13px!important;text-align:center!important;}
+body .stat-code{margin-bottom:10px!important;display:block!important;position:relative;}
+body .stats .stat .led, body .stats .stat .led-orange{position:absolute!important;top:0!important;right:0!important;width:8px!important;height:8px!important;border-radius:50%!important;}
+body .stats .stat .led-orange{background:#FF6A2A!important;box-shadow:none!important;}
+body .stats .stat .led{background:#B8B8B8!important;box-shadow:none!important;}
+/* quick action cards */
+body .quick button{min-height:150px!important;padding:14px!important;text-align:left!important;}
+body .quick-header{margin-bottom:25px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;}
+body .quick-index{color:#8A8A8A!important;}
+body .quick-plus{width:38px!important;height:38px!important;border-radius:var(--rad-xs)!important;display:grid!important;place-items:center!important;background:#FF6A2A!important;color:#fff!important;border:1px solid var(--ui-seam-black)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #C84B1A!important;}
+/* callout as one full-width button */
+body .practice-callout{width:100%!important;display:flex!important;align-items:center!important;gap:14px!important;padding:var(--ui-seam)!important;margin:17px 0 24px!important;border:none!important;position:relative!important;text-align:left!important;cursor:pointer;}
+body .practice-callout::before{content:"";position:absolute;inset:0;border-radius:var(--rad-lg)!important;background:linear-gradient(180deg,var(--ui-shell-top),var(--ui-shell-bottom));z-index:0;}
+body .practice-callout::after{content:"";position:absolute;left:var(--ui-gap);right:var(--ui-gap);top:var(--ui-gap);bottom:var(--ui-gap);border-radius:var(--rad-md)!important;background:linear-gradient(180deg,var(--ui-top-top),var(--ui-top-bottom));box-shadow:inset 0 1px 0 rgba(255,255,255,.97), inset 0 -1px 0 rgba(0,0,0,.05), 0 6px 10px rgba(0,0,0,.13), 0 10px 14px rgba(0,0,0,.08)!important;z-index:0;}
+body .practice-callout>*{position:relative;z-index:1;}
+body .practice-callout .callout-decal{margin-left:12px!important;flex:none;}
+body .practice-callout .callout-copy{flex:1!important;display:flex!important;flex-direction:column!important;gap:3px!important;}
+body .practice-callout small{color:#777!important;}
+body .practice-callout b{color:#232323!important;}
+body .practice-callout span{color:#666!important;}
+body .control-round{margin-right:14px!important;flex:none;width:24px!important;height:24px!important;border:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:grid!important;place-items:center!important;color:#2A2A2A!important;}
+body .control-round::before, body .control-round::after{display:none!important;content:none!important;}
+/* buttons inside other lists/cards keep same 4 radii family */
+body .card, body .search, body .suggestions, body .category-selection, body .entry, body .chip, body .mode, body .primary, body .secondary, body .outline, body .head-action{border-radius:var(--rad-md)!important;}
+/* equal seams around quick/practice shells */
+body .practice-callout, body .stats, body .quick{outline:none!important;}
+/* section consistency */
+body .hardware-label span:last-child, body .section-overline span:last-child{letter-spacing:.08em!important;}
+/* tweak local led pulse only */
+body .live-led{animation:softLedPulse 2.2s ease-in-out infinite!important;}
+/* no extra shadow on top-left logo */
+body .brand-logo{box-shadow:none!important;}
+
 </style></head>
 <body>
 <div class="app">
@@ -2219,7 +2315,7 @@ body .practice-callout, body .quick, body .stats, body .device-settings{filter:n
     <button class="stat" type="button" onclick="showPage('phrases')"><div class="stat-code">02 <span class="led"></span></div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
     <button class="stat" type="button" onclick="showPage('practice')"><div class="stat-code">03 <span class="led"></span></div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
-  <div class="practice-callout"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><button class="control-round" onclick="showPage('practice')" aria-label="Перейти к тренировке">→</button></div>
+  <button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
   <div class="quick"><button onclick="openForm('word')"><div class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></div><strong>Новое слово</strong><small>Пополнить словарь</small></button><button onclick="openForm('phrase')"><div class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
   <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="showPage('dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
@@ -2258,7 +2354,7 @@ body .practice-callout, body .quick, body .stats, body .device-settings{filter:n
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.12</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.13</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -3076,5 +3172,14 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   },{passive:false});
   document.addEventListener('touchstart',e=>{ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
 })();
+
+
+let __lastTouchEnd = 0;
+document.addEventListener('touchend', function(e){
+  const now = Date.now();
+  if(now - __lastTouchEnd <= 320){ e.preventDefault(); }
+  __lastTouchEnd = now;
+}, {passive:false});
+document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
 
 </script></body></html>
