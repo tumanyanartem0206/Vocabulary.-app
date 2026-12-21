@@ -1705,6 +1705,12 @@ body .carousel-dot:is(:active,.is-pressing) {transform:scale(.78)!important;}
 .swipe-action .pixel-icon,.edge-symbol .pixel-icon{width:12px;height:12px}
 .device-settings-symbol,.quick-plus,.head-action,.search-icon,.callout-decal,.control-round,.close,.glass-circle,.category-center-icon,.category-down,.mi{line-height:0}
 
+/* Vocabulary 1.7 | page navigation correction.
+   Old and new page snapshots must never coexist. */
+.page, .page.active { view-transition-name:none!important; }
+::view-transition-old(vocab-content), ::view-transition-new(vocab-content),
+::view-transition-group(vocab-content) { animation:none!important; }
+
 /* Vocabulary 1.5 | high-resolution temporal curves for hardware controls. */
 :root { --motion-duration:740ms; --motion-copper:#FF6A2A; }
 html { scroll-behavior: auto; }
@@ -1833,7 +1839,7 @@ body .carousel-dot {transition:width 450ms cubic-bezier(.22,1,.36,1),opacity 350
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.6</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.7</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
@@ -1885,7 +1891,7 @@ const VOCAB_STORAGE_KEY='vocabulary-db';
 const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
-const APP_VERSION='1.6';
+const APP_VERSION='1.7';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2112,52 +2118,41 @@ function updateNavSlider(immediate=false){
 })();
 window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
-let activePageTransition=null;
+/* Vocabulary 1.7 — single-surface navigation.
+   Never capture two pages at once: their screenshots previously overlapped in
+   Safari and caused ghosted titles/cards during tab changes. */
+let pageEntranceAnimation=null;
 function commitPageSwitch(p){
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
   document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
   $('fab').style.display=['home','dictionary','phrases'].includes(p)?'block':'none';
-  if(p==='dictionary')renderDictionary();if(p==='phrases')renderPhrases();if(p==='home')renderHome();
+  if(p==='dictionary')renderDictionary();
+  if(p==='phrases')renderPhrases();
+  if(p==='home')renderHome();
   if(p!=='practice')$('practice').classList.remove('flash-focus');
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
   requestAnimationFrame(()=>updateNavSlider());
 }
 function showPage(p){
-  const next=$(p);if(!next||!next.classList.contains('page'))return;
-  const old=document.querySelector('.page.active'),current=old?.id||'home';
-  if(current===p){requestAnimationFrame(()=>updateNavSlider());return;}
-  if(activePageTransition?.skipTransition)activePageTransition.skipTransition();
-  const order=['home','dictionary','phrases','practice','settings'];
-  const direction=order.indexOf(p)>order.indexOf(current)?1:-1;
-  if(!motionReduce()&&document.startViewTransition){
-    const vt=document.startViewTransition(()=>commitPageSwitch(p));activePageTransition=vt;
-    vt.ready.then(()=>{
-      const opts={duration:760,fill:'both',easing:'linear'};
-      // Every frame is specified along damped spring + smooth crossfade curves.
-      const incoming=motionFrames(MOTION_SAMPLES,t=>{
-        const v=motionSpring(t,7.2,10.8);
-        const a=motionSmooth(motionClamp(t/.66));
-        return {opacity:Number(a.toFixed(5)),transform:`translate3d(${(direction*44*(1-v)).toFixed(3)}px,0,0) scale(${(.972+.028*v).toFixed(5)})`};
-      });
-      const outgoing=motionFrames(72,t=>{
-        const v=motionSmooth(motionClamp(t/.73));
-        return {opacity:Number((1-v).toFixed(5)),transform:`translate3d(${(-direction*31*v).toFixed(3)}px,0,0) scale(${(1-.015*v).toFixed(5)})`};
-      });
-      try{
-        document.documentElement.animate(incoming,{...opts,pseudoElement:'::view-transition-new(vocab-content)'});
-        document.documentElement.animate(outgoing,{...opts,pseudoElement:'::view-transition-old(vocab-content)'});
-      }catch(err){next.animate(incoming,{duration:760,fill:'none',easing:'linear'})}
-    }).catch(()=>{});
-    vt.finished.finally(()=>{if(activePageTransition===vt)activePageTransition=null}).catch(()=>{});
-  }else{
-    commitPageSwitch(p);
-    if(!motionReduce()&&next.animate){
-      const incoming=motionFrames(MOTION_SAMPLES,t=>{
-        const v=motionSpring(t,7.2,10.8);
-        return {opacity:motionSmooth(motionClamp(t/.62)),transform:`translate3d(${(direction*44*(1-v)).toFixed(3)}px,0,0) scale(${(.972+.028*v).toFixed(5)})`};
-      });
-      next.animate(incoming,{duration:760,easing:'linear'});
-    }
+  const next=$(p);
+  if(!next||!next.classList.contains('page'))return;
+  if(pageEntranceAnimation){pageEntranceAnimation.cancel();pageEntranceAnimation=null;}
+  // Cancel stale motion even after rapid sequences of taps.
+  document.querySelectorAll('.page').forEach(el=>{el.style.opacity='';el.style.transform='';});
+  const current=document.querySelector('.page.active');
+  if(current?.id===p){requestAnimationFrame(()=>updateNavSlider());return;}
+  // The old page disappears BEFORE the new page enters; there is never a
+  // frame with two page layers or duplicated titles.
+  commitPageSwitch(p);
+  if(!motionReduce()&&next.animate&&!next.classList.contains('flash-focus')){
+    const animation=next.animate([
+      {opacity:.55,transform:'translate3d(0,8px,0)'},
+      {opacity:1,transform:'translate3d(0,0,0)'}
+    ],{duration:270,easing:'cubic-bezier(.16,1,.3,1)',fill:'none'});
+    pageEntranceAnimation=animation;
+    animation.finished.catch(()=>{}).then(()=>{
+      if(pageEntranceAnimation===animation)pageEntranceAnimation=null;
+    });
   }
 }
 let transcriptionRequest=0;
