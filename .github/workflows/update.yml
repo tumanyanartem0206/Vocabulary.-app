@@ -1,0 +1,154 @@
+name: Update Vocabulary from ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Vocabulary-v*-iPhone-GitHub.zip'
+      - 'Vocabulary-update.zip'
+
+concurrency:
+  group: vocabulary-pages
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Unpack and update repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Checkout uploaded ZIP
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Validate and unpack ZIP
+        id: unpack
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import fnmatch
+          import json
+          import os
+          import shutil
+          import stat
+          import subprocess
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          repo = Path.cwd()
+          site = Path(os.environ["RUNNER_TEMP"]) / "vocabulary-site"
+          before = os.environ["BEFORE"]
+          head = os.environ["GITHUB_SHA"]
+
+          if before == "0" * 40:
+              changed = [p.name for p in repo.iterdir() if p.is_file()]
+          else:
+              raw = subprocess.check_output([
+                  "git", "diff", "--name-only", "-z", "--diff-filter=AM",
+                  before, head, "--"
+              ])
+              changed = [os.fsdecode(p) for p in raw.split(b"\0") if p]
+
+          archives = [
+              p for p in changed
+              if "/" not in p and (
+                  fnmatch.fnmatchcase(p, "Vocabulary-v*-iPhone-GitHub.zip")
+                  or p == "Vocabulary-update.zip"
+              )
+              and (repo / p).is_file()
+          ]
+          if len(archives) != 1:
+              raise SystemExit("Upload exactly one matching Vocabulary ZIP to the repository root.")
+          archive = repo / archives[0]
+          if archive.is_symlink():
+              raise SystemExit("Archive must be a regular file.")
+          site.mkdir()
+
+          with zipfile.ZipFile(archive) as z:
+              members = z.infolist()
+              if len(members) > 5000 or sum(m.file_size for m in members) > 200 * 1024 * 1024:
+                  raise SystemExit("Archive is too large to unpack safely.")
+              seen = set()
+              for m in members:
+                  name = m.filename.rstrip("/")
+                  p = PurePosixPath(name)
+                  parts = name.split("/")
+                  mode = (m.external_attr >> 16) & 0xFFFF
+                  if (
+                      not name or "\\" in name or p.is_absolute()
+                      or any(not part or part.startswith(".") or ":" in part for part in parts)
+                      or stat.S_ISLNK(mode)
+                      or (name in seen)
+                  ):
+                      raise SystemExit(f"Unsafe or duplicate ZIP entry: {m.filename}")
+                  if len(parts) == 1 and fnmatch.fnmatchcase(name, "*.zip"):
+                      raise SystemExit("Nested ZIP archives are not supported.")
+                  seen.add(name)
+              z.extractall(site)
+
+          required = ["index.html", "manifest.webmanifest", "sw.js", "version.json"]
+          for name in required:
+              if not (site / name).is_file():
+                  raise SystemExit(f"Missing required file at ZIP root: {name}")
+
+          manifest = json.loads((site / "manifest.webmanifest").read_text(encoding="utf-8-sig"))
+          version = json.loads((site / "version.json").read_text(encoding="utf-8-sig"))["version"]
+          for icon in manifest.get("icons", []):
+              src = icon["src"]
+              icon_path = (site / src).resolve()
+              if not icon_path.is_relative_to(site.resolve()) or not icon_path.is_file():
+                  raise SystemExit(f"Missing or invalid app icon: {src}")
+
+          # Copy only archive files, not unrelated repository contents.
+          for source in sorted(site.rglob("*")):
+              rel = source.relative_to(site)
+              target = repo / rel
+              if any(p.is_symlink() for p in [target, *target.parents] if p != repo.parent):
+                  raise SystemExit(f"Refusing to overwrite a symbolic link: {rel}")
+              if source.is_dir():
+                  target.mkdir(parents=True, exist_ok=True)
+              elif source.is_file():
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+
+          # Delete the imported ZIP from the current branch; it remains in Git history.
+          archive.unlink()
+          print(f"Imported Vocabulary {version} from {archive.name}")
+          PY
+
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Vocabulary from ZIP"
+          git fetch origin main
+          if git diff --quiet HEAD origin/main; then
+            echo "Identical files are already committed."
+          else
+            git push origin HEAD:main
+          fi
+
+      - name: Upload the exact unpacked version for Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/vocabulary-site
+
+  deploy:
+    name: Publish Vocabulary on GitHub Pages
+    needs: import
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
