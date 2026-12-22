@@ -2585,6 +2585,8 @@ html body #home .recent-card .empty .recent-pixel-dots {
 html body #home .recent-card .recent-pixel-dots .pixel-icon {
   width:40px!important; height:12px!important; fill:currentColor!important;
 }
+/* Symmetric key travel: the center never shifts while the key is pressed. */
+body button:not(.category-card):not(:disabled){transform-origin:center center!important;}
 </style></head>
 <body>
 <div id="launchSplash" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true">
@@ -2679,7 +2681,7 @@ html body #home .recent-card .recent-pixel-dots .pixel-icon {
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.23</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.24</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2734,7 +2736,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.23';
+const APP_VERSION='1.24';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3440,30 +3442,40 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const down=new Map(), latest=new WeakMap();
   const pressable='button:not(.category-card):not(:disabled)';
   function stop(el){latest.get(el)?.cancel();latest.delete(el)}
+  // Six CSS pixels from each edge for raised keys, independent of aspect ratio.
+  const PRESS_DEPTH=6;
   function sampleScale(el){
-    const scale=getComputedStyle(el).scale;
-    if(!scale||scale==='none')return 1;
-    const n=parseFloat(scale);return Number.isFinite(n)?n:1;
+    const value=getComputedStyle(el).scale;
+    const values=value==='none'?[]:String(value||'').trim().split(/\s+/).map(Number);
+    const x=Number.isFinite(values[0])?values[0]:1;
+    const y=Number.isFinite(values[1])?values[1]:x;
+    return [x,y];
   }
+  function targetScale(el){
+    const w=el.offsetWidth,h=el.offsetHeight;
+    if(!w||!h)return [1,1];
+    // Tiny utility buttons still need a visible, usable face.
+    const inset=Math.min(PRESS_DEPTH,w*.24,h*.24);
+    return [1-2*inset/w,1-2*inset/h];
+  }
+  function frameScale(x,y){return {scale:`${x.toFixed(6)} ${y.toFixed(6)}`,translate:'0px 0px'}}
   function press(el){
-    stop(el);if(motionReduce()||!el.animate)return;
-    const current=sampleScale(el);
-    const small=el.matches('.nav button,.link,.chip,.close,.carousel-arrow,.sorting-button')?0.947:0.916;
+    if(motionReduce()||!el.animate)return;
+    const current=sampleScale(el),goal=targetScale(el);
+    stop(el);
     const a=el.animate(motionFrames(32,t=>{
       const v=motionSmooth(t);
-      const sc=current+(small-current)*v;
-      return {scale:sc.toFixed(5),translate:`0px ${(2*v).toFixed(3)}px`};
+      return frameScale(current[0]+(goal[0]-current[0])*v,current[1]+(goal[1]-current[1])*v);
     }),{duration:165,easing:'linear',fill:'forwards'});
     latest.set(el,a);
   }
   function release(el){
-    if(!el||!el.isConnected)return;
+    if(!el||!el.isConnected||!latest.has(el))return;
     const current=sampleScale(el);
     stop(el);if(motionReduce()||!el.animate)return;
-    // 96 sampled positions for a 680 ms return including a subtle overshoot.
     const a=el.animate(motionFrames(MOTION_SAMPLES,t=>{
-      const v=motionSpring(t,8.2,13.8),sc=current+(1-current)*v;
-      return {scale:sc.toFixed(5),translate:`0px ${(1.6*(1-v)).toFixed(3)}px`};
+      const v=t===1?1:motionSpring(t,8.2,13.8);
+      return frameScale(current[0]+(1-current[0])*v,current[1]+(1-current[1])*v);
     }),{duration:680,easing:'linear',fill:'forwards'});
     latest.set(el,a);
     a.finished.catch(()=>{}).then(()=>{if(latest.get(el)===a){a.cancel();latest.delete(el)}});
