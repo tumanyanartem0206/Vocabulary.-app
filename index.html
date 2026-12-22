@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#E9E9E9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -2813,25 +2813,42 @@ html body #home .led-console .led-progress > .led-progress-fill {
   box-shadow:none!important;
   transition:width 850ms cubic-bezier(.22,1,.36,1)!important;
 }
-/* Composited gradient shifts independently of progress geometry. */
+/* Soft animated LED color fields. Only compositor transforms animate;
+   the actual progress width remains independent. */
 html body #home .led-console .led-progress-fill::before {
-  content:"";position:absolute;inset:0 auto 0 0;width:300%;height:100%;
-  background:linear-gradient(105deg,#949494 0%,#F5F5F5 16%,#FF6A2A 34%,#EEEEEE 49%,#A2A2A2 66%,#FF6A2A 83%,#F5F5F5 100%);
-  transform:translate3d(0,0,0);will-change:transform;
-  animation:vLedGradientFlow 9s ease-in-out infinite alternate;
+  content:"";position:absolute;inset:-28%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 42%,rgba(255,106,42,.86) 0%,rgba(255,148,94,.66) 18%,rgba(255,206,181,.28) 43%,transparent 73%),
+    radial-gradient(ellipse at 72% 68%,#FAFAFA 0%,rgba(248,248,248,.88) 22%,rgba(245,245,245,.25) 50%,transparent 76%),
+    radial-gradient(ellipse at 70% 22%,rgba(148,148,148,.84) 0%,rgba(178,178,178,.55) 25%,transparent 72%),
+    linear-gradient(120deg,#B7B7B7,#F1F1F1 55%,#EBC8B7);
+  will-change:transform;
+  animation:vLedGradientFlow 6.4s ease-in-out infinite;
 }
 html body #home .led-console .led-progress-fill::after {
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 30%,transparent 68%,rgba(0,0,0,.09));
-  box-shadow:inset 0 0 2px rgba(255,255,255,.50);
+  content:"";position:absolute;inset:-32%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 66% 38%,rgba(255,106,42,.70) 0%,rgba(255,171,126,.36) 26%,transparent 70%),
+    radial-gradient(ellipse at 25% 72%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.50) 24%,transparent 70%);
+  will-change:transform;
+  animation:vLedGradientDrift 4.8s ease-in-out infinite;
 }
 @keyframes vLedGradientFlow {
-  0% {transform:translate3d(0,0,0);}
-  100% {transform:translate3d(-66.666667%,0,0);}
+  0%,100% {transform:translate3d(-12%,-8%,0) scale(1.05);}
+  25% {transform:translate3d(13%,-10%,0) scale(1.14) rotate(7deg);}
+  50% {transform:translate3d(11%,12%,0) scale(1.06);}
+  75% {transform:translate3d(-12%,10%,0) scale(1.16) rotate(-7deg);}
 }
-html body #home:not(.active) .led-progress-fill::before {animation-play-state:paused;}
+@keyframes vLedGradientDrift {
+  0%,100% {transform:translate3d(12%,9%,0) scale(1.03);}
+  33% {transform:translate3d(-13%,7%,0) scale(1.15);}
+  66% {transform:translate3d(2%,-13%,0) scale(1.08);}
+}
+html body #home:not(.active) .led-progress-fill::before,
+html body #home:not(.active) .led-progress-fill::after {animation-play-state:paused;}
 @media (prefers-reduced-motion:reduce) {
-  html body #home .led-console .led-progress-fill::before {animation:none!important;transform:translate3d(-22%,0,0);}
+  html body #home .led-console .led-progress-fill::before,
+  html body #home .led-console .led-progress-fill::after {animation:none!important;transform:none;}
   html body #home .led-console .led-progress > .led-progress-fill {transition:none!important;}
 }
 
@@ -2870,8 +2887,24 @@ html body #modal.show.swipe-drag:not(.closing) .sheet {
   html body #modal,html body #modal.show,html body #modal.closing,
   html body #modal .sheet,html body #modal.closing .sheet{transition:none!important;}
 }
+/* 1.33 — one neutral canvas, including WebKit's status-bar background.
+   No opaque white veil. Only the very top edge receives a subtle blur. */
+html,body,body::before {background:#E9E9E9!important;background-image:none!important;}
+html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6B6B!important;}
+#statusEdge {display:none;}
+@supports (-webkit-touch-callout:none) {
+  #statusEdge {
+    display:block;position:fixed;inset:0 0 auto;z-index:21;
+    height:calc(env(safe-area-inset-top,0px) + 10px);
+    pointer-events:none;background:transparent;
+    -webkit-backdrop-filter:blur(1.25px);backdrop-filter:blur(1.25px);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 8px),transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 8px),transparent 100%);
+  }
+}
 </style></head>
 <body>
+<div id="statusEdge" aria-hidden="true"></div>
 <div id="launchSplash" class="booting" aria-hidden="true"><svg viewBox="-4 4 512 512" aria-hidden="true">
 <defs><pattern id="launchScanPattern" patternUnits="userSpaceOnUse" width="512" height="13"><rect width="512" height="9" fill="#fff"/></pattern><clipPath id="launchScanClip"><rect class="splash-scan" x="0" y="130" width="512" height="260"/></clipPath></defs>
 <path class="splash-stripes" d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="url(#launchScanPattern)" clip-path="url(#launchScanClip)"/>
@@ -2970,7 +3003,7 @@ html body #modal.show.swipe-drag:not(.closing) .sheet {
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.32</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.33</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3024,7 +3057,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.32';
+const APP_VERSION='1.33';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3993,4 +4026,18 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   window.addEventListener('blur',()=>reset(false));
 })();
 
+/* Keep native status-bar tint aligned with the actual canvas. The OS controls
+   its own rendering; no per-frame theme mutations during scrolling or swiping. */
+(function syncStatusBarTheme(){
+  const theme=document.querySelector('meta[name="theme-color"]');
+  const sheets=[document.getElementById('modal'),document.getElementById('detailModal')];
+  function sync(){
+    const shaded=sheets.some(s=>s.classList.contains('show')&&!s.classList.contains('closing'));
+    const color=shaded?'#6B6B6B':'#E9E9E9';
+    if(theme.content!==color)theme.content=color;
+  }
+  const observer=new MutationObserver(sync);
+  sheets.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
+  sync();
+})();
 </script></body></html>

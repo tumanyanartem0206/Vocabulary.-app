@@ -4,8 +4,8 @@
   "description": "Vocabulary · личный английский словарь в стилистике industrial hardware",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#E9E9E9",
+  "theme_color": "#E9E9E9",
   "icons": [
     {
       "src": "icon-192-v128.png",
