@@ -2587,6 +2587,10 @@ html body #home .recent-card .recent-pixel-dots .pixel-icon {
 }
 /* Symmetric key travel: the center never shifts while the key is pressed. */
 body button:not(.category-card):not(:disabled){transform-origin:center center!important;}
+/* Own horizontal gestures inside the floating bar without changing tap behavior. */
+html body .nav.nav.nav.nav,html body .nav .nav-inner,html body .nav .nav-inner button[data-page],html body .nav .nav-inner button[data-page] * {
+  touch-action:none!important;
+}
 </style></head>
 <body>
 <div id="launchSplash" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true">
@@ -2625,7 +2629,7 @@ body button:not(.category-card):not(:disabled){transform-origin:center center!im
 <header class="top">
   <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary"><svg class="brand-geometry" viewBox="0 0 512 512" aria-hidden="true"><path d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="#FFFFFF"/><circle cx="354" cy="353" r="31.5" fill="#FF6A2A"/></svg></div>
   <div><div class="eyebrow">PERSONAL WORD SYSTEM / 01</div><div class="brand">Vocabulary<span class="brand-stop">.</span></div></div></div>
-  <button class="device-settings" type="button" aria-label="Настройки" onclick="showPage('settings')"><span class="device-indicator"></span><span class="device-settings-symbol">⚙</span></button>
+  <button class="device-settings" type="button" aria-label="Настройки" onclick="navigateAfterKeyRelease(this,'settings')"><span class="device-indicator"></span><span class="device-settings-symbol">⚙</span></button>
 </header>
 <section id="home" class="page active">
   <div class="section-overline"><span>01 — ОБЗОР</span><span><i class="live-led"></i> ЛОКАЛЬНАЯ БАЗА</span></div>
@@ -2638,14 +2642,14 @@ body button:not(.category-card):not(:disabled){transform-origin:center center!im
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
-    <button class="stat" type="button" onclick="showPage('dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
-    <button class="stat" type="button" onclick="showPage('phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
-    <button class="stat" type="button" onclick="showPage('practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
+    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
+    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
+    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
-  <div class="practice-key-bed"><button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button></div>
+  <div class="practice-key-bed"><button class="practice-callout" type="button" onclick="navigateAfterKeyRelease(this,'practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button></div>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
   <div class="quick"><button onclick="openForm('word')"><div class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></div><strong>Новое слово</strong><small>Пополнить словарь</small></button><button onclick="openForm('phrase')"><div class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
-  <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="showPage('dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
+  <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="navigateAfterKeyRelease(this,'dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
 </section>
 <section id="dictionary" class="page">
  <div class="section-overline"><span>02 — БАЗА СЛОВ</span><span class="capsule-serial">DATA / WORDS</span></div>
@@ -2681,7 +2685,7 @@ body button:not(.category-card):not(:disabled){transform-origin:center center!im
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.24</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.25</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2736,7 +2740,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.24';
+const APP_VERSION='1.25';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2930,7 +2934,17 @@ window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
 /* Vocabulary 1.8: atomic page replacement. No page WAAPI animations,
    view transitions, queued promises, or input locks. Every click wins immediately. */
+let pageNavigationEpoch=0;
+let waitForKeyRelease=()=>true;
+async function navigateAfterKeyRelease(button,page,beforeNavigate){
+  const token=++pageNavigationEpoch;
+  const settled=await waitForKeyRelease(button);
+  if(!settled||token!==pageNavigationEpoch||!button?.isConnected)return;
+  if(beforeNavigate)beforeNavigate();
+  showPage(page);
+}
 function showPage(p){
+  ++pageNavigationEpoch;
   const next=$(p);
   if(!next || !next.classList.contains('page'))return;
   const current=document.querySelector('.app > section.page.active');
@@ -2967,70 +2981,66 @@ function showPage(p){
   const slider=inner?.querySelector('.nav-slider');
   if(!nav||!inner||!slider)return;
   const tabs=[...inner.querySelectorAll('button[data-page]')];
-  let candidate=null,dragging=false,preview=null,ignoreClick=false,ignoreTimer=0;
+  let candidate=null,dragging=false,preview=null,suppressDragClick=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  function centerOf(tab){return tab.offsetLeft+tab.offsetWidth/2}
-  function tabAt(clientX){
-    const rect=inner.getBoundingClientRect();const x=clientX-rect.left;
-    return tabs.reduce((best,tab)=>Math.abs(centerOf(tab)-x)<Math.abs(centerOf(best)-x)?tab:best,tabs[0]);
-  }
-  function showPreview(tab){
-    preview=tab;
-    for(const b of tabs)b.classList.toggle('drag-preview',b===tab);
-  }
+  const center=tab=>tab.offsetLeft+tab.offsetWidth/2;
+  const closestTab=x=>tabs.reduce((best,tab)=>Math.abs(center(tab)-x)<Math.abs(center(best)-x)?tab:best,tabs[0]);
   function clearPreview(){tabs.forEach(b=>b.classList.remove('drag-preview'))}
-  inner.addEventListener('pointerdown',event=>{
-    if(event.pointerType==='mouse'&&event.button!==0)return;
-    if(candidate)return;
-    const target=event.target.closest('button[data-page]');
-    if(!target||!target.classList.contains('active'))return;
-    candidate={id:event.pointerId,x:event.clientX,y:event.clientY,start:target};
-    dragging=false;preview=target;
-  },{passive:true});
-  inner.addEventListener('pointermove',event=>{
+  function move(event){
     if(!candidate||event.pointerId!==candidate.id)return;
     const dx=event.clientX-candidate.x,dy=event.clientY-candidate.y;
     if(!dragging){
-      if(Math.abs(dy)>12 && Math.abs(dy)>Math.abs(dx)) {candidate=null;return;}
-      if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.12)return;
-      dragging=true;
-      nav.classList.add('is-dragging');
+      if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){stop(event,true);return;}
+      if(Math.abs(dx)<5)return;
+      dragging=true;nav.classList.add('is-dragging');
+      // Preserve the currently rendered slider position, including an in-flight transition.
+      const currentX=motionCurrentX(slider);
       motionNavAnimation?.cancel();motionNavAnimation=null;
-      if(inner.setPointerCapture)try{inner.setPointerCapture(event.pointerId)}catch(e){}
+      slider.style.transform=`translate3d(${currentX}px,0,0)`;
     }
     if(event.cancelable)event.preventDefault();
     const rect=inner.getBoundingClientRect(),width=slider.offsetWidth||candidate.start.offsetWidth;
-    const targetX=clamp(event.clientX-rect.left-width/2,0,inner.clientWidth-width);
-    // Single compositor-friendly transform, no page rendering while moving.
-    slider.style.transform=`translate3d(${targetX}px,0,0)`;
-    showPreview(tabAt(event.clientX));
-  },{passive:false});
+    const x=clamp(event.clientX-rect.left-candidate.grabOffset,0,inner.clientWidth-width);
+    slider.style.transform=`translate3d(${x}px,0,0)`;
+    preview=closestTab(x+width/2);
+    tabs.forEach(b=>b.classList.toggle('drag-preview',b===preview));
+  }
   function stop(event,canceled){
     if(!candidate||event.pointerId!==candidate.id)return;
-    const wasDragging=dragging;
-    const destination=wasDragging&&!canceled?(preview||candidate.start):null;
-    candidate=null;dragging=false;nav.classList.remove('is-dragging');
-    if(inner.hasPointerCapture?.(event.pointerId))try{inner.releasePointerCapture(event.pointerId)}catch(e){}
-    clearPreview();preview=null;
+    const state=candidate,wasDragging=dragging;
+    const destination=wasDragging&&!canceled?(preview||state.start):null;
+    candidate=null;dragging=false;preview=null;nav.classList.remove('is-dragging');clearPreview();
+    if(state.capture.hasPointerCapture?.(state.id))try{state.capture.releasePointerCapture(state.id)}catch(e){}
     if(!wasDragging)return;
+    suppressDragClick=true;
     if(event.cancelable)event.preventDefault();
-    // Suppress click synthesized by a drag, not the next intentional tap.
-    ignoreClick=true;clearTimeout(ignoreTimer);
-    ignoreTimer=setTimeout(()=>{ignoreClick=false},100);
-    if(destination){
-      if(!destination.classList.contains('active'))showPage(destination.dataset.page);
-      else updateNavSlider();
-    }else updateNavSlider();
+    if(destination&&!destination.classList.contains('active'))showPage(destination.dataset.page);
+    else updateNavSlider();
   }
+  inner.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    if(candidate)return;
+    suppressDragClick=false;
+    const active=tabs.find(b=>b.classList.contains('active'));
+    const target=event.target.closest('button[data-page]');
+    const r=slider.getBoundingClientRect();
+    const onDroplet=event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom;
+    if(!active||(!onDroplet&&target!==active))return;
+    const capture=target||inner;
+    candidate={id:event.pointerId,x:event.clientX,y:event.clientY,start:active,capture,grabOffset:clamp(event.clientX-r.left,0,r.width)};
+    dragging=false;preview=active;
+    // Capture from the first press so Safari continues reporting horizontal movement.
+    try{capture.setPointerCapture(event.pointerId)}catch(e){}
+  },{passive:true});
+  inner.addEventListener('pointermove',move,{passive:false});
   inner.addEventListener('pointerup',e=>stop(e,false));
   inner.addEventListener('pointercancel',e=>stop(e,true));
-  inner.addEventListener('lostpointercapture',e=>{if(candidate&&candidate.id===e.pointerId)stop(e,true)});
+  inner.addEventListener('lostpointercapture',e=>stop(e,true));
   inner.addEventListener('click',event=>{
-    if(!ignoreClick)return;
-    // Prevent only the tap generated by the finishing drag.
-    event.preventDefault();event.stopImmediatePropagation();
-    ignoreClick=false;clearTimeout(ignoreTimer);
+    if(!suppressDragClick)return;
+    event.preventDefault();event.stopImmediatePropagation();suppressDragClick=false;
   },true);
+  window.addEventListener('blur',()=>{if(candidate)stop({pointerId:candidate.id},true)});
 })();
 
 let transcriptionRequest=0;
@@ -3164,7 +3174,7 @@ function renderPracticeCategoryCarousel(){
  const cards=names.map(practiceCategoryMeta),selected=cards[selectedPracticeCategory];
  const cardHtml=cards.map((item,i)=>`<button type="button" class="category-card is-hidden" style="--tone-a:${item.a};--tone-b:${item.b};--tone-c:${item.c}" onclick="categoryCardClick(${i},event)" onpointerdown="categoryCardPointerDown(event,${i})" onpointermove="categoryCardPointerMove(event)" onpointerup="categoryCardPointerUp(event)" onpointercancel="categoryCardPointerCancel(event)" aria-pressed="${i===selectedPracticeCategory}">
   <span class="category-center-icon" aria-hidden="true">${pixelIcon('cards')}</span><span class="category-kicker">COLLECTION / ${String(i+1).padStart(2,'0')}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">${pixelIcon('arrowDown')}</span></button>`).join('');
- host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">${pixelIcon('arrowLeft')}</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary()" aria-label="Открыть словарь">${pixelIcon('dots')}</button></div>
+ host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">${pixelIcon('arrowLeft')}</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary(event)" aria-label="Открыть словарь">${pixelIcon('dots')}</button></div>
  <div class="focus-ambient" aria-hidden="true"></div>
  <div class="carousel-stage" id="categoryCarousel" role="group" aria-label="Категории" tabindex="0" onpointerdown="carouselPointerDown(event)" onpointerup="carouselPointerUp(event)" onpointercancel="carouselPointerCancel()" onkeydown="carouselKeydown(event)">${cardHtml}
  <div class="magnetic-stream" aria-hidden="true"><svg viewBox="0 0 340 280" preserveAspectRatio="none"><defs><linearGradient id="beamGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".06"/><stop offset=".55" stop-color="#ffc46c" stop-opacity=".58"/><stop offset="1" stop-color="#ffbc4d" stop-opacity=".84"/></linearGradient><filter id="beamBlur"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#beamBlur)" opacity=".8"><path d="M38 2 C78 100 94 204 95 277 L245 277 C246 195 256 106 304 2Z" fill="url(#beamGlow)"/></g><path d="M45 0 C87 76 96 175 104 275" fill="none" stroke="#ffdb8d" stroke-width="5" opacity=".70"/><path d="M296 0 C256 76 246 175 236 275" fill="none" stroke="#ffe3a0" stroke-width="5" opacity=".70"/><path d="M84 0 C114 98 129 211 130 278" fill="none" stroke="#ffda86" stroke-width="2" opacity=".42"/><path d="M259 0 C229 99 213 211 210 278" fill="none" stroke="#ffd478" stroke-width="2" opacity=".42"/></svg></div>
@@ -3288,7 +3298,7 @@ function categoryCardPointerUp(event){
   }
 }
 function categoryCardPointerCancel(event){if(!timedDragState)return;resetTimedCardDrag()}
-function openSelectedCategoryInDictionary(){const names=practiceCategoryList();const name=names[selectedPracticeCategory];activeCat=name==='Все слова'?'Все':name;showPage('dictionary');toast('Открыта категория: '+name)}
+function openSelectedCategoryInDictionary(event){const names=practiceCategoryList();const name=names[selectedPracticeCategory];const button=event?.currentTarget||document.activeElement;navigateAfterKeyRelease(button,'dictionary',()=>{activeCat=name==='Все слова'?'Все':name;toast('Открыта категория: '+name)})}
 function beginFlashPractice(){
   stopTimedClock();timedSessionActive=false;timedMode=false;
   const names=practiceCategoryList();const name=names[selectedPracticeCategory]||'Все слова';
@@ -3439,9 +3449,9 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
 
 /* Independent button scale avoids the old !important transform conflict. */
 (function installTactilePress(){
-  const down=new Map(), latest=new WeakMap();
+  const down=new Map(), latest=new WeakMap(), returning=new WeakSet();
   const pressable='button:not(.category-card):not(:disabled)';
-  function stop(el){latest.get(el)?.cancel();latest.delete(el)}
+  function stop(el){latest.get(el)?.cancel();latest.delete(el);returning.delete(el)}
   // Six CSS pixels from each edge for raised keys, independent of aspect ratio.
   const PRESS_DEPTH=6;
   function sampleScale(el){
@@ -3470,18 +3480,27 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     latest.set(el,a);
   }
   function release(el){
-    if(!el||!el.isConnected||!latest.has(el))return;
+    if(!el||!el.isConnected||!latest.has(el)||returning.has(el))return;
     const current=sampleScale(el);
     stop(el);if(motionReduce()||!el.animate)return;
     const a=el.animate(motionFrames(MOTION_SAMPLES,t=>{
       const v=t===1?1:motionSpring(t,8.2,13.8);
       return frameScale(current[0]+(1-current[0])*v,current[1]+(1-current[1])*v);
     }),{duration:680,easing:'linear',fill:'forwards'});
-    latest.set(el,a);
-    a.finished.catch(()=>{}).then(()=>{if(latest.get(el)===a){a.cancel();latest.delete(el)}});
+    latest.set(el,a);returning.add(el);
+    a.finished.catch(()=>{}).then(()=>{if(latest.get(el)===a){a.cancel();latest.delete(el);returning.delete(el)}});
+
   }
+  waitForKeyRelease=async el=>{
+    if(!el||motionReduce()||!latest.has(el))return true;
+    if(!returning.has(el))release(el);
+    const animation=latest.get(el);
+    if(!animation)return true;
+    try{await animation.finished;return true}catch(e){return false}
+  };
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'&&event.button!==0)return;
+    ++pageNavigationEpoch;
     const el=event.target.closest?.(pressable);if(!el||el.closest('.nav'))return;
     down.set(event.pointerId,{el,x:event.clientX,y:event.clientY});press(el);
   },{capture:true,passive:true});
@@ -3492,7 +3511,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const end=event=>{const v=down.get(event.pointerId);if(!v)return;down.delete(event.pointerId);release(v.el)};
   document.addEventListener('pointerup',end,{capture:true,passive:true});
   document.addEventListener('pointercancel',end,{capture:true,passive:true});
-  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)});
+  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.repeat){++pageNavigationEpoch;if(event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)}});
   document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' '){if(!event.target.closest?.('.nav'))release(event.target)}});
   window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el);down.clear()});
 })();
