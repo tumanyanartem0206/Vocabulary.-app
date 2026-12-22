@@ -2902,23 +2902,10 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
     mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 8px),transparent 100%);
   }
 }
-
-/* Flat resting highlight, with independent moving lens above the tabs. */
-html body .nav .nav-inner .nav-slider{
-  background:#404040!important;border:0!important;box-shadow:none!important;
-  border-radius:999px!important;overflow:visible!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  height:calc(100% - 6px)!important;
-}
-html body .nav .nav-inner .nav-slider::after{display:none!important}
-html body .nav .nav-slider .glass-optics{
-  display:block;position:absolute;left:-32px;top:-16px;width:calc(100% + 64px);
-  height:calc(100% + 32px);pointer-events:none;visibility:hidden;
-}
-html body .nav.glass-ready .nav-inner .nav-slider{
-  z-index:2!important;background:transparent!important;
-}
-html body .nav.glass-ready .nav-slider .glass-optics{visibility:visible}
+/* No. 11, optical lens. The original slider is also the fallback. */
+.nav .lens11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;visibility:hidden;border-radius:inherit}
+.nav.lens11-on .lens11{visibility:visible}
+.nav.lens11-on .nav-inner{opacity:0}
 </style></head>
 <body>
 <div id="statusEdge" aria-hidden="true"></div>
@@ -3020,12 +3007,12 @@ html body .nav.glass-ready .nav-slider .glass-optics{visibility:visible}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.36</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.38</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
-<nav class="nav" aria-label="Разделы Vocabulary"><div class="nav-inner"><span class="nav-slider" aria-hidden="true"><canvas class="glass-optics"></canvas></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
+<nav class="nav" aria-label="Разделы Vocabulary"><canvas class="lens11" aria-hidden="true"></canvas><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-top"><h2 id="formTitle">Новое слово</h2><button class="close" onclick="closeModal()">×</button></div><form id="entryForm" onsubmit="saveEntry(event)"><input type="hidden" id="entryType"><input type="hidden" id="entryId"><div class="field"><label id="termLabel">АНГЛИЙСКОЕ СЛОВО</label><input id="term" required placeholder="Например, nephew" autocomplete="off"></div><div class="field"><label>ПЕРЕВОД</label><input id="translation" required placeholder="Например, племянник"></div><div class="row2"><div class="field"><label>ТРАНСКРИПЦИЯ</label><input id="transcription" placeholder="/ˈnef.juː/"></div><div class="field"><label>КАТЕГОРИЯ</label><select id="category"></select></div></div><div class="transcription-note" id="transcriptionStatus">Транскрипция подставится автоматически после ввода слова.</div><div class="field"><label>ПРИМЕР ИСПОЛЬЗОВАНИЯ</label><textarea id="example" placeholder="My nephew is five years old."></textarea></div><div class="form-actions"><button type="button" class="outline" onclick="closeModal()">Отмена</button><button type="submit" class="primary">Сохранить</button></div><div style="margin-top:12px"><button type="button" class="secondary full" onclick="checkWord()">Проверить английское слово ↗</button><div class="sub" id="checkResult" style="margin:8px 3px 0"></div></div></form></div></div>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet"><div class="sheet-top"><h2>Карточка слова</h2><button class="close" onclick="closeDetail()">×</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -3074,7 +3061,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.36';
+const APP_VERSION='1.38';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3256,9 +3243,9 @@ function updateNavSlider(immediate=false){
   motionNavAnimation?.cancel();motionNavAnimation=null;
   slider.style.width=w+'px';slider.style.transform=`translate3d(${target}px,0,0)`;
   if(immediate||motionReduce()||Math.abs(from-target)<.75||!slider.animate)return;
-  // Animated position follows a spring curve with 96 authored temporal samples.
-  const frames=motionFrames(64,t=>({transform:`translate3d(${(from+(target-from)*motionSpring(t,8.5,10.8)).toFixed(3)}px,0,0)`}));
-  const anim=slider.animate(frames,{duration:520,iterations:1,fill:'both',easing:'linear'});
+  // Match the smoothstep trajectory from optical lens 11.
+  const frames=motionFrames(64,t=>({transform:`translate3d(${(from+(target-from)*motionSmooth(t)).toFixed(3)}px,0,0)`}));
+  const anim=slider.animate(frames,{duration:Math.abs(from-target)<w*.6?240:750,iterations:1,fill:'both',easing:'linear'});
   motionNavAnimation=anim;
   anim.finished.catch(()=>{}).then(()=>{if(motionNavAnimation===anim){anim.cancel();motionNavAnimation=null}});
 }
@@ -4057,72 +4044,50 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   sheets.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
   sync();
 })();
-
-/* Glass optics sample only a compact texture of the original opaque bar.
-   The lens canvas moves with the pre-existing slider; outside the lens the
-   original DOM icons and captions remain untouched. */
 (function installBarLens(){
   const nav=document.querySelector('.nav'),slider=nav?.querySelector('.nav-slider');
-  const canvas=slider?.querySelector('.glass-optics');
+  const canvas=nav?.querySelector('.lens11');
   if(!canvas||!slider)return;
   const tabs=[...nav.querySelectorAll('button[data-page]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pad=24;
   let gl,program,texture,vao,raf=0,dirty=true,disposed=false,
-    trackingUntil=0,lightX=.23,lightY=-.65,cw=0,ch=0,tw=0,th=0;
+    cw=0,ch=0,tw=0,th=0;
   const backing=document.createElement('canvas'),ctx=backing.getContext('2d',{alpha:false});
   if(!ctx)return;
   const vs=`#version 300 es
     precision highp float;
     void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
   const fs=`#version 300 es
-    precision highp float;
-    uniform sampler2D u_background;
-    uniform vec2 u_buffer,u_size,u_textureSize,u_light,u_origin;
-    uniform float u_pad,u_amount,u_speed;
-    out vec4 outColor;
-    float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-(b-r);return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-    float shape(vec2 p){return sdBox(p-u_size*.5,u_size*.5-vec2(32.,16.)+vec2(12.+16.*u_speed,8.)*u_amount,u_size.y*.5-16.+8.*u_amount);}
-    vec3 tx(vec2 p){return texture(u_background,clamp((p+u_origin+u_pad)/u_textureSize,0.,1.)).rgb;}
-    vec3 softSample(vec2 p,float r){
-      return tx(p)*.76+(tx(p+vec2(r,0.))+tx(p-vec2(r,0.))+tx(p+vec2(0.,r))+tx(p-vec2(0.,r)))*.06;
-    }
-    void main(){
-      vec2 p=vec2(gl_FragCoord.x/u_buffer.x,1.-gl_FragCoord.y/u_buffer.y)*u_size;
-      float d=shape(p);
-      if(d>1.){outColor=vec4(0.);return;}
-      vec2 n=normalize(vec2(shape(p+vec2(.55,0.))-shape(p-vec2(.55,0.)),
-                           shape(p+vec2(0.,.55))-shape(p-vec2(0.,.55)))+vec2(.0001));
-      float edge=max(-d,0.),t=clamp(edge/15.,0.,1.);
-      float nz=sqrt(max(1.-pow(1.-t,2.),.015));
-      vec3 normal=normalize(vec3(n*(1.-t),nz));
-      vec3 ray=refract(vec3(0.,0.,-1.),normal,1./1.46);
-      // The glass bends the bar's real icon/caption texture, not the page.
-      vec2 loc=p+ray.xy/max(abs(ray.z),.14)*18.*u_amount-(p-u_size*.5)*.115*u_amount;
-      float dispersion=1.65*(1.-t)*u_amount;
-      vec3 refracted=softSample(loc,.33+.65*(1.-t));
-      refracted.r=mix(refracted.r,tx(loc+n*dispersion).r,.56);
-      refracted.b=mix(refracted.b,tx(loc-n*dispersion).b,.56);
-      float fres=.04+.96*pow(1.-max(normal.z,0.),4.7);
-      vec2 lightDir=normalize(u_light-u_size*.5+vec2(.001,-.001));
-      float orientation=dot(n,lightDir);
-      float lit=pow(max(orientation,0.),2.5),back=pow(max(-orientation,0.),3.);
-      float shoulder=exp(-pow((edge-2.8)/2.45,2.));
-      float rim=exp(-pow((edge-.65)/.85,2.));
-      float insideRing=exp(-pow((edge-8.5)/1.9,2.));
-      vec3 glass=mix(refracted,vec3(.86),.085+.18*fres);
-      glass=mix(glass,vec3(1.),shoulder*(.10+.43*lit));
-      glass*=1.-insideRing*(.14*back+.035);
-      glass=mix(glass,vec3(1.),rim*(.25+.46*lit));
-      glass*=1.-shoulder*.18*back;
-      float spec=pow(max(orientation,0.),12.)*exp(-pow(dot(p-u_size*.5,vec2(-lightDir.y,lightDir.x))/(u_size.x*.42+1.),2.));
-      glass=mix(glass,vec3(1.),spec*exp(-pow((edge-4.)/2.,2.))*.28);
-      // Opaque compositing within the lens avoids showing a second, undistorted
-      // icon underneath its refracted copy. Only the antialiased edge is transparent.
-      outColor=vec4(mix(tx(p)+(1.-tx(p))*.107,glass,u_amount),1.-smoothstep(-.4,.75,d));
-    }`;
+precision highp float;
+uniform sampler2D u_background;
+uniform vec2 u_buffer,u_size,u_textureSize,u_origin;
+uniform float u_amount,u_pad,u_speed;
+out vec4 frag;
+float bell(float a){return exp(-a*a);}
+float box(vec2 p,vec2 b,float r){vec2 z=abs(p)-b+r;return length(max(z,0.))+min(max(z.x,z.y),0.)-r;}
+float mask(float d){return 1.-smoothstep(-.45,.45,d);}
+float ink(vec2 p){return clamp((texture(u_background,(p+u_pad)/u_textureSize).r-.161)/.839,0.,1.);}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x/u_buffer.x,1.-gl_FragCoord.y/u_buffer.y)*u_size;
+ float v=u_amount;
+ vec2 q=p-u_origin;
+ vec2 h=vec2(u_speed+11.*v,26.5+5.*v);
+ float d=box(q,h,min(12.+15.*v,h.x));
+ float m=mask(d);
+ vec2 n=normalize(max(abs(q)-h+12.+15.*v,0.)*sign(q)+q*.001+vec2(.0001));
+ float bevel=1.-smoothstep(0.,14.,-d);
+ vec2 sampleP=p-(n*bevel*bevel*5.+q*.13)*v*m;
+ float disp=.85*v*bevel*m;
+ vec3 fx=vec3(.78,.89,1.)*v*(.65*bell(d/.8)+.22*bell((d+3.)/2.))*max(.2,.6-.5*n.y);
+ float led=mask(box(q+vec2(0,25),vec2(u_speed*.53,1.5),1.4))*(1.-v);
+ vec3 c=mix(vec3(.161),vec3(.30-.0014*q.y),m);
+ c=mix(c,vec3(1.,.416,.165),led);
+ vec3 glyph=vec3(ink(sampleP+vec2(disp,0)),ink(sampleP),ink(sampleP-vec2(disp,0)));
+ frag=vec4(mix(c,vec3(.575+.425*m),glyph)+fx,1.);
+}`;
   function fail(){
     disposed=true;cancelAnimationFrame(raf);
-    nav.classList.remove('glass-ready');canvas.style.display='none';
+    nav.classList.remove('lens11-on');canvas.style.display='none';
   }
   try{
     gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
@@ -4153,7 +4118,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     const x0=r.left-pad,y0=r.top-pad;
     for(const tab of tabs){
       const svg=tab.querySelector('.ni svg'),caption=tab.querySelector('.nav-caption');
-      const color=getComputedStyle(tab).color;
+      const color='#fff';
       if(svg){
         const b=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;
         const k=Math.min(b.width/v.width,b.height/v.height);
@@ -4180,55 +4145,47 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     if(refresh)dirty=true;
     if(!raf&&!document.hidden)raf=requestAnimationFrame(draw);
   }
-  let prevX=null,lastTime=0,lastMove=-Infinity,amount=0,speed=0;
+
+  let prevX=null,lastTime=0,lastMove=-Infinity,amount=0;
+  function resetLens(){amount=0;lastMove=-Infinity;nav.classList.remove('lens11-on')}
   function draw(now){
     raf=0;if(disposed||document.hidden)return;
     try{
-      const r=nav.getBoundingClientRect(),l=canvas.getBoundingClientRect();
-      if(r.width<2||l.width<2||l.height<2){prevX=null;amount=0;nav.classList.remove('glass-ready');return;}
-      const x=l.left-r.left,dt=Math.min(40,Math.max(1,now-lastTime));
-      const dx=prevX===null?0:Math.abs(x-prevX);
-      lastTime=now;prevX=x;
-      if(dx>.08&&!reduced.matches)lastMove=now;
-      const moving=now-lastMove<42&&!reduced.matches;
-      const target=moving?1:0;
-      amount+=(target-amount)*(1-Math.exp(-dt/(moving?32:43)));
-      speed+=(Math.min(1,dx/dt/.92)-speed)*(1-Math.exp(-dt/48));
-      if(reduced.matches||(!moving&&amount<.025)){
-        amount=0;speed=0;nav.classList.remove('glass-ready');
-        if(now<trackingUntil&&!reduced.matches)queue();
-        return;
+      const r=canvas.getBoundingClientRect(),l=slider.getBoundingClientRect();
+      if(r.width<2||l.width<2||reduced.matches){prevX=null;resetLens();return}
+      const x=l.left-r.left+l.width/2,dt=Math.min(40,Math.max(1,now-lastTime));
+      const dx=prevX===null?0:Math.abs(x-prevX);prevX=x;lastTime=now;
+      const anim=motionNavAnimation,drag=nav.classList.contains('is-dragging');
+      if(drag&&dx>.03)lastMove=now;
+      if(anim&&!drag){
+        const t=Math.max(0,Math.min(1,(anim.currentTime||0)/anim.effect.getTiming().duration));
+        const wave=Math.sin(Math.PI*motionSmooth(t));
+        amount=Math.max(wave,amount*Math.exp(-dt/42));
+      }else{
+        const moving=drag&&now-lastMove<45;
+        amount+=((moving?1:0)-amount)*(1-Math.exp(-dt/(moving?36:40)));
       }
-      const dpr=Math.min(devicePixelRatio||1,3),w=Math.round(l.width*dpr),h=Math.round(l.height*dpr);
-      if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true;}
-      if(dirty||!tw){capture(r);dirty=false;}
-      gl.uniform1f(u.amount,amount);gl.uniform1f(u.speed,speed);
+      if(amount<.015){resetLens();if(anim)queue();return}
+      const scale=Math.min(devicePixelRatio||1,3);
+      const w=Math.round(r.width*scale),h=Math.round(r.height*scale);
+      if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true}
+      if(dirty||!tw){capture(r);dirty=false}
       gl.viewport(0,0,cw,ch);gl.useProgram(program);gl.bindVertexArray(vao);
-      gl.uniform1i(u.background,0);gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,l.width,l.height);
+      gl.uniform1i(u.background,0);gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,r.width,r.height);
       gl.uniform2f(u.textureSize,tw,th);gl.uniform1f(u.pad,pad);
-      gl.uniform2f(u.origin,l.left-r.left,l.top-r.top);
-      gl.uniform2f(u.light,r.width*lightX-(l.left-r.left),r.height*lightY-(l.top-r.top));
+      gl.uniform2f(u.origin,x,l.top-r.top+l.height/2);
+      gl.uniform1f(u.speed,l.width/2);gl.uniform1f(u.amount,amount);
       gl.drawArrays(gl.TRIANGLES,0,3);
-      if(!nav.classList.contains('glass-ready'))nav.classList.add('glass-ready');
-      if(amount>0||now<trackingUntil)queue();
-    }catch(e){fail();}
+      if(gl.isContextLost()){fail();return}
+      nav.classList.add('lens11-on');queue();
+    }catch(e){fail()}
   }
-  function motion(){
-    trackingUntil=performance.now()+(reduced.matches?50:620);
-    queue(true);
-  }
-  nav.addEventListener('pointerdown',e=>{const r=nav.getBoundingClientRect();lightX=(e.clientX-r.left)/r.width;motion();},{passive:true});
-  nav.addEventListener('pointermove',e=>{if(nav.classList.contains('is-dragging')){const r=nav.getBoundingClientRect();lightX=(e.clientX-r.left)/r.width;queue();}},{passive:true});
-  nav.addEventListener('pointerup',()=>{lightX=.23;motion();},{passive:true});
-  nav.addEventListener('pointercancel',()=>{lightX=.23;motion();},{passive:true});
+  new MutationObserver(()=>queue()).observe(slider,{attributes:true,attributeFilter:['style']});
+  const watch=new MutationObserver(()=>queue(true));
+  tabs.forEach(tab=>watch.observe(tab,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
+  nav.addEventListener('pointerdown',()=>queue(true),{passive:true});
   window.addEventListener('resize',()=>queue(true),{passive:true});
-  window.addEventListener('load',()=>queue(true),{once:true});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue(true);});
-  const tabObserver=new MutationObserver(motion);
-  tabs.forEach(b=>tabObserver.observe(b,{attributes:true,attributeFilter:['class']}));
-  const slideObserver=new MutationObserver(()=>{trackingUntil=performance.now()+560;queue();});
-  slideObserver.observe(slider,{attributes:true,attributeFilter:['style']});
-  if(typeof ResizeObserver==='function')new ResizeObserver(()=>queue(true)).observe(nav);
+  document.addEventListener('visibilitychange',()=>{resetLens();if(!document.hidden)queue(true)});
   document.fonts?.ready?.then(()=>queue(true));
   queue(true);
 })();
