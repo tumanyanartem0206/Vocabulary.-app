@@ -2774,6 +2774,66 @@ html body #home .quick .quick-plus {transform:translateY(-10px);}
   html body #home .micro-label {font-size:9px;}
   html body #home .console-main {grid-template-columns:minmax(0,1fr) min(42%,115px);}
 }
+
+/* 1.31 — the LED module takes space from the upper console, never from its exterior.
+   A measured 1.30 height is applied at initialization/viewport resize. */
+html body #home > .hero.led-console {
+  --v-led-height:50px;
+  min-height:247px; /* original 1.30 lower bound */
+}
+html body #home .led-console .console-top {padding-bottom:9px;min-height:30px;flex-shrink:0;}
+html body #home .led-console .console-main {
+  flex:1 1 0;min-height:0;padding:6px 0 5px;
+}
+html body #home .led-console .hero-num {
+  font-size:clamp(58px,16vw,68px)!important;
+  margin-top:4px!important;letter-spacing:-4px!important;
+}
+html body #home .led-console .metric-caption {margin-top:3px;}
+html body #home .led-console .gauge-module {gap:8px;}
+html body #home .led-console .gauge-ring {
+  width:clamp(72px,23.5vw,92px);height:clamp(72px,23.5vw,92px);padding:9px;
+}
+html body #home .led-console .gauge-center strong {font-size:21px;}
+html body #home .led-console .gauge-center span {margin-top:5px;}
+html body #home .led-console .console-footer {flex:none;gap:4px;padding-top:8px;}
+html body #home .led-console .console-footer-top {color:#D2D2D2;line-height:11px;margin:0;}
+html body #home .led-console .console-footer-top span:last-child {color:#D2D2D2;}
+html body #home .led-console .console-footer .led-progress {
+  position:relative;isolation:isolate;overflow:hidden;
+  height:var(--v-led-height);width:100%;flex:none;
+  margin:2px 0 0!important;box-sizing:border-box;
+  background:linear-gradient(180deg,#121212,#303030)!important;
+  border:2px solid #080808!important;border-radius:14px!important;
+  box-shadow:0 0 0 1px #505050,inset 0 2px 8px rgba(0,0,0,.62)!important;
+}
+html body #home .led-console .led-progress > .led-progress-fill {
+  position:relative;display:block;height:100%;overflow:hidden;isolation:isolate;
+  border-radius:11px!important;background:#E9E9E9!important;
+  box-shadow:none!important;
+  transition:width 850ms cubic-bezier(.22,1,.36,1)!important;
+}
+/* Composited gradient shifts independently of progress geometry. */
+html body #home .led-console .led-progress-fill::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:300%;height:100%;
+  background:linear-gradient(105deg,#949494 0%,#F5F5F5 16%,#FF6A2A 34%,#EEEEEE 49%,#A2A2A2 66%,#FF6A2A 83%,#F5F5F5 100%);
+  transform:translate3d(0,0,0);will-change:transform;
+  animation:vLedGradientFlow 9s ease-in-out infinite alternate;
+}
+html body #home .led-console .led-progress-fill::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 30%,transparent 68%,rgba(0,0,0,.09));
+  box-shadow:inset 0 0 2px rgba(255,255,255,.50);
+}
+@keyframes vLedGradientFlow {
+  0% {transform:translate3d(0,0,0);}
+  100% {transform:translate3d(-66.666667%,0,0);}
+}
+html body #home:not(.active) .led-progress-fill::before {animation-play-state:paused;}
+@media (prefers-reduced-motion:reduce) {
+  html body #home .led-console .led-progress-fill::before {animation:none!important;transform:translate3d(-22%,0,0);}
+  html body #home .led-console .led-progress > .led-progress-fill {transition:none!important;}
+}
 </style></head>
 <body>
 <div id="launchSplash" class="booting" aria-hidden="true"><svg viewBox="-4 4 512 512" aria-hidden="true">
@@ -2822,12 +2882,12 @@ html body #home .quick .quick-plus {transform:translateY(-10px);}
 </header>
 <section id="home" class="page active">
   <div class="section-overline"><span>01 — ОБЗОР</span><span><i class="live-led"></i> ЛОКАЛЬНАЯ БАЗА</span></div>
-  <div class="hero hardware-console">
+  <div class="hero hardware-console led-console">
     <div class="console-top"><div class="micro-label">VOCABULARY / MEMORY BANK</div><div class="console-tag">DEVICE <b>01</b></div></div>
     <div class="console-main"><div class="hero-metric"><div class="metric-small">ВСЕГО ЗАПИСЕЙ</div><div class="hero-num" id="totalHero">0</div><div class="metric-caption">Слова + фразы</div></div>
       <div class="gauge-module"><div class="gauge-ring" id="heroGauge"><div class="gauge-center"><strong id="learnedHero">0%</strong><span>ВЫУЧЕНО</span></div></div><div class="gauge-mark">MEMORY LEVEL</div></div>
     </div>
-    <div class="console-footer"><div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span><span>READY TO LEARN</span></div><div class="console-hatch"><span>■■ ■ ■■</span><span>VOC / 001</span></div><div class="progress"><span id="heroProgress" style="width:0%"></span></div></div>
+    <div class="console-footer"><div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span></div><div class="progress led-progress" role="progressbar" aria-label="Общий прогресс обучения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="heroProgress" class="led-progress-fill" style="width:25%"></span></div></div>
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
@@ -2874,7 +2934,7 @@ html body #home .quick .quick-plus {transform:translateY(-10px);}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.30</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.31</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2928,7 +2988,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.30';
+const APP_VERSION='1.31';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3237,7 +3297,30 @@ function closeModal(){const m=$('modal');if(!m.classList.contains('show')||m.cla
 async function fetchTranscription(){if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
 async function checkWord(){const epoch=formEpoch;let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(epoch!==formEpoch||$('term').value.trim()!==w)return;if(r.ok){let j=await r.json();if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
 function renderAll(){renderHome();renderDictionary();renderPhrases();$('knowledgeText').textContent=db.words.length?`${db.words.filter(x=>x.level>=3).length} из ${db.words.length} слов отмечены как хорошо знакомые.`:'Добавь первые слова, чтобы увидеть статистику.'}
-function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=pct+'%';$('heroGauge')?.style.setProperty('--pct',pct+'%');$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
+function ledProgressWidth(pct){return 25+0.75*Math.max(0,Math.min(100,Number(pct)||0))}
+let consoleMeasuredWidth=0;
+function preserveConsoleHeight(){
+  const hero=document.querySelector('#home .led-console');
+  if(!hero||!hero.getClientRects().length)return;
+  const width=hero.getBoundingClientRect().width;
+  if(width<=0||Math.abs(width-consoleMeasuredWidth)<.1)return;
+  const reference=hero.cloneNode(true);
+  reference.classList.remove('led-console');
+  reference.removeAttribute('style');
+  reference.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  reference.setAttribute('aria-hidden','true');
+  reference.inert=true;
+  const footer=reference.querySelector('.console-footer');
+  // Empty measures use the old 1.30 three-row geometry without displaying obsolete text.
+  footer.innerHTML='<div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span><span>&nbsp;</span></div><div class="console-hatch"><span>&nbsp;</span><span>&nbsp;</span></div><div class="progress"><span style="width:0%"></span></div>';
+  reference.style.cssText='position:absolute!important;visibility:hidden!important;pointer-events:none!important;left:-10000px;top:0;width:'+width+'px!important;height:auto!important;box-sizing:border-box;';
+  hero.parentElement.appendChild(reference);
+  const height=reference.getBoundingClientRect().height;
+  reference.remove();
+  if(height>0){hero.style.height=height+'px';consoleMeasuredWidth=width;}
+}
+window.addEventListener('resize',()=>requestAnimationFrame(preserveConsoleHeight),{passive:true});
+function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=ledProgressWidth(pct)+'%';$('heroProgress').parentElement.setAttribute('aria-valuenow',String(pct));$('heroGauge')?.style.setProperty('--pct',pct+'%');preserveConsoleHeight();$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
 function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
 function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
 function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];$('categoryFilters').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'selected':''}" onclick="activeCat='${esc(c)}';renderDictionary()">${esc(c)}</button>`).join('');let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
