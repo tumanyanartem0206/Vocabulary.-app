@@ -1,5 +1,5 @@
 {
-  "version": "1.26",
+  "version": "1.27",
   "build": "2026-12-22",
-  "notes": "Consistent full-depth fast key presses and luminous orange empty indicator"
+  "notes": "Restore key press timing; detailed home controls and pixel glow"
 }

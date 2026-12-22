@@ -2594,6 +2594,37 @@ html body .nav.nav.nav.nav,html body .nav .nav-inner,html body .nav .nav-inner b
 /* Glowing orange pixel indicators for the empty home state. */
 html body #home .recent-card .empty .recent-pixel-dots{color:#FF6A2A!important;}
 html body #home .recent-card .recent-pixel-dots .pixel-icon{overflow:visible;filter:drop-shadow(0 0 2px rgba(255,106,42,.95)) drop-shadow(0 0 5px rgba(255,106,42,.5))!important;}
+
+/* 1.27: detailed home controls and independent review key face. */
+html body #home .section-overline .live-led{position:relative;left:-3px;}
+html body #home .practice-key-bed > button.practice-callout.practice-callout{
+  background:transparent!important;
+}
+html body #home .practice-key-bed > button.practice-callout::before,
+html body #home .practice-key-bed > button.practice-callout::after{content:none!important;display:none!important;}
+html body #home .practice-key-bed > button.practice-callout > .callout-key-face{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  border-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+  background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;
+  transform-origin:center center;pointer-events:none;isolation:isolate;
+}
+html body #home .practice-key-bed > button.practice-callout > .callout-key-face::after{
+  content:"";position:absolute;inset:var(--v-key-offset);border-radius:var(--v-radius-sm);
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+}
+html body .pixel-icon.pixel-glow,
+html body #home .practice-callout .pixel-icon.pixel-glow,
+html body #home .quick .pixel-icon.pixel-glow{
+  overflow:visible;filter:drop-shadow(0 0 2px rgba(255,106,42,.95)) drop-shadow(0 0 5px rgba(255,106,42,.5))!important;
+}
+html body .nav .ni .pixel-icon,html body .nav .ni .nav-icon{
+  width:17.6px!important;height:17.6px!important;
+}
+html body .nav .nav-inner .nav-slider{
+  box-shadow:0 3px 8px rgba(0,0,0,.18)!important;
+  border:1px solid #535353!important;
+}
 </style></head>
 <body>
 <div id="launchSplash" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true">
@@ -2632,7 +2663,7 @@ html body #home .recent-card .recent-pixel-dots .pixel-icon{overflow:visible;fil
 <header class="top">
   <div class="brand-group"><div class="brand-logo" aria-label="Vocabulary"><svg class="brand-geometry" viewBox="0 0 512 512" aria-hidden="true"><path d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="#FFFFFF"/><circle cx="354" cy="353" r="31.5" fill="#FF6A2A"/></svg></div>
   <div><div class="eyebrow">PERSONAL WORD SYSTEM / 01</div><div class="brand">Vocabulary<span class="brand-stop">.</span></div></div></div>
-  <button class="device-settings" type="button" aria-label="Настройки" onclick="navigateAfterKeyRelease(this,'settings')"><span class="device-indicator"></span><span class="device-settings-symbol">⚙</span></button>
+  <button class="device-settings" type="button" aria-label="Настройки" onclick="showPage('settings')"><span class="device-settings-symbol">⚙</span></button>
 </header>
 <section id="home" class="page active">
   <div class="section-overline"><span>01 — ОБЗОР</span><span><i class="live-led"></i> ЛОКАЛЬНАЯ БАЗА</span></div>
@@ -2645,14 +2676,14 @@ html body #home .recent-card .recent-pixel-dots .pixel-icon{overflow:visible;fil
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
-    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
-    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
-    <button class="stat" type="button" onclick="navigateAfterKeyRelease(this,'practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
+    <button class="stat" type="button" onclick="showPage('dictionary')"><span class="key-led orange" aria-hidden="true"></span><div class="stat-code">01</div><div class="stat-num" id="statWords">0</div><div class="stat-label">СЛОВА</div></button>
+    <button class="stat" type="button" onclick="showPage('phrases')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">02</div><div class="stat-num" id="statPhrases">0</div><div class="stat-label">ФРАЗЫ</div></button>
+    <button class="stat" type="button" onclick="showPage('practice')"><span class="key-led gray" aria-hidden="true"></span><div class="stat-code">03</div><div class="stat-num" id="statReview">0</div><div class="stat-label">ПОВТОРИТЬ</div></button>
   </div>
-  <div class="practice-key-bed"><button class="practice-callout" type="button" onclick="navigateAfterKeyRelease(this,'practice')" aria-label="Перейти к тренировке"><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button></div>
+  <div class="practice-key-bed"><button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><span class="callout-key-face" aria-hidden="true"></span><div class="callout-decal">↗</div><div class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></div><span class="control-round" aria-hidden="true">→</span></button></div>
   <div class="hardware-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
   <div class="quick"><button onclick="openForm('word')"><div class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></div><strong>Новое слово</strong><small>Пополнить словарь</small></button><button onclick="openForm('phrase')"><div class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
-  <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="navigateAfterKeyRelease(this,'dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
+  <div class="card recent-card"><div class="card-head"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="showPage('dictionary')">Смотреть все ↗</button></div><div id="recentList"></div></div>
 </section>
 <section id="dictionary" class="page">
  <div class="section-overline"><span>02 — БАЗА СЛОВ</span><span class="capsule-serial">DATA / WORDS</span></div>
@@ -2688,7 +2719,7 @@ html body #home .recent-card .recent-pixel-dots .pixel-icon{overflow:visible;fil
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.26</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.27</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2720,7 +2751,7 @@ const PIXEL_PATTERNS={
   ellipsis:['1110011100111','1110011100111','1110011100111'],
   dots:['0000000','0011100','0011100','0000000','0011100','0011100','0000000','0011100','0011100']
 };
-function pixelIcon(name,extra=''){const rows=PIXEL_PATTERNS[name]||PIXEL_PATTERNS.sparkle;const h=rows.length,w=Math.max(...rows.map(r=>r.length));let dots='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='1')dots+='<circle cx="'+(x*10+5)+'" cy="'+(y*10+5)+'" r="3.1"></circle>'}));return '<svg class="pixel-icon '+extra+'" viewBox="0 0 '+(w*10)+' '+(h*10)+'" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+dots+'</svg>'}
+function pixelIcon(name,extra=''){if(name==='plus'||name.startsWith('arrow')||name==='check')extra+=' pixel-glow';const rows=PIXEL_PATTERNS[name]||PIXEL_PATTERNS.sparkle;const h=rows.length,w=Math.max(...rows.map(r=>r.length));let dots='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='1')dots+='<circle cx="'+(x*10+5)+'" cy="'+(y*10+5)+'" r="3.1"></circle>'}));return '<svg class="pixel-icon '+extra+'" viewBox="0 0 '+(w*10)+' '+(h*10)+'" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+dots+'</svg>'}
 function setPixel(el,name){if(el)el.innerHTML=pixelIcon(name)}
 function enhanceStaticPixelIcons(){
   setPixel(document.querySelector('.device-settings-symbol'),'gear');
@@ -2743,7 +2774,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.26';
+const APP_VERSION='1.27';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -2937,17 +2968,7 @@ window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
 /* Vocabulary 1.8: atomic page replacement. No page WAAPI animations,
    view transitions, queued promises, or input locks. Every click wins immediately. */
-let pageNavigationEpoch=0;
-let waitForKeyRelease=()=>true;
-async function navigateAfterKeyRelease(button,page,beforeNavigate){
-  const token=++pageNavigationEpoch;
-  const settled=await waitForKeyRelease(button);
-  if(!settled||token!==pageNavigationEpoch||!button?.isConnected)return;
-  if(beforeNavigate)beforeNavigate();
-  showPage(page);
-}
 function showPage(p){
-  ++pageNavigationEpoch;
   const next=$(p);
   if(!next || !next.classList.contains('page'))return;
   const current=document.querySelector('.app > section.page.active');
@@ -3177,7 +3198,7 @@ function renderPracticeCategoryCarousel(){
  const cards=names.map(practiceCategoryMeta),selected=cards[selectedPracticeCategory];
  const cardHtml=cards.map((item,i)=>`<button type="button" class="category-card is-hidden" style="--tone-a:${item.a};--tone-b:${item.b};--tone-c:${item.c}" onclick="categoryCardClick(${i},event)" onpointerdown="categoryCardPointerDown(event,${i})" onpointermove="categoryCardPointerMove(event)" onpointerup="categoryCardPointerUp(event)" onpointercancel="categoryCardPointerCancel(event)" aria-pressed="${i===selectedPracticeCategory}">
   <span class="category-center-icon" aria-hidden="true">${pixelIcon('cards')}</span><span class="category-kicker">COLLECTION / ${String(i+1).padStart(2,'0')}</span><span class="category-name">${esc(item.name)}</span><span class="category-count">${wordCountLabel(item.count)}</span><span class="category-down">${pixelIcon('arrowDown')}</span></button>`).join('');
- host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">${pixelIcon('arrowLeft')}</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary(event)" aria-label="Открыть словарь">${pixelIcon('dots')}</button></div>
+ host.innerHTML=`<div class="focus-scene"><div class="focus-heading"><button class="picker-back" onclick="leaveFlashFocus()" aria-label="Вернуться">${pixelIcon('arrowLeft')}</button><div class="focus-label"><strong id="pickerTitle">Выбор категории</strong><span id="pickerSubtitle">Листай категории</span></div><button class="picker-back" type="button" onclick="openSelectedCategoryInDictionary()" aria-label="Открыть словарь">${pixelIcon('dots')}</button></div>
  <div class="focus-ambient" aria-hidden="true"></div>
  <div class="carousel-stage" id="categoryCarousel" role="group" aria-label="Категории" tabindex="0" onpointerdown="carouselPointerDown(event)" onpointerup="carouselPointerUp(event)" onpointercancel="carouselPointerCancel()" onkeydown="carouselKeydown(event)">${cardHtml}
  <div class="magnetic-stream" aria-hidden="true"><svg viewBox="0 0 340 280" preserveAspectRatio="none"><defs><linearGradient id="beamGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9e" stop-opacity=".06"/><stop offset=".55" stop-color="#ffc46c" stop-opacity=".58"/><stop offset="1" stop-color="#ffbc4d" stop-opacity=".84"/></linearGradient><filter id="beamBlur"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#beamBlur)" opacity=".8"><path d="M38 2 C78 100 94 204 95 277 L245 277 C246 195 256 106 304 2Z" fill="url(#beamGlow)"/></g><path d="M45 0 C87 76 96 175 104 275" fill="none" stroke="#ffdb8d" stroke-width="5" opacity=".70"/><path d="M296 0 C256 76 246 175 236 275" fill="none" stroke="#ffe3a0" stroke-width="5" opacity=".70"/><path d="M84 0 C114 98 129 211 130 278" fill="none" stroke="#ffda86" stroke-width="2" opacity=".42"/><path d="M259 0 C229 99 213 211 210 278" fill="none" stroke="#ffd478" stroke-width="2" opacity=".42"/></svg></div>
@@ -3301,7 +3322,7 @@ function categoryCardPointerUp(event){
   }
 }
 function categoryCardPointerCancel(event){if(!timedDragState)return;resetTimedCardDrag()}
-function openSelectedCategoryInDictionary(event){const names=practiceCategoryList();const name=names[selectedPracticeCategory];const button=event?.currentTarget||document.activeElement;navigateAfterKeyRelease(button,'dictionary',()=>{activeCat=name==='Все слова'?'Все':name;toast('Открыта категория: '+name)})}
+function openSelectedCategoryInDictionary(){const names=practiceCategoryList();const name=names[selectedPracticeCategory];activeCat=name==='Все слова'?'Все':name;showPage('dictionary');toast('Открыта категория: '+name)}
 function beginFlashPractice(){
   stopTimedClock();timedSessionActive=false;timedMode=false;
   const names=practiceCategoryList();const name=names[selectedPracticeCategory]||'Все слова';
@@ -3452,9 +3473,9 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
 
 /* Independent button scale avoids the old !important transform conflict. */
 (function installTactilePress(){
-  const down=new Map(), latest=new WeakMap(), returning=new WeakSet();
+  const down=new Map(), latest=new WeakMap();
   const pressable='button:not(.category-card):not(:disabled)';
-  function stop(el){latest.get(el)?.cancel();latest.delete(el);returning.delete(el)}
+  function stop(el){latest.get(el)?.cancel();latest.delete(el)}
   // Six CSS pixels from each edge for raised keys, independent of aspect ratio.
   const PRESS_DEPTH=6;
   function sampleScale(el){
@@ -3472,67 +3493,45 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     return [1-2*inset/w,1-2*inset/h];
   }
   function frameScale(x,y){return {scale:`${x.toFixed(6)} ${y.toFixed(6)}`,translate:'0px 0px'}}
-  const PRESS_IN_MS=80, PRESS_OUT_MS=150;
+  function visualKey(el){return el?.matches?.('.practice-callout')?el.querySelector('.callout-key-face'):el}
   function press(el){
+    el=visualKey(el);
     if(motionReduce()||!el.animate)return;
     const current=sampleScale(el),goal=targetScale(el);
     stop(el);
-    const a=el.animate(motionFrames(16,t=>{
+    const a=el.animate(motionFrames(32,t=>{
       const v=motionSmooth(t);
       return frameScale(current[0]+(goal[0]-current[0])*v,current[1]+(goal[1]-current[1])*v);
-    }),{duration:PRESS_IN_MS,easing:'linear',fill:'forwards'});
+    }),{duration:165,easing:'linear',fill:'forwards'});
     latest.set(el,a);
   }
-  function release(el,completePress=true){
-    if(!el||!el.isConnected||!latest.has(el)||returning.has(el))return;
-    const prior=latest.get(el),current=sampleScale(el),goal=targetScale(el);
-    // Finish the inward stroke even when the finger has already lifted.
-    // A canceled/scrolling gesture only returns to rest.
-    const elapsed=Math.max(0,Math.min(PRESS_IN_MS,Number(prior.currentTime)||0));
-    const remaining=completePress?PRESS_IN_MS-elapsed:0;
-    const duration=remaining+PRESS_OUT_MS,split=remaining/duration;
-    const frames=[];
-    if(remaining>0){
-      const inward=motionFrames(16,t=>{
-        const v=motionSmooth(t);
-        return frameScale(current[0]+(goal[0]-current[0])*v,current[1]+(goal[1]-current[1])*v);
-      });
-      inward.forEach(f=>frames.push({...f,offset:f.offset*split}));
-    }
-    const start=remaining>0||completePress?goal:current;
-    const outward=motionFrames(30,t=>{
-      const v=t===1?1:motionSpring(t,8.2,13.8);
-      return frameScale(start[0]+(1-start[0])*v,start[1]+(1-start[1])*v);
-    });
-    outward.slice(remaining>0?1:0).forEach(f=>frames.push({...f,offset:split+f.offset*(1-split)}));
+  function release(el){
+    el=visualKey(el);
+    if(!el||!el.isConnected||!latest.has(el))return;
+    const current=sampleScale(el);
     stop(el);if(motionReduce()||!el.animate)return;
-    const a=el.animate(frames,{duration,easing:'linear',fill:'forwards'});
-    latest.set(el,a);returning.add(el);
-    a.finished.catch(()=>{}).then(()=>{if(latest.get(el)===a){a.cancel();latest.delete(el);returning.delete(el)}});
+    const a=el.animate(motionFrames(MOTION_SAMPLES,t=>{
+      const v=t===1?1:motionSpring(t,8.2,13.8);
+      return frameScale(current[0]+(1-current[0])*v,current[1]+(1-current[1])*v);
+    }),{duration:680,easing:'linear',fill:'forwards'});
+    latest.set(el,a);
+    a.finished.catch(()=>{}).then(()=>{if(latest.get(el)===a){a.cancel();latest.delete(el)}});
   }
-  waitForKeyRelease=async el=>{
-    if(!el||motionReduce()||!latest.has(el))return true;
-    if(!returning.has(el))release(el);
-    const animation=latest.get(el);
-    if(!animation)return true;
-    try{await animation.finished;return true}catch(e){return false}
-  };
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'&&event.button!==0)return;
-    ++pageNavigationEpoch;
     const el=event.target.closest?.(pressable);if(!el||el.closest('.nav'))return;
     down.set(event.pointerId,{el,x:event.clientX,y:event.clientY});press(el);
   },{capture:true,passive:true});
   document.addEventListener('pointermove',event=>{
     const v=down.get(event.pointerId);if(!v)return;
-    if(Math.hypot(event.clientX-v.x,event.clientY-v.y)>14){down.delete(event.pointerId);release(v.el,false)}
+    if(Math.hypot(event.clientX-v.x,event.clientY-v.y)>14){down.delete(event.pointerId);release(v.el)}
   },{capture:true,passive:true});
-  const end=event=>{const v=down.get(event.pointerId);if(!v)return;down.delete(event.pointerId);release(v.el,event.type!=='pointercancel')};
+  const end=event=>{const v=down.get(event.pointerId);if(!v)return;down.delete(event.pointerId);release(v.el)};
   document.addEventListener('pointerup',end,{capture:true,passive:true});
   document.addEventListener('pointercancel',end,{capture:true,passive:true});
-  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.repeat){++pageNavigationEpoch;if(event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)}});
+  document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches?.(pressable)&&!event.target.closest('.nav'))press(event.target)});
   document.addEventListener('keyup',event=>{if(event.key==='Enter'||event.key===' '){if(!event.target.closest?.('.nav'))release(event.target)}});
-  window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el,false);down.clear()});
+  window.addEventListener('blur',()=>{for(const [,v] of down)release(v.el);down.clear()});
 })();
 
 
