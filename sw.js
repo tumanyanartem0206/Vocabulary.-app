@@ -1,5 +1,5 @@
-// Vocabulary 1.35: code cache only. Dictionary data lives in localStorage + IndexedDB.
-const APP_CACHE='vocabulary-industrial-v135';
+// Vocabulary 1.36: code cache only. Dictionary data lives in localStorage + IndexedDB.
+const APP_CACHE='vocabulary-industrial-v136';
 const CACHE_PREFIX='vocabulary-industrial-';
 const PRECACHE=['./index.html','./manifest.webmanifest','./icon-192-v128.png','./icon-512-v128.png'];
 const appURL=rel=>new URL(rel,self.registration.scope).href;
