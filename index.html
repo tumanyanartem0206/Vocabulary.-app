@@ -2834,6 +2834,42 @@ html body #home:not(.active) .led-progress-fill::before {animation-play-state:pa
   html body #home .led-console .led-progress-fill::before {animation:none!important;transform:translate3d(-22%,0,0);}
   html body #home .led-console .led-progress > .led-progress-fill {transition:none!important;}
 }
+
+/* 1.32 — an interruptible, fully opaque form sheet with an edge drag handle. */
+:root {--v-form-open-ms:560ms;--v-form-close-ms:480ms;}
+html body #modal,html body #modal.show,html body #modal.closing {
+  transition:background-color 480ms cubic-bezier(.25,.55,.35,1)!important;
+}
+html body #modal .sheet {
+  transition:transform var(--v-form-open-ms) cubic-bezier(.22,.85,.25,1)!important;
+  will-change:transform;
+}
+html body #modal.closing .sheet {
+  transition:transform var(--v-form-close-ms) cubic-bezier(.28,.05,.36,1)!important;
+}
+html body #modal .sheet-top {
+  position:sticky;top:0;z-index:5;
+  margin-top:-24px;padding-top:24px;
+  background:#F2F2F2;touch-action:none!important;
+  -webkit-user-select:none;user-select:none;
+}
+html body #modal .sheet-top::before {
+  content:"";position:absolute;top:9px;left:50%;width:30px;height:4px;
+  transform:translateX(-50%);border-radius:4px;background:#A9A9A9;
+  pointer-events:none;
+}
+html body #modal.show.swipe-drag:not(.closing) {
+  background:rgba(0,0,0,var(--form-shade-opacity,.54))!important;
+  transition:none!important;
+}
+html body #modal.show.swipe-drag:not(.closing) .sheet {
+  transform:translate3d(0,var(--form-drag-y,0px),0)!important;
+  transition:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #modal,html body #modal.show,html body #modal.closing,
+  html body #modal .sheet,html body #modal.closing .sheet{transition:none!important;}
+}
 </style></head>
 <body>
 <div id="launchSplash" class="booting" aria-hidden="true"><svg viewBox="-4 4 512 512" aria-hidden="true">
@@ -2934,7 +2970,7 @@ html body #home:not(.active) .led-progress-fill::before {animation-play-state:pa
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.31</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.32</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2988,7 +3024,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.31';
+const APP_VERSION='1.32';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3282,18 +3318,93 @@ function showPage(p){
 })();
 
 let transcriptionRequest=0;
-let formCloseTimer=null,formEpoch=0;
+let formCloseTimer=null,formCloseEnd=null,formEpoch=0;
+let resetFormSwipe=()=>{};
+function cancelFormClose(){
+  clearTimeout(formCloseTimer);formCloseTimer=null;
+  if(formCloseEnd){$('modal').querySelector('.sheet').removeEventListener('transitionend',formCloseEnd);formCloseEnd=null}
+}
 function openForm(type,id=''){const m=$('modal');if(m.classList.contains('show')&&!m.classList.contains('closing')&&$('entryType').value===type&&$('entryId').value===id)return;
-  ++formEpoch;++transcriptionRequest;clearTimeout(formCloseTimer);formCloseTimer=null;
+  ++formEpoch;++transcriptionRequest;cancelFormClose();resetFormSwipe();
   let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('term').onblur=type==='word'?fetchTranscription:null;
   m.querySelector('.sheet').scrollTop=0;m.classList.remove('closing');m.classList.add('show');
 }
-function closeModal(){const m=$('modal');if(!m.classList.contains('show')||m.classList.contains('closing'))return;
-  m.classList.add('closing');document.activeElement?.blur?.();++transcriptionRequest;
-  const epoch=++formEpoch;clearTimeout(formCloseTimer);
-  const finish=()=>{if(epoch!==formEpoch)return;m.classList.remove('show','closing');formCloseTimer=null};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else formCloseTimer=setTimeout(finish,300);
+function closeModal(){
+  const m=$('modal');if(!m.classList.contains('show')||m.classList.contains('closing'))return;
+  const sheet=m.querySelector('.sheet');
+  m.classList.add('closing');resetFormSwipe();document.activeElement?.blur?.();++transcriptionRequest;
+  const epoch=++formEpoch;cancelFormClose();
+  const finish=()=>{if(epoch!==formEpoch)return;cancelFormClose();m.classList.remove('show','closing')};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+  formCloseEnd=e=>{if(e.target===sheet&&e.propertyName==='transform'&&m.classList.contains('closing'))finish()};
+  sheet.addEventListener('transitionend',formCloseEnd);
+  formCloseTimer=setTimeout(finish,540);
 }
+/* Sheet drag belongs exclusively to its top edge/header. Input fields and the
+   scrollable form below retain their normal gestures. */
+(function installFormSwipe(){
+  const modal=$('modal'),sheet=modal.querySelector('.sheet'),header=sheet.querySelector('.sheet-top');
+  let drag=null,raf=0,suppressClick=false;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  function paint(){
+    raf=0;if(!drag||!drag.active)return;
+    const y=clamp(drag.offset,0,sheet.offsetHeight*1.05);
+    modal.style.setProperty('--form-drag-y',y+'px');
+    modal.style.setProperty('--form-shade-opacity',String(.54*(1-clamp(y/sheet.offsetHeight,0,1))));
+  }
+  function reset(){
+    const prev=drag;drag=null;
+    if(raf)cancelAnimationFrame(raf);raf=0;
+    modal.classList.remove('swipe-drag');
+    modal.style.removeProperty('--form-drag-y');modal.style.removeProperty('--form-shade-opacity');
+    if(prev&&header.hasPointerCapture?.(prev.id)){try{header.releasePointerCapture(prev.id)}catch(e){}}
+  }
+  resetFormSwipe=reset;
+  header.addEventListener('pointerdown',e=>{
+    if(drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||!modal.classList.contains('show')||modal.classList.contains('closing')||e.target.closest('button,input,textarea,select,a'))return;
+    suppressClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastY:e.clientY,lastTime:performance.now(),velocity:0,offset:0,base:0,active:false};
+    try{header.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  header.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dy=e.clientY-drag.y,dx=e.clientX-drag.x,now=performance.now();
+    if(!drag.active){
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){reset();return}
+      if(dy<6)return;
+      // Preserve current visual position if a swipe interrupts the opening transition.
+      try{drag.base=Math.max(0,new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42)}catch(err){drag.base=0}
+      drag.active=true;drag.offset=drag.base+dy;
+      modal.style.setProperty('--form-drag-y',drag.offset+'px');
+      modal.classList.add('swipe-drag');suppressClick=true;
+    }
+    const dt=Math.max(1,now-drag.lastTime);
+    if(dt>=5){drag.velocity=.35*drag.velocity+.65*(e.clientY-drag.lastY)/dt;drag.lastY=e.clientY;drag.lastTime=now}
+    drag.offset=Math.max(0,drag.base+dy);
+    if(!raf)raf=requestAnimationFrame(paint);
+    if(e.cancelable)e.preventDefault();
+  },{passive:false});
+  function end(e,canceled=false){
+    if(!drag||e.pointerId!==drag.id)return;
+    const active=drag.active,dy=e.clientY-drag.y;
+    const v=performance.now()-drag.lastTime<100?drag.velocity:0;
+    // A deliberate pull or a shorter fast flick dismisses the modal.
+    const dismiss=active&&!canceled&&(dy>=Math.min(150,sheet.offsetHeight*.24)||(dy>=45&&v>.45));
+    if(active){
+      if(raf)cancelAnimationFrame(raf);raf=0;
+      paint();sheet.getBoundingClientRect(); // commit current dragged position before continuing
+    }
+    reset();
+    if(dismiss)closeModal();
+    if(active&&e.cancelable)e.preventDefault();
+    if(active)setTimeout(()=>{suppressClick=false},350);
+  }
+  header.addEventListener('pointerup',e=>end(e),{passive:false});
+  header.addEventListener('pointercancel',e=>end(e,true));
+  header.addEventListener('lostpointercapture',e=>end(e,true));
+  header.addEventListener('click',e=>{if(suppressClick&&!e.target.closest('button')){e.preventDefault();e.stopPropagation()}},true);
+  window.addEventListener('blur',reset);
+})();
 async function fetchTranscription(){if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
 async function checkWord(){const epoch=formEpoch;let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(epoch!==formEpoch||$('term').value.trim()!==w)return;if(r.ok){let j=await r.json();if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
 function renderAll(){renderHome();renderDictionary();renderPhrases();$('knowledgeText').textContent=db.words.length?`${db.words.filter(x=>x.level>=3).length} из ${db.words.length} слов отмечены как хорошо знакомые.`:'Добавь первые слова, чтобы увидеть статистику.'}
