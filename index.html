@@ -2716,6 +2716,64 @@ html body #modal.closing .sheet{pointer-events:none!important;transition:transfo
 #launchSplash {inset:0;box-sizing:border-box;padding:0!important;margin:0!important;display:grid;place-items:center;}
 #launchSplash.booting {opacity:1;visibility:visible;pointer-events:auto;transition:none;}
 #launchSplash svg {display:block;aspect-ratio:1/1;width:clamp(152px,64vw,280px);height:auto;max-height:none;flex:none;}
+
+/* 1.30 — spacing system measured on Artem's revised PSD (3 physical px per CSS px).
+   Red annotation pixels are not interface elements.
+   Physical separations: 52/3 = 17.333px, 118/3 = 39.333px, 126/3 = 42px.
+   Console inner inset: (93 - 60)/3 = 11px beyond the 2px orange seam. */
+:root {
+  --v-layout-short:17.3333px;
+  --v-layout-section:42px;
+  --v-layout-section-hero:39.3333px;
+  --v-layout-console-inset:11px;
+}
+html body .app:has(> #home.active) > .top {padding:16px 0 0!important;margin:0!important;}
+/* Fixed-height section bands: the separation is between panel edges, not margins
+   stacked on text line-height. Labels align at the center on all viewport widths. */
+html body #home > .section-overline,
+html body #home > .hardware-label,
+html body #home > .hardware-label.quick-label,
+html body #home > .hardware-label.recent-label {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  height:var(--v-layout-section);min-height:var(--v-layout-section);
+  margin:0 1px!important;padding:0!important;line-height:12px!important;
+}
+html body #home > .hero + .hardware-label {
+  height:var(--v-layout-section-hero);min-height:var(--v-layout-section-hero);
+}
+html body #home > .hero.hardware-console {margin:0!important;}
+html body #home > .stats {margin:0!important;}
+html body #home > .practice-key-bed {margin:var(--v-layout-short) 0 0!important;}
+html body #home > .quick {margin:0!important;}
+html body #home > .recent-key-bed {margin-top:0!important;}
+/* Console: 13px outer edge to content (2px seam + 11px inside).
+   Horizontal geometry remains responsive; no absolute screen coordinates. */
+html body #home > .hero.hardware-console {
+  padding:12px var(--v-layout-console-inset) 9px!important;
+  min-height:247px;display:flex;flex-direction:column;
+}
+html body #home .console-top {padding-bottom:12px;min-height:33px;}
+html body #home .console-tag {padding:3px 7px;line-height:11px;gap:6px;flex-shrink:0;}
+html body #home .micro-label {min-width:0;}
+html body #home .console-main {
+  flex:1;display:grid;grid-template-columns:minmax(0,1fr) min(39%,132px);
+  align-items:center;gap:10px;padding:13px 0 6px;min-height:149px;
+}
+html body #home .gauge-module {gap:14px;min-width:0;}
+html body #home .gauge-ring {width:clamp(84px,27.5vw,108px);height:clamp(84px,27.5vw,108px);padding:11px;}
+html body #home .gauge-center strong {font-size:23px;}
+html body #home .console-footer {display:flex;flex-direction:column;gap:4px;padding-top:8px;}
+html body #home .console-footer-top {order:0;margin:0;line-height:11px;}
+html body #home .console-hatch {order:1;margin:0;line-height:10px;}
+html body #home .console-footer .progress {order:2;height:8px;margin:2px 0 0!important;flex:none;}
+/* Lamps moved closer to top but farther from left seam; icon movement retained. */
+html body #home .stats .stat > .key-led {left:19px!important;top:15px!important;}
+html body #home .quick .quick-plus {transform:translateY(-10px);}
+@media (max-width:350px){
+  html body #home .console-tag {padding-inline:5px;gap:3px;}
+  html body #home .micro-label {font-size:9px;}
+  html body #home .console-main {grid-template-columns:minmax(0,1fr) min(42%,115px);}
+}
 </style></head>
 <body>
 <div id="launchSplash" class="booting" aria-hidden="true"><svg viewBox="-4 4 512 512" aria-hidden="true">
@@ -2769,7 +2827,7 @@ html body #modal.closing .sheet{pointer-events:none!important;transition:transfo
     <div class="console-main"><div class="hero-metric"><div class="metric-small">ВСЕГО ЗАПИСЕЙ</div><div class="hero-num" id="totalHero">0</div><div class="metric-caption">Слова + фразы</div></div>
       <div class="gauge-module"><div class="gauge-ring" id="heroGauge"><div class="gauge-center"><strong id="learnedHero">0%</strong><span>ВЫУЧЕНО</span></div></div><div class="gauge-mark">MEMORY LEVEL</div></div>
     </div>
-    <div class="console-footer"><div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span><span>READY TO LEARN</span></div><div class="progress"><span id="heroProgress" style="width:0%"></span></div><div class="console-hatch"><span>■■ ■ ■■</span><span>VOC / 001</span></div></div>
+    <div class="console-footer"><div class="console-footer-top"><span>ОБЩИЙ ПРОГРЕСС</span><span>READY TO LEARN</span></div><div class="console-hatch"><span>■■ ■ ■■</span><span>VOC / 001</span></div><div class="progress"><span id="heroProgress" style="width:0%"></span></div></div>
   </div>
   <div class="hardware-label"><span>МОЯ КОЛЛЕКЦИЯ</span><span>MODULES / 03</span></div>
   <div class="stats">
@@ -2816,7 +2874,7 @@ html body #modal.closing .sheet{pointer-events:none!important;transition:transfo
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.29</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.30</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2870,7 +2928,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.29';
+const APP_VERSION='1.30';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
