@@ -2595,7 +2595,7 @@ html body .nav.nav.nav.nav,html body .nav .nav-inner,html body .nav .nav-inner b
 html body #home .recent-card .empty .recent-pixel-dots{color:#FF6A2A!important;}
 html body #home .recent-card .recent-pixel-dots .pixel-icon{overflow:visible;filter:drop-shadow(0 0 2px rgba(255,106,42,.95)) drop-shadow(0 0 5px rgba(255,106,42,.5))!important;}
 
-/* 1.28: detailed home controls and independent review key face. */
+/* 1.29: detailed home controls and independent review key face. */
 html body #home .section-overline .live-led{position:relative;left:-3px;}
 html body #home .practice-key-bed > button.practice-callout.practice-callout{
   background:transparent!important;
@@ -2626,7 +2626,7 @@ html body .nav .nav-inner .nav-slider{
   border:1px solid #535353!important;
 }
 
-/* 1.28: uniform review content motion, centered section captions, retro lamps. */
+/* 1.29: uniform review content motion, centered section captions, retro lamps. */
 html body #home .practice-key-bed > button.practice-callout > .callout-key-content {
   display:flex!important;align-items:center;gap:14px;width:100%;min-width:0;
   position:relative!important;z-index:2!important;transform-origin:center center;
@@ -2649,9 +2649,76 @@ html body #home .recent-label button.link .pixel-icon{color:#FF6A2A!important;wi
 html body #home .stats .stat > .key-led.orange{
   box-shadow:0 0 4px #FF6A2A,0 0 8px rgba(255,106,42,.35)!important;
 }
+
+/* 1.29: unified recent key, true seam and responsive form presentation. */
+html body #home .hero.hardware-console {border:var(--v-seam-width) solid #FF6A2A!important;}
+html body .top button.device-settings.device-settings {
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;outline:0!important;
+  box-shadow:none!important;background:var(--v-key-seam)!important;
+}
+html body .top button.device-settings:focus-visible {outline:1px dashed #FF6A2A!important;outline-offset:3px;}
+html body .top button.device-settings.device-settings::before {inset:0!important;border:0!important;outline:0!important;box-shadow:none!important;}
+html body #home .recent-key-bed {
+  border:var(--v-seam-width) solid var(--v-key-seam);border-radius:var(--v-radius-lg);
+  background:var(--v-key-seam);overflow:hidden;isolation:isolate;margin:0 0 16px;
+}
+html body #home .recent-key-bed button.recent-card {
+  display:block;width:100%;margin:0!important;padding:17px!important;text-align:left;
+  position:relative;isolation:isolate;overflow:hidden;
+  border:0!important;border-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+  background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;box-shadow:none!important;
+}
+html body #home .recent-key-bed button.recent-card::before {content:none!important;display:none!important;}
+html body #home .recent-key-bed button.recent-card::after {
+  content:"";display:block!important;position:absolute;inset:var(--v-key-offset);
+  border:0!important;border-radius:var(--v-radius-sm);pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+}
+html body #home .recent-key-bed #recentList {display:block;position:relative;z-index:1;pointer-events:none;}
+html body #home .recent-key-bed .recent-entry {
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  padding:10px 4px;margin:0;cursor:inherit;
+}
+html body #home .recent-key-bed .recent-entry + .recent-entry {border-top:1px solid #D4D4D4!important;}
+html body #home .recent-key-bed .empty {display:block;}
+html body #home .quick button {background:transparent!important;padding:0!important;}
+html body #home .quick button::before,html body #home .quick button::after{content:none!important;display:none!important;}
+html body #home .quick button > .quick-key-visual{
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;position:relative!important;z-index:2!important;
+  min-height:150px;height:100%;width:100%;padding:14px;
+  background:linear-gradient(180deg,#F5F5F5 0%,#DEDEDE 100%);
+  border-radius:inherit;isolation:isolate;overflow:hidden;pointer-events:none;
+  transform-origin:center center;
+}
+html body #home .quick .quick-key-visual::after{
+  content:"";position:absolute;inset:var(--v-key-offset);z-index:0;
+  border-radius:var(--v-radius-sm);pointer-events:none;
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+}
+html body #home .quick .quick-key-visual > *{position:relative;z-index:1;}
+/* No opacity interpolation on the container: only its background changes alpha. */
+html body #modal,html body #modal.show,html body #modal.closing {
+  opacity:1!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:rgba(0,0,0,0)!important;transition:background-color 220ms ease!important;perspective:none!important;
+}
+html body #modal.show:not(.closing){background:rgba(0,0,0,.54)!important;visibility:visible!important;pointer-events:auto!important;}
+html body #modal.show.closing{visibility:visible!important;pointer-events:none!important;}
+html body #modal .sheet {
+  background:#F2F2F2!important;opacity:1!important;filter:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform;
+  transition:transform 370ms cubic-bezier(.22,1,.36,1)!important;
+}
+html body #modal.closing .sheet{pointer-events:none!important;transition:transform 280ms cubic-bezier(.32,0,.67,0)!important;}
+@media (prefers-reduced-motion:reduce){html body #modal,html body #modal .sheet,html body #modal.closing .sheet{transition:none!important;}}
+/* Center the *visible* mark, not its asymmetric original SVG artboard. */
+#launchSplash {inset:0;box-sizing:border-box;padding:0!important;margin:0!important;display:grid;place-items:center;}
+#launchSplash.booting {opacity:1;visibility:visible;pointer-events:auto;transition:none;}
+#launchSplash svg {display:block;aspect-ratio:1/1;width:clamp(152px,64vw,280px);height:auto;max-height:none;flex:none;}
 </style></head>
 <body>
-<div id="launchSplash" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true">
+<div id="launchSplash" class="booting" aria-hidden="true"><svg viewBox="-4 4 512 512" aria-hidden="true">
 <defs><pattern id="launchScanPattern" patternUnits="userSpaceOnUse" width="512" height="13"><rect width="512" height="9" fill="#fff"/></pattern><clipPath id="launchScanClip"><rect class="splash-scan" x="0" y="130" width="512" height="260"/></clipPath></defs>
 <path class="splash-stripes" d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="url(#launchScanPattern)" clip-path="url(#launchScanClip)"/>
 <path class="splash-v" d="M104,135 L182,135 L252,292.657658 L322,135 L400,135 L289,385 L215,385 Z" fill="#fff"/>
@@ -2660,25 +2727,31 @@ html body #home .stats .stat > .key-led.orange{
 <script>
 (function installLaunchSplash(){
  const splash=document.getElementById('launchSplash');
- const variants=[3,4,5]; let last=null,timer=null,hiddenAt=0;
+ const variants=[3,4,5]; let last=null,timer=null,hiddenAt=0,epoch=0,ready=false,starting=false;
  try{last=Number(localStorage.getItem('vocabulary-last-launch-animation'))||null}catch(e){}
  function play(){
+   if(!ready||document.hidden||starting||splash.classList.contains('playing'))return;
    clearTimeout(timer);
-   const choices=variants.filter(v=>v!==last);
-   const next=choices[Math.floor(Math.random()*choices.length)];
-   last=next;
-   try{localStorage.setItem('vocabulary-last-launch-animation',String(next))}catch(e){}
-   splash.className='';void splash.offsetWidth;
-   splash.className='playing variant-'+next;
-   timer=setTimeout(()=>splash.classList.remove('playing'),matchMedia('(prefers-reduced-motion: reduce)').matches?320:2200);
+   const id=++epoch;starting=true;splash.className='booting';
+   // Stable black frame first; the logo's animations start together after layout/paint.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(id!==epoch||document.hidden)return;
+     starting=false;
+     const choices=variants.filter(v=>v!==last);
+     const next=choices[Math.floor(Math.random()*choices.length)];last=next;
+     splash.className='playing variant-'+next;
+     timer=setTimeout(()=>{if(id===epoch)splash.classList.remove('playing')},matchMedia('(prefers-reduced-motion: reduce)').matches?320:2200);
+     try{localStorage.setItem('vocabulary-last-launch-animation',String(next))}catch(e){}
+   }));
  }
- function stop(){clearTimeout(timer);splash.className=''}
- if(!document.hidden)play();else hiddenAt=Date.now();
+ function stop(){++epoch;starting=false;clearTimeout(timer);splash.className=''}
+ function begin(){ready=true;if(!document.hidden)play();else{hiddenAt=Date.now();stop()}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){hiddenAt=Date.now();stop()}
    else if(hiddenAt){const elapsed=Date.now()-hiddenAt;hiddenAt=0;if(elapsed>=1000)play()}
  });
- window.addEventListener('pageshow',e=>{if(e.persisted&&!splash.classList.contains('playing'))play()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)play()});
 })();
 </script>
 
@@ -2706,8 +2779,8 @@ html body #home .stats .stat > .key-led.orange{
   </div>
   <div class="practice-key-bed"><button class="practice-callout" type="button" onclick="showPage('practice')" aria-label="Перейти к тренировке"><span class="callout-key-face" aria-hidden="true"></span><span class="callout-key-content"><span class="callout-decal">↗</span><span class="callout-copy"><small>QUICK SESSION</small><b>Время повторить</b><span>Проверяй слова и следи за результатом.</span></span><span class="control-round" aria-hidden="true">→</span></span></button></div>
   <div class="hardware-label quick-label"><span>БЫСТРЫЕ ДЕЙСТВИЯ</span><span>CONTROL / 02</span></div>
-  <div class="quick"><button onclick="openForm('word')"><div class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></div><strong>Новое слово</strong><small>Пополнить словарь</small></button><button onclick="openForm('phrase')"><div class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></div><strong>Новая фраза</strong><small>Сохранить выражение</small></button></div>
-  <div class="hardware-label recent-label"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><button class="link" onclick="showPage('dictionary')">Смотреть все ↗</button></div><div class="card recent-card"><div id="recentList"></div></div>
+  <div class="quick"><button type="button" onclick="openForm('word')"><span class="quick-key-visual"><span class="quick-header"><span class="quick-index">01 / ADD</span><span class="quick-plus">＋</span></span><strong>Новое слово</strong><small>Пополнить словарь</small></span></button><button type="button" onclick="openForm('phrase')"><span class="quick-key-visual"><span class="quick-header"><span class="quick-index">02 / ADD</span><span class="quick-plus">＋</span></span><strong>Новая фраза</strong><small>Сохранить выражение</small></span></button></div>
+  <div class="hardware-label recent-label"><span>ПОСЛЕДНИЕ ЗАПИСИ</span><span>ALL WORDS</span></div><div class="recent-key-bed"><button type="button" class="card recent-card" aria-label="Открыть словарь" onclick="showPage('dictionary')"><span id="recentList"></span></button></div>
 </section>
 <section id="dictionary" class="page">
  <div class="section-overline"><span>02 — БАЗА СЛОВ</span><span class="capsule-serial">DATA / WORDS</span></div>
@@ -2743,7 +2816,7 @@ html body #home .stats .stat > .key-led.orange{
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.28</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.29</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -2789,7 +2862,6 @@ function enhanceStaticPixelIcons(){
   document.querySelectorAll('.close').forEach(el=>setPixel(el,'close'));
   const modalCheck=document.querySelector('#modal .secondary.full');if(modalCheck)modalCheck.innerHTML='Проверить английское слово '+pixelIcon('arrowDiag');
   const settingButtons=[...document.querySelectorAll('#settings .secondary')];if(settingButtons[0])settingButtons[0].innerHTML='Экспорт '+pixelIcon('arrowDiag');if(settingButtons[1])settingButtons[1].innerHTML='Импорт '+pixelIcon('arrowLeft');
-  const recentLink=document.querySelector('.recent-label .link');if(recentLink)recentLink.innerHTML='Смотреть все '+pixelIcon('arrowDiag');
   const modeHints=[...document.querySelectorAll('.mode small')];if(modeHints[0])modeHints[0].innerHTML='Вспоминай перевод '+pixelIcon('arrowRight');if(modeHints[1])modeHints[1].innerHTML='Найди верный вариант '+pixelIcon('arrowRight');if(modeHints[2])modeHints[2].innerHTML='Введи слово самостоятельно '+pixelIcon('arrowRight');
 }
 // Storage compatibility: keep the exact localStorage key used by every earlier Vocabulary release.
@@ -2798,7 +2870,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.28';
+const APP_VERSION='1.29';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3092,12 +3164,23 @@ function showPage(p){
 })();
 
 let transcriptionRequest=0;
-function openForm(type,id=''){let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');clearTimeout(window.formCloseTimer);$('modal').classList.remove('closing');$('modal').classList.add('show');if(type==='word')$('term').onblur=fetchTranscription}
-function closeModal(){const m=$('modal');if(!m.classList.contains('show')||m.classList.contains('closing'))return;document.activeElement?.blur?.();m.classList.add('closing');clearTimeout(window.formCloseTimer);window.formCloseTimer=setTimeout(()=>{m.classList.remove('show','closing')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:500)}
-async function fetchTranscription(){let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
-async function checkWord(){let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(r.ok){let j=await r.json();$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
+let formCloseTimer=null,formEpoch=0;
+function openForm(type,id=''){const m=$('modal');if(m.classList.contains('show')&&!m.classList.contains('closing')&&$('entryType').value===type&&$('entryId').value===id)return;
+  ++formEpoch;++transcriptionRequest;clearTimeout(formCloseTimer);formCloseTimer=null;
+  let e=id?[...db.words,...db.phrases].find(x=>x.id===id):null;$('entryType').value=type;$('entryId').value=id;$('formTitle').textContent=(e?'Редактировать':type==='word'?'Новое слово':'Новая фраза');$('termLabel').textContent=type==='word'?'АНГЛИЙСКОЕ СЛОВО':'АНГЛИЙСКАЯ ФРАЗА';$('term').placeholder=type==='word'?'Например, nephew':'Например, by the way';$('term').value=e?.term||'';$('translation').value=e?.translation||'';$('transcription').value=e?.transcription||'';$('transcriptionStatus').textContent=e?.transcription?'Транскрипция сохранена. Её можно изменить вручную.':'Транскрипция подставится автоматически после ввода слова.';$('example').value=e?.example||'';$('checkResult').textContent='';$('category').innerHTML=CATS.map(c=>`<option ${e?.category===c?'selected':''}>${esc(c)}</option>`).join('');$('term').onblur=type==='word'?fetchTranscription:null;
+  m.querySelector('.sheet').scrollTop=0;m.classList.remove('closing');m.classList.add('show');
+}
+function closeModal(){const m=$('modal');if(!m.classList.contains('show')||m.classList.contains('closing'))return;
+  m.classList.add('closing');document.activeElement?.blur?.();++transcriptionRequest;
+  const epoch=++formEpoch;clearTimeout(formCloseTimer);
+  const finish=()=>{if(epoch!==formEpoch)return;m.classList.remove('show','closing');formCloseTimer=null};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else formCloseTimer=setTimeout(finish,300);
+}
+async function fetchTranscription(){if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let term=$('term').value.trim();if(!term||$('entryType').value!=='word'||$('transcription').value.trim())return;let request=++transcriptionRequest;$('transcriptionStatus').innerHTML='<span class="loading-dot"></span>Ищем транскрипцию…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term));if(!r.ok)throw Error('not found');let data=await r.json();if(request!==transcriptionRequest||$('term').value.trim()!==term)return;let phonetics=(data[0]?.phonetics||[]).filter(p=>p.text);let uk=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-uk'))||phonetics[0];let us=phonetics.find(p=>p.audio&&p.text&&String(p.audio).includes('-us'))||phonetics.find(p=>p.text);let ipa=uk?.text||us?.text;if(ipa){$('transcription').value=ipa;$('transcriptionStatus').textContent=uk&&us&&uk.text!==us.text?'Найдена транскрипция. В поле указан британский вариант; американский: '+us.text:'Транскрипция заполнена автоматически. Проверь и при необходимости исправь.'}else{$('transcriptionStatus').textContent='Слово найдено, но транскрипция не предоставлена. Можно заполнить вручную.'}}catch(e){if(request===transcriptionRequest)$('transcriptionStatus').textContent='Не удалось получить транскрипцию. Проверь подключение или заполни вручную.'}}function saveEntry(ev){ev.preventDefault();if(!$('modal').classList.contains('show')||$('modal').classList.contains('closing'))return;let type=$('entryType').value,id=$('entryId').value,arr=type==='word'?db.words:db.phrases;let obj={id:id||uid(),term:$('term').value.trim(),translation:$('translation').value.trim(),transcription:$('transcription').value.trim(),category:$('category').value,example:$('example').value.trim(),created:id?(arr.find(x=>x.id===id)?.created||Date.now()):Date.now(),level:id?(arr.find(x=>x.id===id)?.level||0):0,correct:id?(arr.find(x=>x.id===id)?.correct||0):0};let i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=obj;else arr.push(obj);closeModal();persist();toast(id?'Изменения сохранены':'Добавлено в Vocabulary')}
+async function checkWord(){const epoch=formEpoch;let w=$('term').value.trim();if(!w)return toast('Сначала введи английское слово');$('checkResult').textContent='Проверяем написание…';try{let r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));if(epoch!==formEpoch||$('term').value.trim()!==w)return;if(r.ok){let j=await r.json();if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='✓ Слово найдено в английском словаре. Проверь, подходит ли значение к твоему контексту.'}else{$('checkResult').textContent='Слово не найдено. Проверь написание или попробуй другую форму.'}}catch(e){if(epoch!==formEpoch||$('term').value.trim()!==w)return;$('checkResult').textContent='Не удалось проверить: нужна связь с интернетом. Запись можно сохранить вручную.'}}
 function renderAll(){renderHome();renderDictionary();renderPhrases();$('knowledgeText').textContent=db.words.length?`${db.words.filter(x=>x.level>=3).length} из ${db.words.length} слов отмечены как хорошо знакомые.`:'Добавь первые слова, чтобы увидеть статистику.'}
-function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=pct+'%';$('heroGauge')?.style.setProperty('--pct',pct+'%');$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(entryHTML).join('')||'<div class="empty"><div class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</div>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</div>'}
+function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=pct+'%';$('heroGauge')?.style.setProperty('--pct',pct+'%');$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
+function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
 function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
 function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];$('categoryFilters').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'selected':''}" onclick="activeCat='${esc(c)}';renderDictionary()">${esc(c)}</button>`).join('');let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
 const CATEGORY_SUGGESTIONS={
@@ -3527,7 +3610,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     return [1-2*inset/w,1-2*inset/h];
   }
   function frameScale(x,y){return {scale:`${x.toFixed(6)} ${y.toFixed(6)}`,translate:'0px 0px'}}
-  function visualKey(el){return el?.matches?.('.practice-callout')?el.querySelector('.callout-key-face'):el}
+  function visualKey(el){if(el?.matches?.('.practice-callout'))return el.querySelector('.callout-key-face');if(el?.matches?.('#home .quick button'))return el.querySelector('.quick-key-visual');return el}
   function press(el){
     el=visualKey(el);
     if(motionReduce()||!el.animate)return;
