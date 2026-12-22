@@ -2903,28 +2903,19 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
   }
 }
 
-/* 1.34 — experimental Glass Engine, isolated to the floating navigation. */
-html body .nav.nav.nav.nav {
-  background:rgba(34,34,34,.58)!important;
-  border:1px solid rgba(255,255,255,.36)!important;
-  box-shadow:0 10px 24px rgba(0,0,0,.20)!important;
-  -webkit-backdrop-filter:blur(8px) saturate(115%)!important;
-  backdrop-filter:blur(8px) saturate(115%)!important;
-  overflow:hidden!important;
+/* 1.35 — glass belongs only to the selection lens.
+   All other bar styling comes unchanged from 1.33. */
+html body .nav .nav-slider .glass-optics{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  border-radius:inherit;pointer-events:none;z-index:1;
 }
-html body .nav .nav-inner {z-index:1;}
-html body .nav .nav-inner .nav-slider {
-  background:rgba(255,255,255,.14)!important;
-  border:1px solid rgba(255,255,255,.44)!important;
-  box-shadow:inset 0 0 8px rgba(255,255,255,.15),0 2px 6px rgba(0,0,0,.14)!important;
+html body .nav.glass-ready .nav-inner .nav-slider{
+  z-index:2!important;background:transparent!important;
+  border-color:transparent!important;box-shadow:none!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html body .nav .nav-inner button:not(.active):not(.drag-preview){color:#E2E2E2!important;text-shadow:0 1px 3px #0007;}
-html body .nav .nav-inner button.active,html body .nav .nav-inner button.drag-preview{color:#fff!important;text-shadow:0 1px 3px #0007;}
-html body .nav .nav-inner button .ni{filter:drop-shadow(0 1px 2px #0006)!important;}
-html body .nav .glass-optics {position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;}
-html body .nav.glass-ready .nav-inner .nav-slider {
-  background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+html body .nav.glass-ready .nav-inner .nav-slider::after{
+  z-index:3;pointer-events:none;
 }
 
 </style></head>
@@ -3028,12 +3019,12 @@ html body .nav.glass-ready .nav-inner .nav-slider {
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.34</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.35</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
-<nav class="nav" aria-label="Разделы Vocabulary"><canvas class="glass-optics" aria-hidden="true"></canvas><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
+<nav class="nav" aria-label="Разделы Vocabulary"><div class="nav-inner"><span class="nav-slider" aria-hidden="true"><canvas class="glass-optics"></canvas></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-top"><h2 id="formTitle">Новое слово</h2><button class="close" onclick="closeModal()">×</button></div><form id="entryForm" onsubmit="saveEntry(event)"><input type="hidden" id="entryType"><input type="hidden" id="entryId"><div class="field"><label id="termLabel">АНГЛИЙСКОЕ СЛОВО</label><input id="term" required placeholder="Например, nephew" autocomplete="off"></div><div class="field"><label>ПЕРЕВОД</label><input id="translation" required placeholder="Например, племянник"></div><div class="row2"><div class="field"><label>ТРАНСКРИПЦИЯ</label><input id="transcription" placeholder="/ˈnef.juː/"></div><div class="field"><label>КАТЕГОРИЯ</label><select id="category"></select></div></div><div class="transcription-note" id="transcriptionStatus">Транскрипция подставится автоматически после ввода слова.</div><div class="field"><label>ПРИМЕР ИСПОЛЬЗОВАНИЯ</label><textarea id="example" placeholder="My nephew is five years old."></textarea></div><div class="form-actions"><button type="button" class="outline" onclick="closeModal()">Отмена</button><button type="submit" class="primary">Сохранить</button></div><div style="margin-top:12px"><button type="button" class="secondary full" onclick="checkWord()">Проверить английское слово ↗</button><div class="sub" id="checkResult" style="margin:8px 3px 0"></div></div></form></div></div>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet"><div class="sheet-top"><h2>Карточка слова</h2><button class="close" onclick="closeDetail()">×</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -3082,7 +3073,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.34';
+const APP_VERSION='1.35';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -4066,20 +4057,18 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   sync();
 })();
 
-/* A compact/mobile adaptation of the pcV optical engine:
-   SDF bevel normals, Snell refraction, Fresnel reflection, dispersion.
-   The backdrop itself is live CSS blur; a lightweight canvas reconstruction
-   of visible page geometry provides a texture for the refractive edge.
-   Never intercept navigation events and render only on demand. */
-(function installMobileGlassEngine(){
-  const nav=document.querySelector('.nav'),canvas=nav?.querySelector('.glass-optics');
-  const slider=nav?.querySelector('.nav-slider');
+/* Glass optics sample only a compact texture of the original opaque bar.
+   The lens canvas moves with the pre-existing slider; outside the lens the
+   original DOM icons and captions remain untouched. */
+(function installBarLens(){
+  const nav=document.querySelector('.nav'),slider=nav?.querySelector('.nav-slider');
+  const canvas=slider?.querySelector('.glass-optics');
   if(!canvas||!slider)return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const pad=30;
-  let gl,program,texture,vao,raf=0,timer=0,dirty=true,lastCapture=-Infinity,
-      trackingUntil=0,lightX=.23,lightY=-.65,disposed=false,cw=0,ch=0,tw=0,th=0;
-  let backing=document.createElement('canvas'),ctx=backing.getContext('2d',{alpha:false});
+  const tabs=[...nav.querySelectorAll('button[data-page]')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pad=24;
+  let gl,program,texture,vao,raf=0,dirty=true,disposed=false,
+    trackingUntil=0,lightX=.23,lightY=-.65,cw=0,ch=0,tw=0,th=0;
+  const backing=document.createElement('canvas'),ctx=backing.getContext('2d',{alpha:false});
   if(!ctx)return;
   const vs=`#version 300 es
     precision highp float;
@@ -4087,69 +4076,55 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const fs=`#version 300 es
     precision highp float;
     uniform sampler2D u_background;
-    uniform vec2 u_buffer,u_size,u_textureSize,u_light;
-    uniform vec4 u_lens;
+    uniform vec2 u_buffer,u_size,u_textureSize,u_light,u_origin;
     uniform float u_pad;
     out vec4 outColor;
     float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-(b-r);return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-    float shape(vec2 p,vec2 c,vec2 size,float r){return sdBox(p-c,size,r);}
-    vec3 tx(vec2 p){
-      vec2 uv=clamp((p+u_pad)/u_textureSize,0.,1.);
-      return texture(u_background,uv).rgb;
-    }
+    float shape(vec2 p){return sdBox(p-u_size*.5,u_size*.5-vec2(.45),11.);}
+    vec3 tx(vec2 p){return texture(u_background,clamp((p+u_origin+u_pad)/u_textureSize,0.,1.)).rgb;}
     vec3 softSample(vec2 p,float r){
-      return tx(p)*.52+(tx(p+vec2(r,0.))+tx(p-vec2(r,0.))+tx(p+vec2(0.,r))+tx(p-vec2(0.,r)))*.12;
-    }
-    vec4 lens(vec2 p,vec2 c,vec2 halfSize,float radius,float bevel,float strength,bool inner){
-      float d=shape(p,c,halfSize,radius);
-      if(d>1.)return vec4(0.);
-      vec2 n=normalize(vec2(
-        shape(p+vec2(.55,0.),c,halfSize,radius)-shape(p-vec2(.55,0.),c,halfSize,radius),
-        shape(p+vec2(0.,.55),c,halfSize,radius)-shape(p-vec2(0.,.55),c,halfSize,radius))+vec2(.0001));
-      float edge=max(-d,0.),t=clamp(edge/bevel,0.,1.);
-      float nz=sqrt(max(1.-pow(1.-t,2.),.015));
-      vec3 normal=normalize(vec3(n*(1.-t),nz));
-      vec3 ray=refract(vec3(0.,0.,-1.),normal,1./1.46);
-      vec2 loc=p+ray.xy/max(abs(ray.z),.14)*strength-(p-c)*.021;
-      float dispersion=.75*(1.-t);
-      vec3 refracted=softSample(loc,1.3+1.1*(1.-t));
-      refracted.r=mix(refracted.r,tx(loc+n*dispersion).r,.58);
-      refracted.b=mix(refracted.b,tx(loc-n*dispersion).b,.58);
-      float fres=.04+.96*pow(1.-max(normal.z,0.),4.7);
-      vec2 lightDir=normalize(u_light-c+vec2(.001,-.001));
-      float orientation=dot(n,lightDir);
-      float lit=pow(max(orientation,0.),2.5),back=pow(max(-orientation,0.),3.);
-      float shoulder=exp(-pow((edge-2.8)/2.6,2.));
-      float rim=exp(-pow((edge-.65)/.85,2.));
-      float insideRing=exp(-pow((edge-bevel*.77)/1.9,2.));
-      vec3 glass=mix(refracted,vec3(.12),inner?.30:.44);
-      glass=mix(glass,vec3(1.),.05+.19*fres);
-      glass=mix(glass,vec3(1.),shoulder*(.10+.43*lit));
-      glass*=1.-insideRing*(.14*back+.035);
-      glass=mix(glass,vec3(1.),rim*(.28+.47*lit));
-      glass*=1.-shoulder*.18*back;
-      float spec=pow(max(orientation,0.),12.)*exp(-pow(dot(p-c,vec2(-lightDir.y,lightDir.x))/(halfSize.x*.75+1.),2.));
-      glass=mix(glass,vec3(1.),spec*exp(-pow((edge-4.)/2.,2.))*.28);
-      float mask=1.-smoothstep(-.4,.8,d);
-      // The DOM blur is the real backdrop; the reconstructed texture contributes
-      // mostly along the refracting bevel, so text never gets ghosted in the center.
-      float alpha=mask*(inner?(.24+.54*(1.-t)): (.025+.66*(1.-t)));
-      return vec4(glass,alpha);
+      return tx(p)*.76+(tx(p+vec2(r,0.))+tx(p-vec2(r,0.))+tx(p+vec2(0.,r))+tx(p-vec2(0.,r)))*.06;
     }
     void main(){
       vec2 p=vec2(gl_FragCoord.x/u_buffer.x,1.-gl_FragCoord.y/u_buffer.y)*u_size;
-      vec4 a=lens(p,u_size*.5,u_size*.5-vec2(.65),18.,9.,16.,false);
-      vec4 b=lens(p,u_lens.xy,u_lens.zw,12.,8.,12.,true);
-      float alpha=b.a+a.a*(1.-b.a);
-      vec3 color=(b.rgb*b.a+a.rgb*a.a*(1.-b.a))/max(alpha,.00001);
-      outColor=vec4(color,alpha);
+      float d=shape(p);
+      if(d>1.){outColor=vec4(0.);return;}
+      vec2 n=normalize(vec2(shape(p+vec2(.55,0.))-shape(p-vec2(.55,0.)),
+                           shape(p+vec2(0.,.55))-shape(p-vec2(0.,.55)))+vec2(.0001));
+      float edge=max(-d,0.),t=clamp(edge/11.,0.,1.);
+      float nz=sqrt(max(1.-pow(1.-t,2.),.015));
+      vec3 normal=normalize(vec3(n*(1.-t),nz));
+      vec3 ray=refract(vec3(0.,0.,-1.),normal,1./1.46);
+      // The glass bends the bar's real icon/caption texture, not the page.
+      vec2 loc=p+ray.xy/max(abs(ray.z),.14)*14.-(p-u_size*.5)*.045;
+      float dispersion=.65*(1.-t);
+      vec3 refracted=softSample(loc,.33+.65*(1.-t));
+      refracted.r=mix(refracted.r,tx(loc+n*dispersion).r,.56);
+      refracted.b=mix(refracted.b,tx(loc-n*dispersion).b,.56);
+      float fres=.04+.96*pow(1.-max(normal.z,0.),4.7);
+      vec2 lightDir=normalize(u_light-u_size*.5+vec2(.001,-.001));
+      float orientation=dot(n,lightDir);
+      float lit=pow(max(orientation,0.),2.5),back=pow(max(-orientation,0.),3.);
+      float shoulder=exp(-pow((edge-2.8)/2.45,2.));
+      float rim=exp(-pow((edge-.65)/.85,2.));
+      float insideRing=exp(-pow((edge-8.5)/1.9,2.));
+      vec3 glass=mix(refracted,vec3(.86),.085+.18*fres);
+      glass=mix(glass,vec3(1.),shoulder*(.10+.43*lit));
+      glass*=1.-insideRing*(.14*back+.035);
+      glass=mix(glass,vec3(1.),rim*(.25+.46*lit));
+      glass*=1.-shoulder*.18*back;
+      float spec=pow(max(orientation,0.),12.)*exp(-pow(dot(p-u_size*.5,vec2(-lightDir.y,lightDir.x))/(u_size.x*.42+1.),2.));
+      glass=mix(glass,vec3(1.),spec*exp(-pow((edge-4.)/2.,2.))*.28);
+      // Opaque compositing within the lens avoids showing a second, undistorted
+      // icon underneath its refracted copy. Only the antialiased edge is transparent.
+      outColor=vec4(glass,1.-smoothstep(-.4,.75,d));
     }`;
   function fail(){
-    disposed=true;cancelAnimationFrame(raf);clearTimeout(timer);
+    disposed=true;cancelAnimationFrame(raf);
     nav.classList.remove('glass-ready');canvas.style.display='none';
   }
   try{
-    gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+    gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
     if(!gl){fail();return;}
     function compile(type,src){
       const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
@@ -4164,47 +4139,38 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
   }catch(e){fail();return;}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();},{once:true});
-  const u={};for(const k of ['background','buffer','size','textureSize','light','lens','pad'])u[k]=gl.getUniformLocation(program,'u_'+k);
-  // Only render underlying visible DOM geometry, in a small overscanned strip.
-  // No screenshot permission, no remote textures, no hidden-page data.
+  const u={};for(const k of ['background','buffer','size','textureSize','light','origin','pad'])u[k]=gl.getUniformLocation(program,'u_'+k);
+  // Build just five vector glyphs and captions. This texture stays fixed while
+  // the user scrolls the page; only tab state, font, or bar size can update it.
   function capture(r){
-    tw=Math.ceil(r.width+2*pad);th=Math.ceil(r.height+2*pad);
-    if(backing.width!==tw||backing.height!==th){backing.width=tw;backing.height=th;}
-    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#E9E9E9';ctx.fillRect(0,0,tw,th);
-    const x0=r.left-pad,y0=r.top-pad,x1=x0+tw,y1=y0+th;
-    let count=0;
-    const visible=b=>b.right>x0&&b.left<x1&&b.bottom>y0&&b.top<y1&&b.width>0&&b.height>0;
-    const transparent=color=>!color||color==='transparent'||color==='rgba(0, 0, 0, 0)';
-    function path(b,radius){
-      ctx.beginPath();
-      const x=b.left-x0,y=b.top-y0,w=b.width,h=b.height;
-      if(ctx.roundRect)ctx.roundRect(x,y,w,h,Math.min(radius,w/2,h/2));else ctx.rect(x,y,w,h);
-    }
-    function walk(el){
-      if(count>240||!(el instanceof HTMLElement)||el.matches('script,style,svg,canvas,video,.nav,.modal,.fab,#statusEdge'))return;
-      const b=el.getBoundingClientRect();if(!visible(b))return;
-      const st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden'||Number(st.opacity)<.1)return;
-      count++;
-      let bg=st.backgroundColor;
-      if(transparent(bg)&&st.backgroundImage.includes('gradient'))bg=st.backgroundImage.match(/rgba?\([^)]*\)/)?.[0]||bg;
-      const radius=parseFloat(st.borderTopLeftRadius)||0;
-      if(!transparent(bg)){path(b,radius);ctx.fillStyle=bg;ctx.fill();}
-      const bw=parseFloat(st.borderTopWidth)||0;
-      if(bw>.4&&!transparent(st.borderTopColor)){path(b,radius);ctx.lineWidth=Math.min(bw,3);ctx.strokeStyle=st.borderTopColor;ctx.stroke();}
-      // Text is sampled from the underlying DOM, never from a baked demo image.
-      for(const node of el.childNodes){
-        if(node.nodeType!==3||!node.nodeValue.trim())continue;
-        const range=document.createRange();range.selectNodeContents(node);
-        const box=range.getBoundingClientRect();if(!visible(box))continue;
-        const sz=parseFloat(st.fontSize)||12;
-        ctx.font=`${st.fontWeight} ${sz}px ${st.fontFamily}`;
-        ctx.fillStyle=st.color;ctx.textBaseline='top';
-        ctx.fillText(node.nodeValue.trim(),box.left-x0,box.top-y0,Math.max(1,box.width));
+    const scale=Math.min(devicePixelRatio||1,3);
+    const w=Math.ceil((r.width+2*pad)*scale),h=Math.ceil((r.height+2*pad)*scale);
+    if(backing.width!==w||backing.height!==h){backing.width=w;backing.height=h;}
+    tw=w/scale;th=h/scale;
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.fillStyle=getComputedStyle(nav).backgroundColor;ctx.fillRect(0,0,tw,th);
+    const x0=r.left-pad,y0=r.top-pad;
+    for(const tab of tabs){
+      const svg=tab.querySelector('.ni svg'),caption=tab.querySelector('.nav-caption');
+      const color=getComputedStyle(tab).color;
+      if(svg){
+        const b=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;
+        const k=Math.min(b.width/v.width,b.height/v.height);
+        const x=b.left-x0+(b.width-v.width*k)/2-v.x*k;
+        const y=b.top-y0+(b.height-v.height*k)/2-v.y*k;
+        ctx.fillStyle=color;
+        // Exact same pixel glyphs used by the real navigation buttons.
+        for(const dot of svg.querySelectorAll('circle')){
+          ctx.beginPath();ctx.arc(x+dot.cx.baseVal.value*k,y+dot.cy.baseVal.value*k,dot.r.baseVal.value*k,0,Math.PI*2);ctx.fill();
+        }
       }
-      for(const child of el.children)walk(child);
+      if(caption){
+        const b=caption.getBoundingClientRect(),st=getComputedStyle(caption);
+        ctx.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+        ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(caption.textContent,b.left-x0+b.width/2,b.top-y0+b.height/2,b.width);
+      }
     }
-    const root=document.querySelector('#pageScroll .app')||document.querySelector('.app');
-    if(root)walk(root);
     gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,backing);
   }
@@ -4216,45 +4182,41 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   function draw(now){
     raf=0;if(disposed||document.hidden)return;
     try{
-      const r=canvas.getBoundingClientRect(),l=slider.getBoundingClientRect();
-      if(r.width<2||r.height<2)return;
-      const dpr=Math.min(devicePixelRatio||1,2);
-      const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
-      if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true;lastCapture=-Infinity;}
-      if(dirty&&now-lastCapture>=45){capture(r);lastCapture=now;dirty=false;}
-      if(dirty&&!timer){timer=setTimeout(()=>{timer=0;queue();},Math.max(0,45-(now-lastCapture)));}
+      const r=nav.getBoundingClientRect(),l=canvas.getBoundingClientRect();
+      if(r.width<2||l.width<2||l.height<2)return;
+      const dpr=Math.min(devicePixelRatio||1,3),w=Math.round(l.width*dpr),h=Math.round(l.height*dpr);
+      if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true;}
+      // During transition the active icon moves by a few pixels. Updating this
+      // tiny texture also keeps the lens matched to rapid taps and drag previews.
+      if(dirty||(now<trackingUntil&&!reduced.matches)){capture(r);dirty=false;}
       if(!tw||!th)return;
       gl.viewport(0,0,cw,ch);gl.useProgram(program);gl.bindVertexArray(vao);
-      gl.uniform1i(u.background,0);gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,r.width,r.height);
+      gl.uniform1i(u.background,0);gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,l.width,l.height);
       gl.uniform2f(u.textureSize,tw,th);gl.uniform1f(u.pad,pad);
-      gl.uniform2f(u.light,r.width*lightX,r.height*lightY);
-      gl.uniform4f(u.lens,l.left-r.left+l.width/2,l.top-r.top+l.height/2,Math.max(1,l.width/2-.5),Math.max(1,l.height/2-.5));
+      gl.uniform2f(u.origin,l.left-r.left,l.top-r.top);
+      gl.uniform2f(u.light,r.width*lightX-(l.left-r.left),r.height*lightY-(l.top-r.top));
       gl.drawArrays(gl.TRIANGLES,0,3);
       if(!nav.classList.contains('glass-ready'))nav.classList.add('glass-ready');
       if(nav.classList.contains('is-dragging')||now<trackingUntil)queue();
     }catch(e){fail();}
   }
   function motion(){
-    trackingUntil=performance.now()+(reduced.matches?50:580);
+    trackingUntil=performance.now()+(reduced.matches?50:620);
     queue(true);
   }
-  // Existing drag/drop and tap handlers remain untouched.
   nav.addEventListener('pointerdown',e=>{const r=nav.getBoundingClientRect();lightX=(e.clientX-r.left)/r.width;motion();},{passive:true});
-  nav.addEventListener('pointermove',e=>{if(nav.classList.contains('is-dragging')){const r=nav.getBoundingClientRect();lightX=(e.clientX-r.left)/r.width;queue();}},{passive:true});
+  nav.addEventListener('pointermove',e=>{if(nav.classList.contains('is-dragging')){const r=nav.getBoundingClientRect();lightX=(e.clientX-r.left)/r.width;queue(true);}},{passive:true});
   nav.addEventListener('pointerup',()=>{lightX=.23;motion();},{passive:true});
   nav.addEventListener('pointercancel',()=>{lightX=.23;motion();},{passive:true});
-  document.addEventListener('scroll',()=>queue(true),{capture:true,passive:true});
   window.addEventListener('resize',()=>queue(true),{passive:true});
   window.addEventListener('load',()=>queue(true),{once:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue(true);});
-  const pageObserver=new MutationObserver(motion);
-  document.querySelectorAll('.app > section.page').forEach(el=>pageObserver.observe(el,{attributes:true,attributeFilter:['class']}));
-  const contentObserver=new MutationObserver(()=>queue(true));
-  const app=document.querySelector('.app');
-  if(app)contentObserver.observe(app,{childList:true,subtree:true,characterData:true});
-  const tabObserver=new MutationObserver(()=>{trackingUntil=performance.now()+(reduced.matches?50:580);queue();});
-  tabObserver.observe(slider,{attributes:true,attributeFilter:['style']});
+  const tabObserver=new MutationObserver(motion);
+  tabs.forEach(b=>tabObserver.observe(b,{attributes:true,attributeFilter:['class']}));
+  const slideObserver=new MutationObserver(motion);
+  slideObserver.observe(slider,{attributes:true,attributeFilter:['style']});
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>queue(true)).observe(nav);
+  document.fonts?.ready?.then(()=>queue(true));
   queue(true);
 })();
 
