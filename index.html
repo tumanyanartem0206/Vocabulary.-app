@@ -2846,6 +2846,8 @@ html body #home .led-console .led-progress-fill::before {
     #9D9794 66.66666667%);
   will-change:transform;
   animation:vLedGradientTravel 5.6s linear infinite;
+  animation-delay:var(--led-phase-delay,0ms);
+  transform:translate3d(var(--led-phase-offset,-66.66666667%),0,0);
 }
 html body #home .led-console .led-progress-fill::after {content:none!important;}
 @keyframes vLedGradientTravel {
@@ -2915,9 +2917,13 @@ html.launch-active, html.launch-active body, html.launch-active body::before {
 }
 html.launch-active #statusEdge{visibility:hidden!important;}
 /* No. 11, optical lens. The original slider is also the fallback. */
-.nav .lens11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;visibility:hidden;border-radius:inherit}
-.nav.lens11-on .lens11{visibility:visible}
-.nav.lens11-on .nav-inner{opacity:0}
+html body .nav.nav.nav{overflow:visible!important;}
+.nav .lens11{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);pointer-events:none;z-index:4;visibility:hidden;border-radius:0}
+.nav.lens11-ready .lens11{visibility:visible}
+.nav.lens11-ready .nav-inner button .ni,
+.nav.lens11-ready .nav-inner button .nav-caption{opacity:0!important;}
+html body .nav.lens11-ready .nav-inner button[data-page] .ni{transform:none!important;transition:none!important;}
+.nav.lens11-on .nav-inner .nav-slider{opacity:0!important;}
 </style></head>
 <body>
 <div id="statusEdge" aria-hidden="true"></div>
@@ -3025,7 +3031,7 @@ html.launch-active #statusEdge{visibility:hidden!important;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.45</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.46</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3079,7 +3085,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.45';
+const APP_VERSION='1.46';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3273,6 +3279,17 @@ window.addEventListener('resize',()=>updateNavSlider(true),{passive:true});
 window.addEventListener('load',()=>requestAnimationFrame(()=>updateNavSlider(true)));
 /* Vocabulary 1.8: atomic page replacement. No page WAAPI animations,
    view transitions, queued promises, or input locks. Every click wins immediately. */
+const ledClockOrigin=performance.now(),ledCycleMs=5600;
+function syncLedPhase(){
+  const fill=document.getElementById('heroProgress');
+  if(!fill)return;
+  // CSS animations are destroyed by display:none. Recreate at the same
+  // continuous clock phase before the home section becomes visible.
+  const phase=((performance.now()-ledClockOrigin)%ledCycleMs)/ledCycleMs;
+  fill.style.setProperty('--led-phase-delay',(-phase*ledCycleMs).toFixed(3)+'ms');
+  fill.style.setProperty('--led-phase-offset',(-200/3*(1-phase)).toFixed(8)+'%');
+}
+syncLedPhase();
 function showPage(p){
   const next=$(p);
   if(!next || !next.classList.contains('page'))return;
@@ -3281,6 +3298,7 @@ function showPage(p){
     // The nav indicator may still be moving; leave it alone on repeated taps.
     return;
   }
+  if(p==='home')syncLedPhase();
   // Clear a fullscreen practice layer before exposing the new section.
   if(p!=='practice')$('practice').classList.remove('flash-focus');
   // CSS enforces display:none for all inactive pages (including fullscreen practice).
@@ -4069,7 +4087,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   if(!canvas||!slider)return;
   const tabs=[...nav.querySelectorAll('button[data-page]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pad=24;
-  let gl,program,texture,vao,raf=0,dirty=true,disposed=false,
+  let gl,program,texture,vao,raf=0,dirty=true,disposed=false,iconY=0,iconBottom=0,
     cw=0,ch=0,tw=0,th=0;
   const backing=document.createElement('canvas'),ctx=backing.getContext('2d',{alpha:false});
   if(!ctx)return;
@@ -4080,15 +4098,30 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
 precision highp float;
 uniform sampler2D u_background;
 uniform vec2 u_buffer,u_size,u_textureSize,u_origin;
-uniform float u_amount,u_pad,u_speed;
+uniform float u_amount,u_pad,u_speed,u_engaged;
+uniform vec2 u_active,u_iconRegion;
 out vec4 frag;
 float bell(float a){return exp(-a*a);}
 float box(vec2 p,vec2 b,float r){vec2 z=abs(p)-b+r;return length(max(z,0.))+min(max(z.x,z.y),0.)-r;}
 float mask(float d){return 1.-smoothstep(-.45,.45,d);}
-float ink(vec2 p){return clamp((texture(u_background,(p+u_pad)/u_textureSize).r-.161)/.839,0.,1.);}
+float ink(vec2 p){
+ // Active icon keeps its original 1.11 scale and -2px shift. Captions
+ // always use exactly the same texture coordinates in every state.
+ if(abs(p.x-u_active.x)<u_active.y&&p.y<u_iconRegion.y){
+   p=(p-vec2(u_active.x,u_iconRegion.x-2.))/1.11+vec2(u_active.x,u_iconRegion.x);
+ }
+ return clamp((texture(u_background,(p+u_pad)/u_textureSize).r-.161)/.839,0.,1.);
+}
 void main(){
  vec2 p=vec2(gl_FragCoord.x/u_buffer.x,1.-gl_FragCoord.y/u_buffer.y)*u_size;
  float v=u_amount;
+ float rawInk=ink(p);
+ float idleActive=1.-step(u_active.y,abs(p.x-u_active.x));
+ float idleTone=mix(.575,1.,idleActive);
+ if(u_engaged<.5){
+   frag=vec4(vec3(idleTone)*rawInk,rawInk);
+   return;
+ }
  vec2 q=p-u_origin;
  vec2 h=vec2(u_speed+11.*v,26.5+5.*v);
  float d=box(q,h,min(12.+15.*v,h.x));
@@ -4102,14 +4135,22 @@ void main(){
  vec3 c=mix(vec3(.161),vec3(.30-.0014*q.y),m);
  c=mix(c,vec3(1.,.416,.165),led);
  vec3 glyph=vec3(ink(sampleP+vec2(disp,0)),ink(sampleP),ink(sampleP-vec2(disp,0)));
- frag=vec4(mix(c,vec3(.575+.425*m),glyph)+fx,1.);
+ // Outside the lens keep stable, unwarped glyphs on a transparent surface.
+ // In its interior the original optical calculation is unchanged.
+ vec3 lensColor=mix(c,vec3(.575+.425*m),glyph)+fx;
+ float rim=clamp(max(fx.r,max(fx.g,fx.b))*2.,0.,1.);
+ float cover=max(m,rim);
+ float outsideTone=mix(.575,idleTone,1.-v);
+ vec4 outside=vec4(vec3(outsideTone)*rawInk,rawInk);
+ vec4 lens=vec4(clamp(lensColor,0.,1.)*cover,cover);
+ frag=lens+outside*(1.-cover);
 }`;
   function fail(){
     disposed=true;cancelAnimationFrame(raf);
-    nav.classList.remove('lens11-on');canvas.style.display='none';
+    nav.classList.remove('lens11-on','lens11-ready');canvas.style.display='none';
   }
   try{
-    gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:true,powerPreference:'low-power'});
+    gl=canvas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
     if(!gl){fail();return;}
     function compile(type,src){
       const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
@@ -4124,7 +4165,7 @@ void main(){
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
   }catch(e){fail();return;}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();},{once:true});
-  const u={};for(const k of ['background','buffer','size','textureSize','light','origin','pad','amount','speed'])u[k]=gl.getUniformLocation(program,'u_'+k);
+  const u={};for(const k of ['background','buffer','size','textureSize','light','origin','pad','amount','speed','engaged','active','iconRegion'])u[k]=gl.getUniformLocation(program,'u_'+k);
   // Measure each real caption's baseline once per texture update. The zero-sized
   // inline marker participates in the existing line box without moving its text.
   const captions=new Map();
@@ -4150,7 +4191,17 @@ void main(){
       const svg=tab.querySelector('.ni svg'),caption=tab.querySelector('.nav-caption');
       const color='#fff';
       if(svg){
-        const b=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;
+        const host=svg.parentElement,hostBox=host.getBoundingClientRect();
+        // Remove the active CSS transform from the captured icon bounds.
+        // On the first draw the original native icon may still be scaled.
+        const mat=getComputedStyle(host).transform;
+        let f=1,dy=0;
+        if(mat&&mat!=='none')try{const m=new DOMMatrixReadOnly(mat);f=m.a||1;dy=m.m42||0}catch(e){}
+        const raw=svg.getBoundingClientRect(),baseX=hostBox.left+hostBox.width/2,baseY=hostBox.top+hostBox.height/2;
+        const b={left:baseX+(raw.left-baseX)/f,top:baseY-dy+(raw.top-baseY)/f,width:raw.width/f,height:raw.height/f};
+        iconY=baseY-dy-r.top;
+        iconBottom=caption.getBoundingClientRect().top-r.top-1;
+        const v=svg.viewBox.baseVal;
         const k=Math.min(b.width/v.width,b.height/v.height);
         const x=b.left-x0+(b.width-v.width*k)/2-v.x*k;
         const y=b.top-y0+(b.height-v.height*k)/2-v.y*k;
@@ -4195,7 +4246,7 @@ void main(){
     raf=0;if(disposed||document.hidden)return;
     try{
       const r=canvas.getBoundingClientRect(),l=slider.getBoundingClientRect();
-      if(r.width<2||l.width<2||reduced.matches){resetLens();return}
+      if(r.width<2||l.width<2||reduced.matches){resetLens();nav.classList.remove('lens11-ready');return}
       const x=l.left-r.left+l.width/2,dt=lastTime?Math.min(40,Math.max(1,now-lastTime)):16;
       lastTime=now;
       const anim=motionNavAnimation,held=heldId!==null||nav.classList.contains('is-dragging');
@@ -4209,7 +4260,8 @@ void main(){
       }else{
         amount*=Math.exp(-dt/40);
       }
-      if(amount<.015&&!held){resetLens();if(anim)queue();return}
+      if(amount<.015&&!held){amount=0;lastTime=0;nav.classList.remove('lens11-on')}
+      const engaged=amount>0||held;
       const scale=Math.min(devicePixelRatio||1,3);
       const w=Math.round(r.width*scale),h=Math.round(r.height*scale);
       if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true}
@@ -4219,21 +4271,26 @@ void main(){
       gl.uniform2f(u.textureSize,tw,th);gl.uniform1f(u.pad,pad);
       gl.uniform2f(u.origin,x,l.top-r.top+l.height/2);
       gl.uniform1f(u.speed,l.width/2);gl.uniform1f(u.amount,amount);
+      const active=nav.querySelector('button.active')?.getBoundingClientRect();
+      gl.uniform2f(u.active,active?active.left-r.left+active.width/2:x,active?active.width/2:l.width/2);
+      gl.uniform2f(u.iconRegion,iconY,iconBottom);
+      gl.uniform1f(u.engaged,engaged?1:0);
       gl.drawArrays(gl.TRIANGLES,0,3);
       if(gl.isContextLost()){fail();return}
-      nav.classList.add('lens11-on');
+      nav.classList.add('lens11-ready');
+      nav.classList.toggle('lens11-on',engaged);
       if(anim||(!held&&amount>=.015)||(held&&amount<1))queue();
     }catch(e){fail()}
   }
   new MutationObserver(()=>queue()).observe(slider,{attributes:true,attributeFilter:['style']});
-  const watch=new MutationObserver(()=>queue(true));
+  const watch=new MutationObserver(changes=>queue(changes.some(c=>c.type==='childList')));
   tabs.forEach(tab=>watch.observe(tab,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
   nav.addEventListener('pointerdown',e=>{
     if(heldId!==null||(e.pointerType==='mouse'&&e.button!==0))return;
     const r=slider.getBoundingClientRect(),tab=e.target.closest('button[data-page]');
     if(tab?.classList.contains('active')||
        (e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)){
-      heldId=e.pointerId;queue(true);
+      heldId=e.pointerId;queue();
     }
   },{passive:true});
   function release(e){
@@ -4247,6 +4304,7 @@ void main(){
   nav.addEventListener('pointermove',e=>{if(e.pointerId===heldId)queue()},{passive:true});
   window.addEventListener('resize',()=>queue(true),{passive:true});
   document.addEventListener('visibilitychange',()=>{heldId=null;resetLens();if(!document.hidden)queue(true)});
+  reduced.addEventListener?.('change',()=>queue(true));
   document.fonts?.ready?.then(()=>queue(true));
   queue(true);
 })();
