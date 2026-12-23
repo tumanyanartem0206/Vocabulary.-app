@@ -2682,7 +2682,8 @@ html body #home .recent-key-bed .recent-entry {
 }
 /* Flat entries share the single raised key surface; no individual row seams. */
 html body #home .recent-key-bed .recent-entry + .recent-entry {border:0!important;}
-html body #home .recent-key-bed .recent-entry .recent-letter {
+html body #home .recent-key-bed .recent-entry .recent-letter,
+html body #dictionary #wordList .entry .letter {
   display:grid;place-items:center;flex:0 0 41px;width:41px;height:41px;
   background:none!important;border:0!important;border-radius:0!important;
   outline:0!important;box-shadow:none!important;
@@ -2924,6 +2925,55 @@ html body .nav.nav.nav{overflow:visible!important;}
 .nav.lens11-ready .nav-inner button .nav-caption{opacity:0!important;}
 html body .nav.lens11-ready .nav-inner button[data-page] .ni{transform:none!important;transition:none!important;}
 .nav.lens11-on .nav-inner .nav-slider{opacity:0!important;}
+
+/* 1.47 — Dictionary: physical keycaps and the home page's glowing initials. */
+html body #dictionary .section-head > div {min-width:0;}
+html body #dictionary button.dictionary-key {
+  position:relative;display:inline-flex!important;align-items:stretch;justify-content:center;
+  flex:0 0 auto;overflow:hidden!important;isolation:isolate;
+  border:var(--v-seam-width) solid var(--v-key-seam)!important;
+  border-radius:var(--v-radius-md)!important;
+  background:var(--v-key-seam)!important;box-shadow:none!important;
+  color:#252525!important;padding:0!important;transform:none!important;filter:none!important;
+  animation:none!important;
+  line-height:1.2;
+}
+html body #dictionary button.dictionary-key::before,
+html body #dictionary button.dictionary-key::after {content:none!important;display:none!important;}
+html body #dictionary button.dictionary-key > .dictionary-key-face {
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:100%;padding:12px 17px;
+  border-radius:calc(var(--v-radius-md) - var(--v-seam-width));
+  background:linear-gradient(180deg,#F5F5F5,#DEDEDE);
+  isolation:isolate;transform-origin:center;pointer-events:none;
+}
+html body #dictionary .dictionary-key-face::after {
+  content:"";position:absolute;inset:var(--v-key-offset);z-index:0;
+  border-radius:var(--v-radius-xs);
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+  pointer-events:none;
+}
+html body #dictionary .dictionary-key-label {
+  position:relative;z-index:1;font-size:13px;font-weight:750;color:#292929;
+  line-height:1.2;text-align:center;white-space:nowrap;
+}
+html body #dictionary button.dictionary-add-key {min-height:50px;max-width:45%;}
+html body #dictionary button.dictionary-add-key .dictionary-key-face {padding:10px 13px;}
+html body #dictionary button.dictionary-add-key .dictionary-key-label {
+  white-space:normal;max-width:110px;
+}
+html body #dictionary #categoryFilters {gap:8px;align-items:stretch;}
+html body #dictionary #categoryFilters button.dictionary-key {min-height:50px;min-width:56px;}
+html body #dictionary #categoryFilters button.dictionary-key > .dictionary-key-face {padding:13px 15px;}
+html body #dictionary #categoryFilters button.selected .dictionary-key-face::after {
+  box-shadow:inset 0 0 0 1px #FF6A2A,inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+}
+html body #dictionary #categoryFilters button.selected .dictionary-key-label {color:#B94715;}
+html body #dictionary button.dictionary-key:focus-visible {outline:2px solid #FF6A2A!important;outline-offset:2px;}
+html body #dictionary .search-icon {color:#FF6A2A!important;}
+html body #dictionary .search-icon .pixel-icon {width:18px!important;height:18px!important;opacity:1!important;}
+
 </style></head>
 <body>
 <div id="statusEdge" aria-hidden="true"></div>
@@ -2999,7 +3049,7 @@ html body .nav.lens11-ready .nav-inner button[data-page] .ni{transform:none!impo
 </section>
 <section id="dictionary" class="page">
  <div class="section-overline"><span>02 — БАЗА СЛОВ</span><span class="capsule-serial">DATA / WORDS</span></div>
- <div class="section-head"><div><div class="section-title">Словарь<span class="title-dot">.</span></div><div class="section-sub">Личная коллекция английских слов</div></div><button class="head-action" type="button" onclick="openForm('word')" aria-label="Добавить слово">＋</button></div>
+ <div class="section-head"><div><div class="section-title">Словарь<span class="title-dot">.</span></div><div class="section-sub">Личная коллекция английских слов</div></div><button class="dictionary-add-key dictionary-key" type="button" onclick="openForm('word')"><span class="dictionary-key-face"><span class="dictionary-key-label">Добавить слово</span></span></button></div>
  <div class="search"><span class="search-icon">⌕</span><input id="wordSearch" placeholder="Поиск слова или перевода..." oninput="renderDictionary()" autocomplete="off"><span class="search-key">FIND</span></div>
  <div class="filters" id="categoryFilters"></div>
  <div id="categorySuggestions"></div>
@@ -3031,7 +3081,7 @@ html body .nav.lens11-ready .nav-inner button[data-page] .ni{transform:none!impo
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.46</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.47</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3046,6 +3096,7 @@ const PIXEL_PATTERNS={
   gear:['0011100','0110110','1100011','1011101','1011101','1100011','0110110','0011100'],
   plus:['0001000','0001000','0001000','1111111','0001000','0001000','0001000'],
   search:['0011100','0100010','1000001','1001001','1000101','0100011','0011101'],
+  dictionarySearch:['001110000','010001000','100000100','100000100','100000100','010001100','001110110','000000011','000000011'],
   arrowRight:['0010000','0001100','1111111','0001100','0010000'],
   arrowLeft:['0000100','0011000','1111111','0011000','0000100'],
   arrowDown:['0001000','0001000','0011100','1111111','0011100','0001000','0001000'],
@@ -3068,7 +3119,7 @@ function setPixel(el,name){if(el)el.innerHTML=pixelIcon(name)}
 function enhanceStaticPixelIcons(){
   setPixel(document.querySelector('.device-settings-symbol'),'gear');
   document.querySelectorAll('.quick-plus,.head-action,.fab').forEach(el=>setPixel(el,'plus'));
-  document.querySelectorAll('.search-icon').forEach(el=>setPixel(el,'search'));
+  document.querySelectorAll('.search-icon').forEach(el=>{if(el.closest('#dictionary'))el.innerHTML=pixelIcon('dictionarySearch','pixel-glow');else setPixel(el,'search')});
   setPixel(document.querySelector('.callout-decal'),'arrowDiag');
   setPixel(document.querySelector('.control-round'),'arrowRight');
   document.querySelectorAll('.mode .mi').forEach((el,i)=>setPixel(el,['cards','quiz','keyboard'][i]||'sparkle'));
@@ -3085,7 +3136,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.46';
+const APP_VERSION='1.47';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3507,7 +3558,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(preserveConsoleHeight
 function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=ledProgressWidth(pct)+'%';$('heroProgress').parentElement.setAttribute('aria-valuenow',String(pct));$('heroGauge')?.style.setProperty('--pct',pct+'%');preserveConsoleHeight();$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
 function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="recent-letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
 function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
-function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];$('categoryFilters').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'selected':''}" onclick="activeCat='${esc(c)}';renderDictionary()">${esc(c)}</button>`).join('');let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
+function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];const categoryScroll=$('categoryFilters').scrollLeft;$('categoryFilters').innerHTML=cats.map(c=>`<button type="button" class="chip dictionary-key ${activeCat===c?'selected':''}" aria-pressed="${activeCat===c}" onclick="activeCat='${esc(c)}';renderDictionary()"><span class="dictionary-key-face"><span class="dictionary-key-label">${esc(c)}</span></span></button>`).join('');$('categoryFilters').scrollLeft=categoryScroll;let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
 const CATEGORY_SUGGESTIONS={
 'Семья и родственники':[['niece','племянница'],['cousin','двоюродный брат / сестра'],['aunt','тётя'],['uncle','дядя'],['grandson','внук'],['granddaughter','внучка'],['relatives','родственники'],['siblings','братья и сёстры']],
 'Дом и интерьер':[['hallway','прихожая / коридор'],['attic','чердак'],['basement','подвал'],['shelf','полка'],['drawer','выдвижной ящик'],['ceiling','потолок'],['curtains','шторы'],['wardrobe','шкаф']],
@@ -3935,7 +3986,7 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
     return [1-2*inset/w,1-2*inset/h];
   }
   function frameScale(x,y){return {scale:`${x.toFixed(6)} ${y.toFixed(6)}`,translate:'0px 0px'}}
-  function visualKey(el){if(el?.matches?.('.practice-callout'))return el.querySelector('.callout-key-face');if(el?.matches?.('#home .quick button'))return el.querySelector('.quick-key-visual');return el}
+  function visualKey(el){if(el?.matches?.('.practice-callout'))return el.querySelector('.callout-key-face');if(el?.matches?.('#home .quick button'))return el.querySelector('.quick-key-visual');if(el?.matches?.('#dictionary .dictionary-key'))return el.querySelector('.dictionary-key-face');return el}
   function press(el){
     el=visualKey(el);
     if(motionReduce()||!el.animate)return;
