@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" class="launch-active">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -2821,20 +2821,35 @@ html body #home .led-console .led-progress > .led-progress-fill {
   box-shadow:none!important;
   transition:width 850ms cubic-bezier(.22,1,.36,1)!important;
 }
-/* 1.44 — continuous linear color travel along the filled indicator.
-   Two identical periods share matching end colors: a full period can move
-   through the clipped fill without a jump or reversal at the loop boundary. */
+/* 1.45 — a broad, periodic diffusion of the original LED colors.
+   The 96-sample smooth field spans twice the visible indicator length.
+   A full-period translation is continuous at the loop boundary. */
 html body #home .led-console .led-progress-fill::before {
-  content:"";position:absolute;top:0;left:0;width:200%;height:100%;pointer-events:none;
+  content:"";position:absolute;top:0;left:0;width:300%;height:100%;pointer-events:none;
   background:repeating-linear-gradient(90deg,
-    #949494 0%, #B7B7B7 6%, #F1F1F1 13%, #FAFAFA 19%,
-    #FFCEB5 25%, #FF945E 32%, #FF6A2A 38%, #EBC8B7 44%, #949494 50%);
+    #9D9794 0.00000000%, #9D9896 0.69444444%, #9E9997 1.38888889%, #9E9B99 2.08333333%, #9F9C9B 2.77777778%, #A19E9D 3.47222222%,
+    #A2A0A0 4.16666667%, #A5A3A2 4.86111111%, #A7A6A5 5.55555556%, #AAA9A8 6.25000000%, #ADACAC 6.94444444%, #B1B0B0 7.63888889%,
+    #B5B4B4 8.33333333%, #B9B9B8 9.02777778%, #BEBDBD 9.72222222%, #C2C2C2 10.41666667%, #C7C7C7 11.11111111%, #CCCCCB 11.80555556%,
+    #D1D0D0 12.50000000%, #D5D5D5 13.19444444%, #DAD9D9 13.88888889%, #DEDDDD 14.58333333%, #E2E1E0 15.27777778%, #E5E4E3 15.97222222%,
+    #E8E7E6 16.66666667%, #EBE9E8 17.36111111%, #EDEBEA 18.05555556%, #EFEDEC 18.75000000%, #F1EEED 19.44444444%, #F2EFED 20.13888889%,
+    #F4EFED 20.83333333%, #F5F0ED 21.52777778%, #F6EFED 22.22222222%, #F7EFEB 22.91666667%, #F7EEEA 23.61111111%, #F8EDE8 24.30555556%,
+    #F8EBE5 25.00000000%, #F9E9E2 25.69444444%, #F9E6DE 26.38888889%, #FAE3DA 27.08333333%, #FAE0D4 27.77777778%, #FADBCE 28.47222222%,
+    #FBD7C7 29.16666667%, #FBD2C0 29.86111111%, #FBCCB8 30.55555556%, #FBC6AF 31.25000000%, #FCBFA6 31.94444444%, #FCB99C 32.63888889%,
+    #FCB292 33.33333333%, #FCAB88 34.02777778%, #FDA47E 34.72222222%, #FD9E75 35.41666667%, #FD986C 36.11111111%, #FD9264 36.80555556%,
+    #FD8D5D 37.50000000%, #FD8856 38.19444444%, #FD8450 38.88888889%, #FD804B 39.58333333%, #FD7D46 40.27777778%, #FD7A42 40.97222222%,
+    #FC783F 41.66666667%, #FC763C 42.36111111%, #FC743A 43.05555556%, #FB7339 43.75000000%, #FA7238 44.44444444%, #F97137 45.13888889%,
+    #F87137 45.83333333%, #F77137 46.52777778%, #F57138 47.22222222%, #F37139 47.91666667%, #F1713A 48.61111111%, #EF723C 49.30555556%,
+    #EC733F 50.00000000%, #E97441 50.69444444%, #E57545 51.38888889%, #E17648 52.08333333%, #DD784C 52.77777778%, #D87A51 53.47222222%,
+    #D47B55 54.16666667%, #CF7D5A 54.86111111%, #CA7F5F 55.55555556%, #C58164 56.25000000%, #C08369 56.94444444%, #BB856E 57.63888889%,
+    #B68773 58.33333333%, #B28977 59.02777778%, #AE8A7B 59.72222222%, #AB8C7F 60.41666667%, #A88D82 61.11111111%, #A58F85 61.80555556%,
+    #A39088 62.50000000%, #A1918A 63.19444444%, #A0928C 63.88888889%, #9F938E 64.58333333%, #9E9490 65.27777778%, #9D9592 65.97222222%,
+    #9D9794 66.66666667%);
   will-change:transform;
-  animation:vLedGradientTravel 4.8s linear infinite;
+  animation:vLedGradientTravel 5.6s linear infinite;
 }
 html body #home .led-console .led-progress-fill::after {content:none!important;}
 @keyframes vLedGradientTravel {
-  from {transform:translate3d(-50%,0,0);}
+  from {transform:translate3d(-66.66666667%,0,0);}
   to {transform:translate3d(0,0,0);}
 }
 html body #home:not(.active) .led-progress-fill::before {animation-play-state:paused;}
@@ -2899,7 +2914,6 @@ html.launch-active, html.launch-active body, html.launch-active body::before {
   background:#000!important;background-image:none!important;
 }
 html.launch-active #statusEdge{visibility:hidden!important;}
-html.launch-active #launchSplash{opacity:1;visibility:visible;transition:none;}
 /* No. 11, optical lens. The original slider is also the fallback. */
 .nav .lens11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;visibility:hidden;border-radius:inherit}
 .nav.lens11-on .lens11{visibility:visible}
@@ -2916,7 +2930,7 @@ html.launch-active #launchSplash{opacity:1;visibility:visible;transition:none;}
 <script>
 (function installLaunchSplash(){
  const splash=document.getElementById('launchSplash');
- const variants=[3,4,5]; let last=null,timer=null,hiddenAt=0,epoch=0,ready=false,starting=false;
+ const variants=[3,4,5]; let last=null,timer=null,epoch=0,ready=false,starting=false;
  const theme=document.querySelector('meta[name="theme-color"]');
  function launchChrome(active){
    document.documentElement.classList.toggle('launch-active',active);
@@ -2940,14 +2954,13 @@ html.launch-active #launchSplash{opacity:1;visibility:visible;transition:none;}
    }));
  }
  function stop(){++epoch;starting=false;clearTimeout(timer);splash.className='';launchChrome(false)}
- function begin(){ready=true;if(!document.hidden)play();else{hiddenAt=Date.now();stop()}}
+ function begin(){ready=true;if(!document.hidden)play();else stop()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
- document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){hiddenAt=Date.now();stop();launchChrome(true)}
-   else if(hiddenAt){const elapsed=Date.now()-hiddenAt;hiddenAt=0;if(elapsed>=1000)play();else launchChrome(false)}
- });
- window.addEventListener('pageshow',e=>{if(e.persisted)play()});
- window.addEventListener('pagehide',()=>{hiddenAt=Date.now();stop();launchChrome(true)});
+ // Returning from iOS multitasking is a resume, not a document launch.
+ // Do not display a black overlay underneath the system's cached light bar.
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('pageshow',e=>{if(e.persisted)stop()});
 })();
 </script>
 
@@ -3012,7 +3025,7 @@ html.launch-active #launchSplash{opacity:1;visibility:visible;transition:none;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.44</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.45</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3066,7 +3079,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.44';
+const APP_VERSION='1.45';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();

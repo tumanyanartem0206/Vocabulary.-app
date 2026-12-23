@@ -1,1 +1,1 @@
-{"version":"1.44","build":"2026-12-23","notes":"Status area on resume"}
+{"version":"1.45","build":"2026-12-23","notes":"Soft continuous LED color flow; cold-start splash only to avoid iOS resume stripe"}
