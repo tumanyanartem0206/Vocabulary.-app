@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" class="launch-active">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -2821,42 +2821,25 @@ html body #home .led-console .led-progress > .led-progress-fill {
   box-shadow:none!important;
   transition:width 850ms cubic-bezier(.22,1,.36,1)!important;
 }
-/* Soft animated LED color fields. Only compositor transforms animate;
-   the actual progress width remains independent. */
+/* 1.44 — continuous linear color travel along the filled indicator.
+   Two identical periods share matching end colors: a full period can move
+   through the clipped fill without a jump or reversal at the loop boundary. */
 html body #home .led-console .led-progress-fill::before {
-  content:"";position:absolute;inset:-28%;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 30% 42%,rgba(255,106,42,.86) 0%,rgba(255,148,94,.66) 18%,rgba(255,206,181,.28) 43%,transparent 73%),
-    radial-gradient(ellipse at 72% 68%,#FAFAFA 0%,rgba(248,248,248,.88) 22%,rgba(245,245,245,.25) 50%,transparent 76%),
-    radial-gradient(ellipse at 70% 22%,rgba(148,148,148,.84) 0%,rgba(178,178,178,.55) 25%,transparent 72%),
-    linear-gradient(120deg,#B7B7B7,#F1F1F1 55%,#EBC8B7);
+  content:"";position:absolute;top:0;left:0;width:200%;height:100%;pointer-events:none;
+  background:repeating-linear-gradient(90deg,
+    #949494 0%, #B7B7B7 6%, #F1F1F1 13%, #FAFAFA 19%,
+    #FFCEB5 25%, #FF945E 32%, #FF6A2A 38%, #EBC8B7 44%, #949494 50%);
   will-change:transform;
-  animation:vLedGradientFlow 6.4s ease-in-out infinite;
+  animation:vLedGradientTravel 4.8s linear infinite;
 }
-html body #home .led-console .led-progress-fill::after {
-  content:"";position:absolute;inset:-32%;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 66% 38%,rgba(255,106,42,.70) 0%,rgba(255,171,126,.36) 26%,transparent 70%),
-    radial-gradient(ellipse at 25% 72%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.50) 24%,transparent 70%);
-  will-change:transform;
-  animation:vLedGradientDrift 4.8s ease-in-out infinite;
+html body #home .led-console .led-progress-fill::after {content:none!important;}
+@keyframes vLedGradientTravel {
+  from {transform:translate3d(-50%,0,0);}
+  to {transform:translate3d(0,0,0);}
 }
-@keyframes vLedGradientFlow {
-  0%,100% {transform:translate3d(-12%,-8%,0) scale(1.05);}
-  25% {transform:translate3d(13%,-10%,0) scale(1.14) rotate(7deg);}
-  50% {transform:translate3d(11%,12%,0) scale(1.06);}
-  75% {transform:translate3d(-12%,10%,0) scale(1.16) rotate(-7deg);}
-}
-@keyframes vLedGradientDrift {
-  0%,100% {transform:translate3d(12%,9%,0) scale(1.03);}
-  33% {transform:translate3d(-13%,7%,0) scale(1.15);}
-  66% {transform:translate3d(2%,-13%,0) scale(1.08);}
-}
-html body #home:not(.active) .led-progress-fill::before,
-html body #home:not(.active) .led-progress-fill::after {animation-play-state:paused;}
+html body #home:not(.active) .led-progress-fill::before {animation-play-state:paused;}
 @media (prefers-reduced-motion:reduce) {
-  html body #home .led-console .led-progress-fill::before,
-  html body #home .led-console .led-progress-fill::after {animation:none!important;transform:none;}
+  html body #home .led-console .led-progress-fill::before {animation:none!important;transform:none;}
   html body #home .led-console .led-progress > .led-progress-fill {transition:none!important;}
 }
 
@@ -2916,6 +2899,7 @@ html.launch-active, html.launch-active body, html.launch-active body::before {
   background:#000!important;background-image:none!important;
 }
 html.launch-active #statusEdge{visibility:hidden!important;}
+html.launch-active #launchSplash{opacity:1;visibility:visible;transition:none;}
 /* No. 11, optical lens. The original slider is also the fallback. */
 .nav .lens11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;visibility:hidden;border-radius:inherit}
 .nav.lens11-on .lens11{visibility:visible}
@@ -2959,10 +2943,11 @@ html.launch-active #statusEdge{visibility:hidden!important;}
  function begin(){ready=true;if(!document.hidden)play();else{hiddenAt=Date.now();stop()}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){hiddenAt=Date.now();stop()}
-   else if(hiddenAt){const elapsed=Date.now()-hiddenAt;hiddenAt=0;if(elapsed>=1000)play()}
+   if(document.hidden){hiddenAt=Date.now();stop();launchChrome(true)}
+   else if(hiddenAt){const elapsed=Date.now()-hiddenAt;hiddenAt=0;if(elapsed>=1000)play();else launchChrome(false)}
  });
  window.addEventListener('pageshow',e=>{if(e.persisted)play()});
+ window.addEventListener('pagehide',()=>{hiddenAt=Date.now();stop();launchChrome(true)});
 })();
 </script>
 
@@ -3027,7 +3012,7 @@ html.launch-active #statusEdge{visibility:hidden!important;}
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.42</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.44</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3081,7 +3066,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.42';
+const APP_VERSION='1.44';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
