@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="launch-active">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#E9E9E9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulary"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192-v128.png"><title>Vocabulary</title>
 <style>
 :root {
   color-scheme: light;
@@ -2680,7 +2680,15 @@ html body #home .recent-key-bed .recent-entry {
   border:0!important;background:transparent!important;box-shadow:none!important;
   padding:10px 4px;margin:0;cursor:inherit;
 }
-html body #home .recent-key-bed .recent-entry + .recent-entry {border-top:1px solid #D4D4D4!important;}
+/* Flat entries share the single raised key surface; no individual row seams. */
+html body #home .recent-key-bed .recent-entry + .recent-entry {border:0!important;}
+html body #home .recent-key-bed .recent-entry .recent-letter {
+  display:grid;place-items:center;flex:0 0 41px;width:41px;height:41px;
+  background:none!important;border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;
+  color:#FF6A2A!important;font:800 17px ui-monospace,Consolas,monospace;
+  text-shadow:0 0 4px rgba(255,106,42,.8),0 0 8px rgba(255,106,42,.32);
+}
 html body #home .recent-key-bed .empty {display:block;}
 html body #home .quick button {background:transparent!important;padding:0!important;}
 html body #home .quick button::before,html body #home .quick button::after{content:none!important;display:none!important;}
@@ -2902,6 +2910,12 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
     mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 8px),transparent 100%);
   }
 }
+/* Start on a single black canvas, including the native status-bar tint.
+   Restore the ordinary neutral canvas when the existing splash starts fading. */
+html.launch-active, html.launch-active body, html.launch-active body::before {
+  background:#000!important;background-image:none!important;
+}
+html.launch-active #statusEdge{visibility:hidden!important;}
 /* No. 11, optical lens. The original slider is also the fallback. */
 .nav .lens11{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;visibility:hidden;border-radius:inherit}
 .nav.lens11-on .lens11{visibility:visible}
@@ -2919,11 +2933,17 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
 (function installLaunchSplash(){
  const splash=document.getElementById('launchSplash');
  const variants=[3,4,5]; let last=null,timer=null,hiddenAt=0,epoch=0,ready=false,starting=false;
+ const theme=document.querySelector('meta[name="theme-color"]');
+ function launchChrome(active){
+   document.documentElement.classList.toggle('launch-active',active);
+   const shaded=[document.getElementById('modal'),document.getElementById('detailModal')].some(s=>s?.classList.contains('show')&&!s.classList.contains('closing'));
+   theme.content=active?'#000000':shaded?'#6B6B6B':'#E9E9E9';
+ }
  try{last=Number(localStorage.getItem('vocabulary-last-launch-animation'))||null}catch(e){}
  function play(){
    if(!ready||document.hidden||starting||splash.classList.contains('playing'))return;
    clearTimeout(timer);
-   const id=++epoch;starting=true;splash.className='booting';
+   const id=++epoch;starting=true;launchChrome(true);splash.className='booting';
    // Stable black frame first; the logo's animations start together after layout/paint.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
      if(id!==epoch||document.hidden)return;
@@ -2931,11 +2951,11 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
      const choices=variants.filter(v=>v!==last);
      const next=choices[Math.floor(Math.random()*choices.length)];last=next;
      splash.className='playing variant-'+next;
-     timer=setTimeout(()=>{if(id===epoch)splash.classList.remove('playing')},matchMedia('(prefers-reduced-motion: reduce)').matches?320:2200);
+     timer=setTimeout(()=>{if(id===epoch){splash.classList.remove('playing');launchChrome(false)}},matchMedia('(prefers-reduced-motion: reduce)').matches?320:2200);
      try{localStorage.setItem('vocabulary-last-launch-animation',String(next))}catch(e){}
    }));
  }
- function stop(){++epoch;starting=false;clearTimeout(timer);splash.className=''}
+ function stop(){++epoch;starting=false;clearTimeout(timer);splash.className='';launchChrome(false)}
  function begin(){ready=true;if(!document.hidden)play();else{hiddenAt=Date.now();stop()}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
  document.addEventListener('visibilitychange',()=>{
@@ -3007,7 +3027,7 @@ html:has(#modal.show:not(.closing)),html:has(#detailModal.show) {background:#6B6
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.41</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.42</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3061,7 +3081,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.41';
+const APP_VERSION='1.42';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3469,7 +3489,7 @@ function preserveConsoleHeight(){
 }
 window.addEventListener('resize',()=>requestAnimationFrame(preserveConsoleHeight),{passive:true});
 function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=ledProgressWidth(pct)+'%';$('heroProgress').parentElement.setAttribute('aria-valuenow',String(pct));$('heroGauge')?.style.setProperty('--pct',pct+'%');preserveConsoleHeight();$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
-function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
+function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="recent-letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
 function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
 function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];$('categoryFilters').innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'selected':''}" onclick="activeCat='${esc(c)}';renderDictionary()">${esc(c)}</button>`).join('');let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
 const CATEGORY_SUGGESTIONS={
@@ -4037,11 +4057,12 @@ function renderDictionaryInit(){renderDictionary()}renderAll();enhanceStaticPixe
   const sheets=[document.getElementById('modal'),document.getElementById('detailModal')];
   function sync(){
     const shaded=sheets.some(s=>s.classList.contains('show')&&!s.classList.contains('closing'));
-    const color=shaded?'#6B6B6B':'#E9E9E9';
+    const color=document.documentElement.classList.contains('launch-active')?'#000000':shaded?'#6B6B6B':'#E9E9E9';
     if(theme.content!==color)theme.content=color;
   }
   const observer=new MutationObserver(sync);
   sheets.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   sync();
 })();
 (function installBarLens(){
