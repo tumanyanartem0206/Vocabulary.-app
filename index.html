@@ -2924,8 +2924,8 @@ html body .nav.nav.nav{overflow:visible!important;}
 .nav.lens11-ready .nav-inner button .ni,
 .nav.lens11-ready .nav-inner button .nav-caption{opacity:0!important;}
 html body .nav.lens11-ready .nav-inner button[data-page] .ni{transform:none!important;transition:none!important;}
-.nav .liquidglass-overlay{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);pointer-events:none;z-index:5;opacity:0;border-radius:0;visibility:hidden;}
-
+.nav.lens11-ready .nav-inner .nav-slider{opacity:0!important;}
+.nav .lens11{inset:-22px;width:calc(100% + 44px);height:calc(100% + 44px);}
 /* 1.48 — Dictionary: physical keycaps and the home page's glowing initials. */
 html body #dictionary .section-head > div {min-width:0;}
 html body #dictionary button.dictionary-key {
@@ -3081,12 +3081,12 @@ html body #dictionary .search-icon .pixel-icon {width:18px!important;height:18px
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.48</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.49</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
 <button class="fab" id="fab" onclick="openForm('word')">＋</button>
-<nav class="nav" aria-label="Разделы Vocabulary"><canvas class="lens11" aria-hidden="true"></canvas><canvas class="liquidglass-overlay" aria-hidden="true"></canvas><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
+<nav class="nav" aria-label="Разделы Vocabulary"><canvas class="lens11" aria-hidden="true"></canvas><div class="nav-inner"><span class="nav-slider" aria-hidden="true"></span><button class="active" data-page="home" onclick="showPage('home')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span class="nav-caption">Главная</span></button><button data-page="dictionary" onclick="showPage('dictionary')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></span><span class="nav-caption">Словарь</span></button><button data-page="phrases" onclick="showPage('phrases')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="nav-caption">Фразы</span></button><button data-page="practice" onclick="showPage('practice')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM11 7h2M11 11h2M11 15h2"/></svg></span><span class="nav-caption">Учить</span></button><button data-page="settings" onclick="showPage('settings')"><span class="ni"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg></span><span class="nav-caption">Ещё</span></button></div></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheet-top"><h2 id="formTitle">Новое слово</h2><button class="close" onclick="closeModal()">×</button></div><form id="entryForm" onsubmit="saveEntry(event)"><input type="hidden" id="entryType"><input type="hidden" id="entryId"><div class="field"><label id="termLabel">АНГЛИЙСКОЕ СЛОВО</label><input id="term" required placeholder="Например, nephew" autocomplete="off"></div><div class="field"><label>ПЕРЕВОД</label><input id="translation" required placeholder="Например, племянник"></div><div class="row2"><div class="field"><label>ТРАНСКРИПЦИЯ</label><input id="transcription" placeholder="/ˈnef.juː/"></div><div class="field"><label>КАТЕГОРИЯ</label><select id="category"></select></div></div><div class="transcription-note" id="transcriptionStatus">Транскрипция подставится автоматически после ввода слова.</div><div class="field"><label>ПРИМЕР ИСПОЛЬЗОВАНИЯ</label><textarea id="example" placeholder="My nephew is five years old."></textarea></div><div class="form-actions"><button type="button" class="outline" onclick="closeModal()">Отмена</button><button type="submit" class="primary">Сохранить</button></div><div style="margin-top:12px"><button type="button" class="secondary full" onclick="checkWord()">Проверить английское слово ↗</button><div class="sub" id="checkResult" style="margin:8px 3px 0"></div></div></form></div></div>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="sheet"><div class="sheet-top"><h2>Карточка слова</h2><button class="close" onclick="closeDetail()">×</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -3136,7 +3136,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.48';
+const APP_VERSION='1.49';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3308,11 +3308,15 @@ function motionCurrentX(el){
   if(!tr||tr==='none')return 0;
   try {return new DOMMatrixReadOnly(tr).m41||0}catch(e){return 0}
 }
-let motionNavAnimation=null,motionNavInitialized=false;
+let motionNavAnimation=null,motionNavInitialized=false,navGlass=null;
 function updateNavSlider(immediate=false){
   const inner=document.querySelector('.nav-inner'),active=inner?.querySelector('button.active'),slider=inner?.querySelector('.nav-slider');
   if(!inner||!active||!slider||document.querySelector('.nav.is-dragging'))return;
   const target=active.offsetLeft,w=active.offsetWidth;
+  if(navGlass && !motionReduce()){
+    navGlass.to(target,w,immediate||!motionNavInitialized);
+    motionNavInitialized=true;return;
+  }
   const from=motionNavInitialized?motionCurrentX(slider):target;
   motionNavInitialized=true;
   motionNavAnimation?.cancel();motionNavAnimation=null;
@@ -3392,6 +3396,7 @@ function showPage(p){
       if(Math.abs(dx)<5)return;
       dragging=true;nav.classList.add('is-dragging');
       // Preserve the currently rendered slider position, including an in-flight transition.
+      navGlass?.grab();
       const currentX=motionCurrentX(slider);
       motionNavAnimation?.cancel();motionNavAnimation=null;
       slider.style.transform=`translate3d(${currentX}px,0,0)`;
@@ -3399,7 +3404,7 @@ function showPage(p){
     if(event.cancelable)event.preventDefault();
     const rect=inner.getBoundingClientRect(),width=slider.offsetWidth||candidate.start.offsetWidth;
     const x=clamp(event.clientX-rect.left-candidate.grabOffset,0,inner.clientWidth-width);
-    slider.style.transform=`translate3d(${x}px,0,0)`;
+    if(navGlass&&!motionReduce())navGlass.drag(x);else slider.style.transform=`translate3d(${x}px,0,0)`;
     preview=closestTab(x+width/2);
     tabs.forEach(b=>b.classList.toggle('drag-preview',b===preview));
   }
@@ -4351,659 +4356,16 @@ function write(px, o, r, g, b, a) {
   px[o + 3] = a;
 }
 
-const mapCache = new Map();
-
-function mapKeyOf(p, scale) {
-  return MAP_KEYS.map((k) => p[k]).join('|') + '|' + scale;
-}
-
-// Returns { key, url, decoded, ready }. The PNG is decoded through an <img> before the filter uses
-// it: feImage loads data URLs asynchronously, and WebKit caches whatever the filter produced while
-// the image was still missing (an empty result) until the filter id changes.
-function lensMap(p, scale, key) {
-  let entry = mapCache.get(key);
-  if (entry) {
-    mapCache.delete(key); // refresh LRU position
-  } else {
-    const url = renderLensMap(p, scale).canvas.toDataURL('image/png');
-    entry = { key, url, decoded: false, ready: null };
-    const img = new Image();
-    img.src = url;
-    entry.ready = img
-      .decode()
-      .catch(() => {})
-      .then(() => {
-        entry.decoded = true;
-      });
-    if (mapCache.size >= MAP_CACHE_SIZE) mapCache.delete(mapCache.keys().next().value);
-  }
-  mapCache.set(key, entry);
-  return entry;
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* SVG filter                                                                                         */
-/* ------------------------------------------------------------------------------------------------ */
-
-let svgRoot = null;
-
-function defsNode() {
-  if (svgRoot?.isConnected) return svgRoot.firstChild;
-  svgRoot = document.createElementNS(NS, 'svg');
-  svgRoot.setAttribute('aria-hidden', 'true');
-  svgRoot.setAttribute('width', '0');
-  svgRoot.setAttribute('height', '0');
-  // Not display:none — filters inside a display:none <svg> stop resolving in some engines.
-  svgRoot.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
-  svgRoot.appendChild(document.createElementNS(NS, 'defs'));
-  document.body.appendChild(svgRoot);
-  return svgRoot.firstChild;
-}
-
-function node(name, attrs) {
-  const n = document.createElementNS(NS, name);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
-}
-
-const CHANNELS = [
-  '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0',
-  '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0',
-  '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0',
-];
-
-// Filter graph (all coordinates are fractions of the element box — see bendScale):
-//   map        = lens PNG over neutral grey (128 = no bend), only inside the lens rect
-//   bend       = map with R/G squeezed towards 128 where the engine scales x and y differently
-//   refracted  = feDisplacementMap(source, bend)           (x3 with per-channel scale when chroma > 0)
-//   lit        = refracted + white * (2 * map.b - 1)        (rim highlight from the blue channel)
-//   result     = (lit IN lensShape) OVER (source OUT lensShape)
-function buildGraph(filter, p) {
-  filter.replaceChildren();
-  const lensRect = [];
-  const add = (name, attrs, inLens) => {
-    const n = node(name, attrs);
-    filter.appendChild(n);
-    if (inLens) lensRect.push(n);
-    return n;
-  };
-
-  add('feFlood', { 'flood-color': 'rgb(128,128,128)', 'flood-opacity': '1', result: 'neutral' }, true);
-  const image = add('feImage', { preserveAspectRatio: 'none', result: 'lensShape' }, true);
-  add('feComposite', { in: 'lensShape', in2: 'neutral', operator: 'over', result: 'map' }, true);
-  const aspect = engine === 'webkit' ? add('feColorMatrix', { in: 'map', type: 'matrix', result: 'bend' }, true) : null;
-  const bendMap = aspect ? 'bend' : 'map';
-
-  let source = 'SourceGraphic';
-  let blur = null;
-  if (p.blur > 0) {
-    blur = add('feGaussianBlur', { in: 'SourceGraphic', result: 'frosted' });
-    source = 'frosted';
-  }
-
-  const displace = [];
-  if (p.chroma > 0) {
-    CHANNELS.forEach((values, i) => {
-      displace.push(add('feDisplacementMap', { in: source, in2: bendMap, xChannelSelector: 'R', yChannelSelector: 'G' }, true));
-      add('feColorMatrix', { type: 'matrix', values, result: `ch${i}` }, true);
-    });
-    // Premultiplied sum: exact for opaque content, which is why the glass surface needs a background.
-    add('feComposite', { in: 'ch0', in2: 'ch1', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' }, true);
-    add('feComposite', { in: 'rg', in2: 'ch2', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'refracted' }, true);
-  } else {
-    displace.push(
-      add('feDisplacementMap', { in: source, in2: bendMap, xChannelSelector: 'R', yChannelSelector: 'G', result: 'refracted' }, true),
-    );
-  }
-
-  let lit = 'refracted';
-  if (p.specular > 0) {
-    add('feColorMatrix', { in: 'map', type: 'matrix', values: `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 2 0 ${-(2 * NEUTRAL) / 255}`, result: 'rim' }, true);
-    add('feComposite', { in: 'rim', in2: 'refracted', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'lit' }, true);
-    lit = 'lit';
-  }
-
-  add('feComposite', { in: lit, in2: 'lensShape', operator: 'in', result: 'lens' }, true);
-  add('feComposite', { in: 'SourceGraphic', in2: 'lensShape', operator: 'out', result: 'outside' });
-  add('feComposite', { in: 'lens', in2: 'outside', operator: 'over' });
-  return { image, aspect, blur, displace, lensRect };
-}
-
-// With primitiveUnits="objectBoundingBox" (the only units WebKit renders — userSpaceOnUse turns the
-// whole element blank), feDisplacementMap's `scale` is a fraction of the box, and each engine turns
-// it into pixels differently (measured):
-//   Blink:  x and y both use width
-//   WebKit: x uses width, y uses height
-//   Gecko:  x and y both use sqrt((w^2 + h^2) / 2)
-// Returns the `scale` that bends `px` pixels on both axes, plus per-axis factors (<= 1) that squeeze
-// the map's R/G channels where the engine would otherwise over-bend one axis.
-function bendScale(px, w, h) {
-  if (engine === 'webkit') {
-    const m = Math.min(w, h);
-    return { scale: (2 * px) / m, kx: m / w, ky: m / h };
-  }
-  if (engine === 'gecko') return { scale: (2 * px) / Math.sqrt((w * w + h * h) / 2), kx: 1, ky: 1 };
-  return { scale: (2 * px) / w, kx: 1, ky: 1 };
-}
-
-function setRect(n, x, y, w, h) {
-  n.setAttribute('x', x);
-  n.setAttribute('y', y);
-  n.setAttribute('width', w);
-  n.setAttribute('height', h);
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* Controller                                                                                         */
-/* ------------------------------------------------------------------------------------------------ */
-
-let uid = 0;
-
-/**
- * Put a glass lens on `target`.
- *
- * mode 'content' (default): bends target's own pixels. Works everywhere. Put the thing to refract
- *   INSIDE target (or a decorative copy of it — see references/patterns.md).
- * mode 'backdrop': bends what is behind target via `backdrop-filter: url()`. Chromium only; other
- *   engines get `fallback` (a plain CSS backdrop-filter) instead.
- *
- * Options: everything in DEFAULTS, plus
- *   fit: true       lens follows target's own size (x = y = 0, width/height = border box)
- *   clip: true      clip target to the lens shape (overlay-copy pattern)
- *   fallback: str   backdrop-filter used by mode 'backdrop' outside Chromium
- *   sync: true      apply updates immediately instead of on the next animation frame
- *   hidden: true    no lens at all (filter removed; with clip, the element is clipped away).
- *                   Toggle with update({ hidden }) — e.g. a magnifier when the pointer leaves
- *
- * Lens coordinates are CSS px relative to target's border box; they are converted to fractions of
- * that box internally, and the filter output is clipped to it.
- */
-function createGlass(target, options = {}) {
-  const base = `lg${++uid}`;
-  const mode = options.mode ?? 'content';
-  const fallback = options.fallback ?? 'blur(12px) saturate(1.6)';
-  const p = { ...DEFAULTS, ...pick(options) };
-  const flags = { fit: !!options.fit, clip: !!options.clip, sync: !!options.sync, hidden: !!options.hidden };
-  const useBackdropURL = mode === 'backdrop' && engine === 'blink';
-  const active = mode !== 'backdrop' || useBackdropURL;
-
-  if (!active) {
-    target.style.backdropFilter = fallback;
-    target.style.webkitBackdropFilter = fallback;
-  }
-
-  const filter = node('filter', {
-    filterUnits: 'objectBoundingBox',
-    x: 0,
-    y: 0,
-    width: 1,
-    height: 1,
-    primitiveUnits: 'objectBoundingBox',
-    // sRGB keeps 128 meaning "no bend"; the default linearRGB would shift every pixel.
-    'color-interpolation-filters': 'sRGB',
-  });
-  if (active) defsNode().appendChild(filter);
-
-  let graph = null;
-  let structure = '';
-  let wanted = ''; // key of the newest map requested
-  let requested = 0; // request counter, so a slow decode never replaces a newer map
-  let shown = { key: '', seq: -1 }; // map currently referenced by feImage
-  let version = 0;
-  let frame = 0;
-  let settleTimers = [];
-  let destroyed = false;
-  let box = { width: target.offsetWidth, height: target.offsetHeight };
-
-  // Filter coordinates are fractions of the element box, so every resize has to re-flush.
-  const observer = active
-    ? new ResizeObserver(() => {
-        box = { width: target.offsetWidth, height: target.offsetHeight };
-        schedule();
-      })
-    : null;
-  observer?.observe(target);
-
-  // Re-issue the filter id shortly after a map swap: WebKit loads its own copy of the data URL and
-  // does not repaint the filter when that load lands.
-  function settle() {
-    settleTimers.forEach(clearTimeout);
-    settleTimers = [60, 250].map((ms) => setTimeout(schedule, ms));
-  }
-
-  function show(entry, seq) {
-    if (seq <= shown.seq || !graph) return false;
-    graph.image.setAttribute('href', entry.url);
-    graph.image.setAttributeNS(XLINK, 'xlink:href', entry.url);
-    shown = { key: entry.key, seq };
-    settle();
-    return true;
-  }
-
-  function flush() {
-    frame = 0;
-    if (destroyed || !active) return;
-    if (flags.hidden) {
-      if (useBackdropURL) target.style.backdropFilter = '';
-      else target.style.filter = '';
-      if (flags.clip) target.style.clipPath = 'inset(50%)';
-      return;
-    }
-    const W = box.width;
-    const H = box.height;
-    if (W < 1 || H < 1) return; // not laid out yet; the ResizeObserver will call back
-    if (flags.fit) {
-      p.x = 0;
-      p.y = 0;
-      p.width = W;
-      p.height = H;
-    }
-    if (p.width < 1 || p.height < 1) return;
-
-    const s = `${p.chroma > 0}|${p.blur > 0}|${p.specular > 0}`;
-    if (s !== structure) {
-      graph = buildGraph(filter, p);
-      structure = s;
-      shown = { key: '', seq: -1 };
-      wanted = '';
-    }
-
-    const dpr = window.devicePixelRatio || 1;
-    const scale = p.mapScale > 0 ? p.mapScale : Math.min(dpr, 2);
-    // Snap the lens to device pixels: fractional sub-regions shimmer while the lens moves.
-    const snap = (v) => Math.round(v * dpr) / dpr;
-    const x = snap(p.x);
-    const y = snap(p.y);
-    const w = snap(p.width);
-    const h = snap(p.height);
-
-    const key = mapKeyOf(p, scale);
-    if (wanted !== key) {
-      wanted = key;
-      const entry = lensMap(p, scale, key);
-      const seq = ++requested;
-      if (entry.decoded) show(entry, seq);
-      // While a squish animation requests a new map every frame, show the newest map that has
-      // finished decoding (stretched to the current rect) instead of waiting for the latest one.
-      else entry.ready.then(() => !destroyed && show(entry, seq) && schedule());
-    }
-    if (flags.clip) {
-      const r = Math.min(p.radius, w / 2, h / 2);
-      target.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${r}px)`;
-    }
-    if (!shown.key) return; // first map not ready yet: leave the element unfiltered
-
-    for (const n of graph.lensRect) setRect(n, x / W, y / H, w / W, h / H);
-    const { scale: k, kx, ky } = bendScale(p.refraction, W, H);
-    const scales = graph.displace.length === 3 ? [k, k * (1 + p.chroma / 2), k * (1 + p.chroma)] : [k];
-    graph.displace.forEach((n, i) => n.setAttribute('scale', scales[i]));
-    if (graph.aspect) {
-      graph.aspect.setAttribute('values', `${kx} 0 0 0 ${(1 - kx) / 2}  0 ${ky} 0 0 ${(1 - ky) / 2}  0 0 1 0 0  0 0 0 1 0`);
-    }
-    if (graph.blur) {
-      graph.blur.setAttribute('stdDeviation', `${p.blur / W} ${p.blur / H}`);
-      const pad = Math.ceil(p.refraction * (1 + p.chroma) + 3 * p.blur);
-      setRect(graph.blur, (x - pad) / W, (y - pad) / H, (w + 2 * pad) / W, (h + 2 * pad) / H);
-    }
-
-    // WebKit caches filter output per filter id and keeps serving it after the graph changes;
-    // a fresh id on every update forces it to re-read.
-    filter.id = `${base}-v${++version}`;
-    const ref = `url(#${filter.id})`;
-    if (useBackdropURL) target.style.backdropFilter = ref;
-    else target.style.filter = ref;
-  }
-
-  function schedule() {
-    if (flags.sync) flush();
-    else if (!frame) frame = requestAnimationFrame(flush);
-  }
-
-  schedule();
-
-  return {
-    /** Merge new lens geometry / optics. Moving the lens never regenerates the map. */
-    update(next = {}) {
-      const changes = pick(next);
-      const hidden = next.hidden === undefined ? flags.hidden : !!next.hidden;
-      // Skip no-op updates: every flush re-issues the filter id, which repaints the glass.
-      if (hidden === flags.hidden && Object.keys(changes).every((k) => changes[k] === p[k])) return;
-      Object.assign(p, changes);
-      flags.hidden = hidden;
-      schedule();
-    },
-    /** Apply pending changes now (e.g. before measuring or taking a screenshot). */
-    flush() {
-      if (frame) cancelAnimationFrame(frame);
-      flush();
-    },
-    get params() {
-      return { ...p };
-    },
-    get filterId() {
-      return filter.id;
-    },
-    destroy() {
-      destroyed = true;
-      if (frame) cancelAnimationFrame(frame);
-      settleTimers.forEach(clearTimeout);
-      observer?.disconnect();
-      filter.remove();
-      target.style.filter = '';
-      target.style.backdropFilter = '';
-      target.style.webkitBackdropFilter = '';
-      if (flags.clip) target.style.clipPath = '';
-    },
-  };
-}
-
-function pick(o) {
-  const out = {};
-  for (const k in DEFAULTS) if (o[k] !== undefined) out[k] = o[k];
-  return out;
-}
-
-/* ------------------------------------------------------------------------------------------------ */
-/* Motion                                                                                             */
-/* ------------------------------------------------------------------------------------------------ */
-
-const reducedMotion =
-  typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-
-/**
- * Critically-damped-ish spring for lens position and squish. `onUpdate(value, velocity)` runs every
- * frame until the spring settles. Honors prefers-reduced-motion by jumping straight to the target.
- */
-function createSpring(initial, onUpdate, { stiffness = 520, damping = 38, mass = 1 } = {}) {
-  let value = initial;
-  let velocity = 0;
-  let target = initial;
-  let frame = 0;
-  let last = 0;
-
-  function step(now) {
-    // Fixed 1/120 s sub-steps: the animation keeps its duration when frames are slow or throttled,
-    // and one long frame (a background tab coming back) cannot blow the integration up.
-    let remaining = Math.min(0.1, (now - last) / 1000 || 1 / 60);
-    last = now;
-    while (remaining > 1e-6) {
-      const dt = Math.min(1 / 120, remaining);
-      const force = -stiffness * (value - target) - damping * velocity;
-      velocity += (force / mass) * dt;
-      value += velocity * dt;
-      remaining -= dt;
-    }
-    if (Math.abs(velocity) < 0.01 && Math.abs(value - target) < 0.01) {
-      value = target;
-      velocity = 0;
-      frame = 0;
-      onUpdate(value, 0);
-      return;
-    }
-    onUpdate(value, velocity);
-    frame = requestAnimationFrame(step);
-  }
-
-  return {
-    set(next, { immediate = false } = {}) {
-      target = next;
-      if (immediate || reducedMotion.matches) {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-        value = next;
-        velocity = 0;
-        onUpdate(value, 0);
-        return;
-      }
-      if (!frame) {
-        last = performance.now();
-        frame = requestAnimationFrame(step);
-      }
-    },
-    get value() {
-      return value;
-    },
-    get target() {
-      return target;
-    },
-    stop() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    },
-  };
-}
-
-/**
- * glass-webgl.js — the same lens, rendered in WebGL for surfaces an SVG filter cannot bend:
- * a live <video> in Safari (WebKit composites video on the GPU and never hands it to the filter
- * pipeline), or pixels that only exist in a <canvas>.
- *
- * It reuses renderLensMap() from liquid-glass.js, so a lens looks identical on both renderers.
- *
- *   const r = createGlassRenderer(outputCanvas, videoElement);
- *   r.setLenses([{ x: 24, y: 200, width: 56, height: 56, radius: 28 }, …]);
- *   r.start();                   // redraw every frame (use r.render() for one-off frames)
- *
- * The source is stretched over the whole output canvas, so give the canvas the source's aspect
- * ratio. A cross-origin <video>/<img> needs crossorigin="anonymous" and CORS headers, or WebGL
- * refuses to read it.
- */
-// DEFAULTS and renderLensMap are provided by the original module above.
-
-const VERT = `
-attribute vec2 aPos;
-uniform vec2 uResolution;
-varying vec2 vPos;
-void main() {
-  vPos = aPos;
-  vec2 clip = aPos / uResolution * 2.0 - 1.0;
-  gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
-}`;
-
-// Positions are in CSS px; mediump cannot address a wide canvas to the pixel, so ask for highp.
-const FRAG = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform sampler2D uSource;
-uniform sampler2D uMap;
-uniform vec2 uCanvas;
-uniform vec4 uLens;
-uniform vec3 uScale;
-varying vec2 vPos;
-vec4 src(vec2 p) { return texture2D(uSource, clamp(p / uCanvas, 0.0, 1.0)); }
-void main() {
-  if (uLens.z <= 0.0) { gl_FragColor = src(vPos); return; }
-  vec4 map = texture2D(uMap, (vPos - uLens.xy) / uLens.zw);
-  if (map.a <= 0.0) discard;
-  vec2 bend = map.rg - 0.5019608;
-  float r = src(vPos + bend * uScale.r).r;
-  float g = src(vPos + bend * uScale.g).g;
-  float b = src(vPos + bend * uScale.b).b;
-  float rim = max(0.0, map.b * 2.0 - 1.0039216);
-  vec3 color = min(vec3(1.0), vec3(r, g, b) + rim);
-  gl_FragColor = vec4(color * map.a, map.a);
-}`;
-
-function createGlassRenderer(canvas, source, { pixelRatio, lensOnly = false } = {}) {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
-  if (!gl) throw new Error('WebGL is not available');
-
-  const program = link(gl, VERT, FRAG);
-  gl.useProgram(program);
-  const loc = {
-    aPos: gl.getAttribLocation(program, 'aPos'),
-    uResolution: gl.getUniformLocation(program, 'uResolution'),
-    uCanvas: gl.getUniformLocation(program, 'uCanvas'),
-    uLens: gl.getUniformLocation(program, 'uLens'),
-    uScale: gl.getUniformLocation(program, 'uScale'),
-    uSource: gl.getUniformLocation(program, 'uSource'),
-    uMap: gl.getUniformLocation(program, 'uMap'),
-  };
-  gl.uniform1i(loc.uSource, 0);
-  gl.uniform1i(loc.uMap, 1);
-
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.enableVertexAttribArray(loc.aPos);
-  gl.vertexAttribPointer(loc.aPos, 2, gl.FLOAT, false, 0, 0);
-
-  const sourceTexture = createTexture(gl);
-  let lenses = [];
-  let frame = 0;
-  let cssWidth = 0;
-  let cssHeight = 0;
-
-  function ratio() {
-    return pixelRatio ?? Math.min(window.devicePixelRatio || 1, 2);
-  }
-
-  function lensTexture(lens) {
-    const key = ['width', 'height', 'radius', 'bezel', 'curvature', 'ior', 'invert', 'specular', 'specularWidth', 'lightAngle']
-      .map((k) => lens[k])
-      .join('|');
-    if (lens.texture && lens.key === key) return;
-    const { canvas: map } = renderLensMap(lens, ratio());
-    lens.texture ??= createTexture(gl);
-    gl.bindTexture(gl.TEXTURE_2D, lens.texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map);
-    lens.key = key;
-  }
-
-  function rect(x, y, w, h) {
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([x, y, x + w, y, x, y + h, x, y + h, x + w, y, x + w, y + h]), gl.DYNAMIC_DRAW);
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-  }
-
-  function render() {
-    const r = ratio();
-    cssWidth = canvas.clientWidth;
-    cssHeight = canvas.clientHeight;
-    const bw = Math.round(cssWidth * r);
-    const bh = Math.round(cssHeight * r);
-    if (canvas.width !== bw || canvas.height !== bh) {
-      canvas.width = bw;
-      canvas.height = bh;
-    }
-    if (source instanceof HTMLVideoElement && source.readyState < 2) return;
-
-    gl.viewport(0, 0, bw, bh);
-    gl.uniform2f(loc.uResolution, cssWidth, cssHeight);
-    gl.uniform2f(loc.uCanvas, cssWidth, cssHeight);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, sourceTexture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-
-    gl.disable(gl.BLEND);
-    gl.uniform4f(loc.uLens, 0, 0, 0, 0);
-    // Vocabulary integration: transparent overlay instead of repainting the whole bar.
-    if (lensOnly) {
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-    } else rect(0, 0, cssWidth, cssHeight);
-
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.activeTexture(gl.TEXTURE1);
-    for (const lens of lenses) {
-      lensTexture(lens);
-      gl.bindTexture(gl.TEXTURE_2D, lens.texture);
-      const bend = 2 * lens.refraction;
-      gl.uniform3f(loc.uScale, bend, bend * (1 + lens.chroma / 2), bend * (1 + lens.chroma));
-      gl.uniform4f(loc.uLens, lens.x, lens.y, lens.width, lens.height);
-      rect(lens.x, lens.y, lens.width, lens.height);
-    }
-  }
-
-  function loop() {
-    render();
-    frame = requestAnimationFrame(loop);
-  }
-
-  return {
-    /** Replace all lenses. Each lens takes the same options as createGlass (DEFAULTS). */
-    setLenses(list) {
-      const next = list.map((input) => {
-        const prev = lenses.find((l) => l.input === input);
-        return { ...DEFAULTS, ...input, input, texture: prev?.texture, key: prev?.key };
-      });
-      for (const old of lenses) if (!list.includes(old.input) && old.texture) gl.deleteTexture(old.texture);
-      lenses = next;
-    },
-    /** Move or reshape one lens; the map is regenerated only when its shape or optics change. */
-    updateLens(index, next) {
-      Object.assign(lenses[index], next);
-    },
-    render,
-    start() {
-      if (!frame) frame = requestAnimationFrame(loop);
-    },
-    stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    },
-    destroy() {
-      this.stop();
-      for (const lens of lenses) if (lens.texture) gl.deleteTexture(lens.texture);
-      gl.deleteTexture(sourceTexture);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-    },
-  };
-}
-
-function createTexture(gl) {
-  const t = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, t);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  return t;
-}
-
-function link(gl, vs, fs) {
-  const program = gl.createProgram();
-  for (const [type, src] of [
-    [gl.VERTEX_SHADER, vs],
-    [gl.FRAGMENT_SHADER, fs],
-  ]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, src);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-  return program;
-}
-
-window.VocabularyLiquidGlass={createGlassRenderer};
-})();
-
-(function installBarLens(){
+// v1.49: combine gentpan's lens pass and the glyph pass in one WebGL2 surface.
   const nav=document.querySelector('.nav'),slider=nav?.querySelector('.nav-slider');
-  const canvas=nav?.querySelector('.lens11'), overlay=nav?.querySelector('.liquidglass-overlay');
-  if(!canvas||!slider||!overlay)return;
+  const canvas=nav?.querySelector('.lens11');
+  if(!canvas||!slider)return;
   const tabs=[...nav.querySelectorAll('button[data-page]')];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pad=24;
-  let gl,program,texture,vao,raf=0,dirty=true,disposed=false,iconY=0,iconBottom=0,
+  let gl,program,texture,mapTex,vao,raf=0,dirty=true,disposed=false,iconY=0,iconBottom=0,
     cw=0,ch=0,tw=0,th=0;
   const backing=document.createElement('canvas'),ctx=backing.getContext('2d',{alpha:false});
   if(!ctx)return;
-  const source=document.createElement('canvas'),sourceCtx=source.getContext('2d',{alpha:false});
-  let glass=null;
-  try { if(sourceCtx)glass=window.VocabularyLiquidGlass.createGlassRenderer(overlay,source,{lensOnly:true}); }
-  catch(e){ overlay.style.display='none'; }
-  if(glass)glass.setLenses([{width:64,height:53,radius:12}]);
-  function hideGlass(){
-    overlay.style.opacity='0';overlay.style.visibility='hidden';
-    slider.style.removeProperty('opacity');
-  }
-  overlay.addEventListener('webglcontextlost',()=>{glass=null;hideGlass();},{once:true});
   const vs=`#version 300 es
     precision highp float;
     void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
@@ -5011,30 +4373,54 @@ window.VocabularyLiquidGlass={createGlassRenderer};
 precision highp float;
 uniform sampler2D u_background;
 uniform vec2 u_buffer,u_size,u_textureSize,u_origin;
-uniform float u_amount,u_pad,u_speed,u_engaged;
-uniform vec2 u_active,u_iconRegion;
+uniform sampler2D u_map;
+uniform float u_amount,u_pad,u_skew;
+uniform vec2 u_half,u_active,u_iconRegion;
 out vec4 frag;
-float bell(float a){return exp(-a*a);}
 float box(vec2 p,vec2 b,float r){vec2 z=abs(p)-b+r;return length(max(z,0.))+min(max(z.x,z.y),0.)-r;}
-float mask(float d){return 1.-smoothstep(-.45,.45,d);}
+float mask(float d){return 1.-smoothstep(-.4,.4,d);}
 float ink(vec2 p){
- // Active icon keeps its original 1.11 scale and -2px shift. Captions
- // always use exactly the same texture coordinates in every state.
- if(abs(p.x-u_active.x)<u_active.y&&p.y<u_iconRegion.y){
-   p=(p-vec2(u_active.x,u_iconRegion.x-2.))/1.11+vec2(u_active.x,u_iconRegion.x);
+ float a=1.-smoothstep(.42,.97,abs(p.x-u_active.x)/u_active.y);
+ if(p.y<u_iconRegion.y){
+   vec2 pivot=vec2(u_active.x,u_iconRegion.x);
+   p=(p-pivot+vec2(0.,2.*a))/(1.+.11*a)+pivot;
  }
- return clamp((texture(u_background,(p+u_pad)/u_textureSize).r-.161)/.839,0.,1.);
+ return clamp((texture(u_background,(p+u_pad)/u_textureSize).r-.1607843)/.8392157,0.,1.);
 }
 void main(){
  vec2 p=vec2(gl_FragCoord.x/u_buffer.x,1.-gl_FragCoord.y/u_buffer.y)*u_size;
  float v=u_amount;
- float rawInk=ink(p);
- float idleActive=1.-step(u_active.y,abs(p.x-u_active.x));
- float idleTone=mix(.575,1.,idleActive);
- frag=vec4(vec3(idleTone)*rawInk,rawInk);
+ vec2 q=p-u_origin;
+ vec2 h=u_half;
+ // Mild velocity-dependent shear, centred around the line of travel.
+ q.x-=u_skew*(1.-min(1.,q.y*q.y/(h.y*h.y)));
+ float radius=min(min(h.x,h.y),mix(12.,27.,v));
+ float d=box(q,h,radius);
+ float alpha=mask(d);
+ float raw=ink(p);
+ float bright=1.-smoothstep(.7,1.05,abs(p.x-u_active.x)/u_active.y);
+ vec4 outside=vec4(vec3(mix(.575,1.,bright)*raw),raw);
+ float shade=.16*(1.-v)*exp(-max(0.,box(q-vec2(0,3),h,radius))*.36);
+ outside.a+=shade*(1.-outside.a);
+ if(alpha<=0.){frag=outside;return;}
+ vec2 uv=clamp(.5+.5*q/h,0.,1.);
+ vec4 lensMap=texture(u_map,uv);
+ // Adapted from gentpan glass-webgl.js: original bend and spectral sampling.
+ vec2 bend=(lensMap.rg-.5019608)*v*32.*smoothstep(.1,.85,lensMap.a);
+ vec2 base=p-q*.048*v;
+ vec3 glyph=vec3(ink(base+bend),ink(base+bend*1.06),ink(base+bend*1.12));
+ float rim=max(0.,lensMap.b*2.-1.0039216)*v;
+ float t=clamp(uv.y,0.,1.);
+ vec3 surface=vec3(mix(86.,67.,t)/255.);
+ surface=mix(surface,vec3(83./255.),smoothstep(-1.3,-.6,d));
+ surface=mix(surface,vec3(.183+.027*(1.-t)),v);
+ float led=mask(box(q-vec2(0.,-h.y+1.5),vec2((h.x-1.)*.54,1.5),1.45));
+ surface=mix(surface,vec3(1.,.416,.165),led*(1.-smoothstep(0.,.86,v)));
+ vec3 color=mix(surface,vec3(1.),glyph)+vec3(rim);
+ frag=mix(outside,vec4(min(color,vec3(1.)),1.),alpha);
 }`;
   function fail(){
-    disposed=true;cancelAnimationFrame(raf);hideGlass();
+    disposed=true;cancelAnimationFrame(raf);navGlass=null;updateNavSlider(true);
     nav.classList.remove('lens11-on','lens11-ready');canvas.style.display='none';
   }
   try{
@@ -5051,9 +4437,12 @@ void main(){
     texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
     for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    mapTex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mapTex);
+    for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+    gl.activeTexture(gl.TEXTURE0);
   }catch(e){fail();return;}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();},{once:true});
-  const u={};for(const k of ['background','buffer','size','textureSize','light','origin','pad','amount','speed','engaged','active','iconRegion'])u[k]=gl.getUniformLocation(program,'u_'+k);
+  const u={};for(const k of ['background','buffer','size','textureSize','map','origin','pad','amount','half','skew','active','iconRegion'])u[k]=gl.getUniformLocation(program,'u_'+k);
   // Measure each real caption's baseline once per texture update. The zero-sized
   // inline marker participates in the existing line box without moving its text.
   const captions=new Map();
@@ -5121,10 +4510,12 @@ void main(){
     }
     gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,backing);
-    if(glass){
-      source.width=Math.round(r.width*scale);source.height=Math.round(r.height*scale);
-      sourceCtx.drawImage(backing,pad*scale,pad*scale,r.width*scale,r.height*scale,0,0,source.width,source.height);
-    }
+    // One map per layout, never regenerate or upload it during a gesture.
+    const map=renderLensMap({width:slider.offsetWidth+20,height:nav.offsetHeight+10,radius:27,
+      bezel:.67,curvature:4,ior:1.5,specular:.49,specularWidth:1.8,lightAngle:-120},scale);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mapTex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,map.canvas);
+    gl.activeTexture(gl.TEXTURE0);
   }
   function queue(refresh=false){
     if(disposed)return;
@@ -5132,83 +4523,100 @@ void main(){
     if(!raf&&!document.hidden)raf=requestAnimationFrame(draw);
   }
 
-  let lastTime=0,amount=0,heldId=null;
-  function resetLens(){amount=0;lastTime=0;hideGlass();}
+  const inner=slider.parentElement;
+  let last=0,heldId=null,tapUntil=0,dragging=false,grabbing=false;
+  const spring=(x=0)=>({x,v:0});
+  const pos=spring(),lift=spring(),stretch=spring(),skew=spring();
+  let goal=0,width=0;
+  function snap(o,x){o.x=x;o.v=0}
+  function step(o,target,k,c,dt){
+    const n=Math.ceil(dt*180),h=dt/n;
+    for(let i=0;i<n;i++){o.v+=((target-o.x)*k-o.v*c)*h;o.x+=o.v*h}
+    if(Math.abs(o.v)<.025&&Math.abs(o.x-target)<.002)snap(o,target);
+  }
+  function place(){slider.style.transform=`translate3d(${pos.x}px,0,0)`;}
+  function resetLens(){
+    last=0;heldId=null;tapUntil=0;dragging=grabbing=false;
+    snap(lift,0);snap(stretch,0);snap(skew,0);
+    const active=nav.querySelector('button.active');
+    if(active){goal=active.offsetLeft;width=active.offsetWidth;slider.style.width=width+'px';snap(pos,goal);place()}
+  }
+  navGlass={
+    to(target,w,immediate){
+      const wasDrag=dragging;
+      dragging=grabbing=false;goal=target;width=w;slider.style.width=w+'px';
+      if(immediate){resetLens();queue(true);return}
+      if(!wasDrag&&Math.abs(goal-pos.x)>.5)tapUntil=performance.now()+126;
+      queue();
+    },
+    grab(){dragging=true;grabbing=false;goal=pos.x;pos.v=0;tapUntil=0;queue()},
+    drag(x){goal=x;queue()}
+  };
+  resetLens();motionNavInitialized=true;
   function draw(now){
     raf=0;if(disposed||document.hidden)return;
     try{
-      const r=canvas.getBoundingClientRect(),l=slider.getBoundingClientRect();
-      if(r.width<2||l.width<2||reduced.matches){resetLens();nav.classList.remove('lens11-ready');return}
-      const x=l.left-r.left+l.width/2,dt=lastTime?Math.min(40,Math.max(1,now-lastTime)):16;
-      lastTime=now;
-      const anim=motionNavAnimation,held=heldId!==null||nav.classList.contains('is-dragging');
-      if(held){
-        amount+=(1-amount)*(1-Math.exp(-dt/36));
-        if(amount>.995)amount=1;
-      }else if(anim){
-        const t=Math.max(0,Math.min(1,(anim.currentTime||0)/anim.effect.getTiming().duration));
-        const wave=Math.sin(Math.PI*motionSmooth(t));
-        amount=Math.max(wave,amount*Math.exp(-dt/42));
-      }else{
-        amount*=Math.exp(-dt/40);
-      }
-      if(amount<.015&&!held){amount=0;lastTime=0;nav.classList.remove('lens11-on')}
-      const engaged=amount>0||held;
+      const r=canvas.getBoundingClientRect(),bar=nav.getBoundingClientRect(),track=inner.getBoundingClientRect();
+      if(r.width<2||!width||reduced.matches){resetLens();nav.classList.remove('lens11-ready');return}
+      const dt=last?Math.min(.033,Math.max(.001,(now-last)/1000)):1/120;
+      last=now;
+      const held=heldId!==null||dragging, travel=Math.abs(goal-pos.x);
+      const targetLift=held?1:(now<tapUntil||travel>width*.22?.79:0);
+      step(lift,targetLift,targetLift>0?570:435,targetLift>0?34:32,dt);
+      // A soft take-off, fast tracking under the finger, and a damped landing.
+      if(dragging)step(pos,goal,7300,148,dt);
+      else if(!grabbing)step(pos,goal,410,36,dt);
+      const speed=Math.tanh(pos.v/800);
+      step(stretch,Math.abs(speed),710,31,dt);
+      step(skew,speed,570,31,dt);
+      const v=motionClamp(lift.x),flow=motionClamp(stretch.x);
+      const restH=slider.offsetHeight,fullH=bar.height+10;
+      const h=restH+(fullH-restH)*lift.x-3.2*flow*v;
+      const w=width+20*lift.x+13*flow*v;
+      const x=track.left-r.left+pos.x+width/2;
+      const y=bar.top-r.top+bar.height/2+.5*(1.-v);
+      place();
       const scale=Math.min(devicePixelRatio||1,3);
-      const w=Math.round(r.width*scale),h=Math.round(r.height*scale);
-      if(w!==cw||h!==ch){cw=canvas.width=w;ch=canvas.height=h;dirty=true}
+      const bw=Math.round(r.width*scale),bh=Math.round(r.height*scale);
+      if(bw!==cw||bh!==ch){cw=canvas.width=bw;ch=canvas.height=bh;dirty=true}
       if(dirty||!tw){capture(r);dirty=false}
       gl.viewport(0,0,cw,ch);gl.useProgram(program);gl.bindVertexArray(vao);
-      gl.uniform1i(u.background,0);gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,r.width,r.height);
+      gl.uniform1i(u.background,0);gl.uniform1i(u.map,1);
+      gl.uniform2f(u.buffer,cw,ch);gl.uniform2f(u.size,r.width,r.height);
       gl.uniform2f(u.textureSize,tw,th);gl.uniform1f(u.pad,pad);
-      gl.uniform2f(u.origin,x,l.top-r.top+l.height/2);
-      gl.uniform1f(u.speed,l.width/2);gl.uniform1f(u.amount,amount);
-      const active=nav.querySelector('button.active')?.getBoundingClientRect();
-      gl.uniform2f(u.active,active?active.left-r.left+active.width/2:x,active?active.width/2:l.width/2);
-      gl.uniform2f(u.iconRegion,iconY,iconBottom);
-      gl.uniform1f(u.engaged,engaged?1:0);
+      gl.uniform2f(u.origin,x,y);gl.uniform2f(u.half,w/2,h/2);
+      gl.uniform1f(u.amount,v);gl.uniform1f(u.skew,skew.x*2.7*v);
+      gl.uniform2f(u.active,x,width/2);gl.uniform2f(u.iconRegion,iconY,iconBottom);
       gl.drawArrays(gl.TRIANGLES,0,3);
       if(gl.isContextLost()){fail();return}
       nav.classList.add('lens11-ready');
-      if(glass&&engaged){
-        // Keep Vocabulary's original expanding droplet geometry; use gentpan's
-        // physical displacement map, RGB refraction and directional specular.
-        const width=Math.round(l.width+22*amount),height=Math.round(53+10*amount);
-        const radius=Math.min(width/2,Math.round(12+15*amount));
-        glass.updateLens(0,{x:x-width/2,y:l.top-r.top+l.height/2-height/2,width,height,radius,
-          refraction:18,bezel:.6,curvature:4,ior:1.5,chroma:.12,specular:.45,specularWidth:2,lightAngle:-120});
-        try {
-          glass.render();
-          overlay.style.visibility='visible';overlay.style.opacity=String(amount);
-          slider.style.opacity=String(1-amount);
-        } catch(e){glass=null;hideGlass();}
-      }else hideGlass();
-      if(anim||(!held&&amount>=.015)||(held&&amount<1))queue();
+      if(now<tapUntil||pos.v||pos.x!==goal||lift.v||lift.x!==targetLift||stretch.v||skew.v)queue();
+      else last=0;
     }catch(e){fail()}
   }
-  new MutationObserver(()=>queue()).observe(slider,{attributes:true,attributeFilter:['style']});
   const watch=new MutationObserver(changes=>queue(changes.some(c=>c.type==='childList')));
   tabs.forEach(tab=>watch.observe(tab,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
   nav.addEventListener('pointerdown',e=>{
     if(heldId!==null||(e.pointerType==='mouse'&&e.button!==0))return;
     const r=slider.getBoundingClientRect(),tab=e.target.closest('button[data-page]');
-    if(tab?.classList.contains('active')||
-       (e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)){
-      heldId=e.pointerId;queue();
-    }
+    if(!tab||reduced.matches)return;
+    heldId=e.pointerId;
+    grabbing=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    if(grabbing){pos.v=0;goal=pos.x}
+    tapUntil=performance.now()+110;queue();
   },{passive:true});
   function release(e){
     if(heldId!==e.pointerId)return;
-    heldId=null;queue();
+    heldId=null;if(grabbing&&!dragging){grabbing=false;goal=nav.querySelector("button.active").offsetLeft}queue();
   }
   window.addEventListener('pointerup',release,true);
   window.addEventListener('pointercancel',release,true);
   nav.addEventListener('lostpointercapture',release,true);
-  window.addEventListener('blur',()=>{heldId=null;queue()});
+  window.addEventListener('blur',()=>{resetLens();queue()});
   nav.addEventListener('pointermove',e=>{if(e.pointerId===heldId)queue()},{passive:true});
   window.addEventListener('resize',()=>queue(true),{passive:true});
   document.addEventListener('visibilitychange',()=>{heldId=null;resetLens();if(!document.hidden)queue(true)});
-  reduced.addEventListener?.('change',()=>queue(true));
+  reduced.addEventListener?.('change',()=>{resetLens();queue(true)});
   document.fonts?.ready?.then(()=>queue(true));
   queue(true);
 })();
