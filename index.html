@@ -2974,6 +2974,70 @@ html body #dictionary button.dictionary-key:focus-visible {outline:2px solid #FF
 html body #dictionary .search-icon {color:#FF6A2A!important;}
 html body #dictionary .search-icon .pixel-icon {width:18px!important;height:18px!important;opacity:1!important;}
 
+/* 1.50 — vertical keyboard for saved dictionary words. */
+html body #dictionary .dictionary-word-module {margin:0 0 16px;min-width:0;}
+html body #dictionary .dictionary-word-module > .card-head {
+  margin:0 1px 14px!important;padding:0!important;border:0!important;
+  color:#525252;font-family:ui-monospace,Consolas,monospace;
+  font-size:11px!important;letter-spacing:.07em;
+}
+html body #dictionary #wordList {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--v-seam-width);
+  padding:0;border:var(--v-seam-width) solid var(--v-key-seam);
+  border-radius:var(--v-radius-lg);background:var(--v-key-seam);
+  box-shadow:none;isolation:isolate;overflow:hidden;
+}
+html body #dictionary #wordList > button.word-key {
+  position:relative!important;display:flex!important;align-items:center;
+  gap:13px;width:100%;min-width:0;min-height:84px;
+  margin:0!important;padding:17px 18px 17px 15px!important;
+  border:0!important;border-radius:0!important;isolation:isolate;overflow:hidden;
+  background:linear-gradient(180deg,#F5F5F5,#D9D9D9)!important;
+  box-shadow:none!important;outline:0;transform-origin:center center!important;
+  text-align:left;color:#232323;
+}
+html body #dictionary #wordList > button.word-key:first-child {
+  border-top-left-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+  border-top-right-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+}
+html body #dictionary #wordList > button.word-key:last-child {
+  border-bottom-left-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+  border-bottom-right-radius:calc(var(--v-radius-lg) - var(--v-seam-width))!important;
+}
+html body #dictionary #wordList > button.word-key::before {
+  content:"";position:absolute;inset:0;border:0;box-shadow:none;
+  border-radius:inherit;background:linear-gradient(180deg,#F5F5F5 0%,#DEDEDE 100%);
+  z-index:0;pointer-events:none;
+}
+html body #dictionary #wordList > button.word-key::after {
+  content:"";position:absolute;inset:var(--v-key-offset);
+  border:0;border-radius:var(--v-radius-sm);
+  background:linear-gradient(180deg,#F6F6F6 0%,#ECECEC 60%,#E2E2E2 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+  opacity:1;z-index:1;pointer-events:none;
+}
+html body #dictionary #wordList > button.word-key > * {position:relative;z-index:2;}
+html body #dictionary #wordList > button.word-key > .word-led {
+  position:absolute;left:19px;top:15px;z-index:3;display:block;
+  width:8px;height:8px;border-radius:50%;background:#A5A5A5;pointer-events:none;
+}
+html body #dictionary #wordList > button.word-key > .word-led.orange {
+  background:#FF6A2A;box-shadow:0 0 4px #FF6A2A,0 0 8px rgba(255,106,42,.35);
+}
+html body #dictionary #wordList .word-key .entry-word {
+  white-space:normal;overflow-wrap:anywhere;line-height:1.15;
+}
+html body #dictionary #wordList .word-key .entry-translation {
+  white-space:normal;overflow-wrap:anywhere;line-height:1.2;
+}
+html body #dictionary #wordList > button.word-key:focus-visible::after {
+  box-shadow:inset 0 0 0 2px #FF6A2A,inset 0 1px 0 rgba(255,255,255,.92),var(--v-keycap-shadow);
+}
+html body #dictionary #wordList > .empty {
+  margin:0;padding:24px 16px;border-radius:calc(var(--v-radius-lg) - var(--v-seam-width));
+  background:linear-gradient(180deg,#F6F6F6,#E2E2E2);
+}
+
 </style></head>
 <body>
 <div id="statusEdge" aria-hidden="true"></div>
@@ -3053,7 +3117,7 @@ html body #dictionary .search-icon .pixel-icon {width:18px!important;height:18px
  <div class="search"><span class="search-icon">⌕</span><input id="wordSearch" placeholder="Поиск слова или перевода..." oninput="renderDictionary()" autocomplete="off"><span class="search-key">FIND</span></div>
  <div class="filters" id="categoryFilters"></div>
  <div id="categorySuggestions"></div>
- <div class="card list-card"><div class="card-head"><span id="dictCount">Все слова</span><button class="link sorting-button" onclick="toggleSort()" id="sortLabel">A–Z ↕</button></div><div id="wordList"></div></div>
+ <div class="dictionary-word-module"><div class="card-head"><span id="dictCount">Все слова</span><button class="link sorting-button" onclick="toggleSort()" id="sortLabel">A–Z ↕</button></div><div id="wordList"></div></div>
 </section>
 <section id="phrases" class="page">
  <div class="section-overline"><span>03 — PHRASE BANK</span><span>DATA / PHRASES</span></div>
@@ -3081,7 +3145,7 @@ html body #dictionary .search-icon .pixel-icon {width:18px!important;height:18px
   <div class="setting-row"><div><b>Локальная память словаря</b><div class="sub" id="storageStatus" aria-live="polite">Проверка сохранности данных…</div></div><button class="secondary" type="button" onclick="exportData()">Копия</button></div>
   <div class="sub" style="padding:8px 0 0">Обновление файлов не удаляет слова. Для защиты от удаления приложения или сброса iPhone периодически сохраняй JSON-копию в «Файлы».</div>
  </div>
- <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.49</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
+ <div class="card about-card"><div class="card-head">О ПРИЛОЖЕНИИ</div><div class="about-serial"><span>VERSION</span><strong>1.50</strong><span>INDUSTRIAL EDITION</span></div><div class="sub">Твой персональный английский словарь. Данные не отправляются на GitHub и сохраняются локально. Перед очисткой браузера экспортируй словарь.</div></div>
 </section>
 </div>
 </div>
@@ -3136,7 +3200,7 @@ const VOCAB_META_KEY='vocabulary-db-meta';
 const VOCAB_IDB_NAME='vocabulary-offline-data';
 const VOCAB_IDB_STORE='snapshots';
 const pageScroller=CSS.supports('-webkit-touch-callout','none') ? document.getElementById('pageScroll') : window;
-const APP_VERSION='1.49';
+const APP_VERSION='1.50';
 let storageMeta=readVocabularyMeta();
 let storageBootDirty=false;
 let storageWriteQueue=Promise.resolve();
@@ -3563,7 +3627,22 @@ window.addEventListener('resize',()=>requestAnimationFrame(preserveConsoleHeight
 function renderHome(){document.querySelector('#home .recent-card').classList.toggle('is-empty',db.words.length+db.phrases.length===0);let all=db.words.length+db.phrases.length,learn=db.words.filter(x=>x.level>=3).length,pct=db.words.length?Math.round(learn/db.words.length*100):0;$('totalHero').textContent=all;$('learnedHero').textContent=pct+'%';$('heroProgress').style.width=ledProgressWidth(pct)+'%';$('heroProgress').parentElement.setAttribute('aria-valuenow',String(pct));$('heroGauge')?.style.setProperty('--pct',pct+'%');preserveConsoleHeight();$('statWords').textContent=db.words.length;$('statPhrases').textContent=db.phrases.length;$('statReview').textContent=db.words.filter(x=>x.level<3).length;$('recentList').innerHTML=[...db.words,...db.phrases].sort((a,b)=>b.created-a.created).slice(0,4).map(recentEntryHTML).join('')||'<span class="empty"><span class="recent-pixel-dots" aria-hidden="true">'+pixelIcon('ellipsis')+'</span>Здесь появятся твои первые слова.<br>Нажми «Новое слово», чтобы начать.</span>'}
 function recentEntryHTML(x){return `<span class="entry recent-entry"><span class="recent-letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span></span>`}
 function entryHTML(x){return `<button type="button" class="entry" onclick="openDetail('${x.id}')"><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right">↗</span></button>`}
-function renderDictionary(){let q=($('wordSearch')?.value||'').toLowerCase();let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];const categoryScroll=$('categoryFilters').scrollLeft;$('categoryFilters').innerHTML=cats.map(c=>`<button type="button" class="chip dictionary-key ${activeCat===c?'selected':''}" aria-pressed="${activeCat===c}" onclick="activeCat='${esc(c)}';renderDictionary()"><span class="dictionary-key-face"><span class="dictionary-key-label">${esc(c)}</span></span></button>`).join('');$('categoryFilters').scrollLeft=categoryScroll;let a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));$('dictCount').textContent=`${a.length} ${a.length===1?'слово':'слов'}`;$('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';$('wordList').innerHTML=a.map(entryHTML).join('')||'<div class="empty"><div class="big">🔎</div>Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';renderCategorySuggestions()}
+function latestWordId(){
+  return db.words.reduce((latest,word)=>!latest||(Number(word.created)||0)>=(Number(latest.created)||0)?word:latest,null)?.id;
+}
+function dictionaryWordHTML(x,latestId){
+  const fresh=x.id===latestId;
+  return `<button type="button" class="entry word-key" onclick="openDetail('${esc(x.id)}')"><span class="word-led ${fresh?'orange':'gray'}" ${fresh?'role="img" aria-label="Последнее добавленное слово"':'aria-hidden="true"'}></span><span class="letter">${esc(x.term[0]?.toUpperCase()||'•')}</span><span class="entry-main"><span class="entry-word">${esc(x.term)}</span><span class="entry-translation">${esc(x.translation)}</span></span><span class="entry-right" aria-hidden="true">↗&#xFE0E;</span></button>`;
+}
+function renderDictionaryWords(){
+  const q=($('wordSearch')?.value||'').toLowerCase();
+  const a=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(q)).sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));
+  const n=a.length,last=latestWordId();
+  $('dictCount').textContent=`${n} ${n%100>=11&&n%100<=14?'слов':n%10===1?'слово':n%10>=2&&n%10<=4?'слова':'слов'}`;
+  $('sortLabel').textContent=sortAsc?'A–Z ↕':'Z–A ↕';
+  $('wordList').innerHTML=a.map(x=>dictionaryWordHTML(x,last)).join('')||'<div class="empty">Пока ничего не найдено.<br>Добавь слово или измени поиск.</div>';
+}
+function renderDictionary(){let cats=['Все',...new Set([...CATS,...db.words.map(x=>x.category).filter(Boolean)])];const categoryScroll=$('categoryFilters').scrollLeft;$('categoryFilters').innerHTML=cats.map(c=>`<button type="button" class="chip dictionary-key ${activeCat===c?'selected':''}" aria-pressed="${activeCat===c}" onclick="activeCat='${esc(c)}';renderDictionary()"><span class="dictionary-key-face"><span class="dictionary-key-label">${esc(c)}</span></span></button>`).join('');$('categoryFilters').scrollLeft=categoryScroll;renderDictionaryWords();renderCategorySuggestions()}
 const CATEGORY_SUGGESTIONS={
 'Семья и родственники':[['niece','племянница'],['cousin','двоюродный брат / сестра'],['aunt','тётя'],['uncle','дядя'],['grandson','внук'],['granddaughter','внучка'],['relatives','родственники'],['siblings','братья и сёстры']],
 'Дом и интерьер':[['hallway','прихожая / коридор'],['attic','чердак'],['basement','подвал'],['shelf','полка'],['drawer','выдвижной ящик'],['ceiling','потолок'],['curtains','шторы'],['wardrobe','шкаф']],
@@ -3602,17 +3681,7 @@ async function addSuggestedWord(term,translation,category,row){
   db.words.push(item);saveVocabularySnapshot();
   // Update counters and list without replacing the animated suggestions container.
   renderHome();renderPhrases();
-  const query=($('wordSearch').value||'').toLowerCase();
-  if((activeCat==='Все'||activeCat===category)&&(`${term} ${translation}`).toLowerCase().includes(query)){
-    const listEl=$('wordList');const entries=db.words.filter(x=>(activeCat==='Все'||x.category===activeCat)&&(`${x.term} ${x.translation} ${x.transcription}`).toLowerCase().includes(query));
-    const sorted=[...entries].sort((a,b)=>sortAsc?a.term.localeCompare(b.term):b.term.localeCompare(a.term));
-    const pos=sorted.findIndex(x=>x.id===item.id);
-    if(pos>=0){const template=document.createElement('template');template.innerHTML=entryHTML(item);const child=template.content.firstElementChild;
-      const old=listEl.querySelectorAll('.entry');if(old.length===0&&listEl.querySelector('.empty'))listEl.replaceChildren();
-      const existing=listEl.querySelectorAll('.entry');if(pos>=existing.length)listEl.append(child);else listEl.insertBefore(child,existing[pos]);
-      $('dictCount').textContent=entries.length+' слов';
-    }
-  }
+  renderDictionaryWords();
   if(row){
     const host=row.parentElement;row.classList.add('is-replacing');
     const displayed=new Set([...host.querySelectorAll('[data-suggestion]')].map(x=>x.dataset.suggestion.toLowerCase()));
